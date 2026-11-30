@@ -37,6 +37,3360 @@
 &lt;/ul&gt;
 &lt;p&gt;&lt;a href=&quot;mailto:hust_tungly@outlook.com&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Email-hust_tungly@outlook.com-blue&quot; alt=&quot;Email&quot; /&gt;&lt;/a&gt;
 &lt;a href=&quot;https://github.com/luuton/luuton.github.io/issues&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/issues/luuton/luuton.github.io?logo=github&quot; alt=&quot;GitHub Issues&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+</content:encoded></item><item><title>电磁场与电磁波 · 期末复习整合</title><link>https://luuton.github.io/posts/electromagnetics/%E7%94%B5%E7%A3%81%E5%9C%BA%E4%B8%8E%E7%94%B5%E7%A3%81%E6%B3%A2-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%95%B4%E5%90%88/</link><guid isPermaLink="true">https://luuton.github.io/posts/electromagnetics/%E7%94%B5%E7%A3%81%E5%9C%BA%E4%B8%8E%E7%94%B5%E7%A3%81%E6%B3%A2-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%95%B4%E5%90%88/</guid><description>电磁场与电磁波期末复习：矢量分析、麦克斯韦方程组与边界条件、静电场与恒定电场、恒定磁场、时变场与坡印廷定理、均匀平面波与极化、垂直与斜入射，附第 3/5/6/7 章习题全解。</description><pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;blockquote&gt;
+&lt;p&gt;依据课程 PPT 与教材（绪论、第 1 章矢量分析、第 2 章电磁场物理量与基本规律、第 3 章静电场与恒定电场、第 5 章恒定磁场、第 6 章时变电磁场、第 7 章平面电磁波）整理。
+章号统一采用&lt;strong&gt;教材编号&lt;/strong&gt;（PPT 中「恒定磁场」标为第 4 章，教材为第 5 章；本文按教材）。
+公式符号、正方向约定沿用课件（时谐因子取 $e^{j\omega t}$，复矢量上方加点）。
+图中标注&quot;MATLAB 重绘&quot;的为按课件结论重新绘制的示意图，其余为课件原图裁切。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h2&gt;0　约定、常量与常用结论&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;常量&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;量&lt;/th&gt;
+&lt;th&gt;符号&lt;/th&gt;
+&lt;th&gt;数值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;真空介电常数&lt;/td&gt;
+&lt;td&gt;$\varepsilon_0$&lt;/td&gt;
+&lt;td&gt;$8.854\times10^{-12}\ \mathrm{F/m}\approx \dfrac{1}{36\pi}\times10^{-9}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;真空磁导率&lt;/td&gt;
+&lt;td&gt;$\mu_0$&lt;/td&gt;
+&lt;td&gt;$4\pi\times10^{-7}\ \mathrm{H/m}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;真空光速&lt;/td&gt;
+&lt;td&gt;$c=1/\sqrt{\mu_0\varepsilon_0}$&lt;/td&gt;
+&lt;td&gt;$3\times10^{8}\ \mathrm{m/s}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;真空波阻抗&lt;/td&gt;
+&lt;td&gt;$\eta_0=\sqrt{\mu_0/\varepsilon_0}$&lt;/td&gt;
+&lt;td&gt;$120\pi\approx377\ \Omega$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;基本电荷&lt;/td&gt;
+&lt;td&gt;$e$&lt;/td&gt;
+&lt;td&gt;$1.6\times10^{-19}\ \mathrm{C}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;时谐（正弦）约定&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E(\mathbf r,t)=\mathrm{Re}\big[\dot{\mathbf E}(\mathbf r)e^{j\omega t}\big],\qquad
+\frac{\partial}{\partial t}\to j\omega,\qquad \int \mathrm dt\to \frac{1}{j\omega}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;一句话主线&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf H=\mathbf J+\frac{\partial\mathbf D}{\partial t}\qquad\text{（全电流：传导电流与位移电流都激发磁场）}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}\qquad\text{（电磁感应：变化磁场激发涡旋电场）}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf B=0\qquad\text{（无磁荷，磁场无源）}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf D=\rho\qquad\text{（电荷是电场的通量源）}
+$$&lt;/p&gt;
+&lt;p&gt;四个方程 = 两个&quot;旋涡源&quot;（电流、变化磁场）+ 两个&quot;通量源&quot;（电荷、无磁荷）。
+静态场只保留各自的一部分；时变场中 $\mathbf E$、$\mathbf H$ 互为旋涡源 ⇒ 电磁波。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;媒质本构关系（线性、各向同性）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf D=\varepsilon\mathbf E,\qquad \mathbf B=\mu\mathbf H,\qquad \mathbf J=\sigma\mathbf E
+$$&lt;/p&gt;
+&lt;p&gt;其中 $\varepsilon=\varepsilon_r\varepsilon_0$，$\mu=\mu_r\mu_0$，$\sigma$ 为电导率（S/m，$\mathrm{S}=1/\Omega$）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;损耗正切与复介电常数&lt;/strong&gt;（第 6 章）&lt;/p&gt;
+&lt;p&gt;$$
+\varepsilon_c=\varepsilon-\mathrm j\frac{\sigma}{\omega}
+=\varepsilon\left(1-\mathrm j\frac{\sigma}{\omega\varepsilon}\right),\qquad
+\tan\delta=\frac{\sigma}{\omega\varepsilon}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$\tan\delta\ll1$：良介质（位移电流为主）；&lt;/li&gt;
+&lt;li&gt;$\tan\delta\gg1$：良导体（传导电流为主）；&lt;/li&gt;
+&lt;li&gt;判据是&lt;strong&gt;比值&lt;/strong&gt; $\sigma/(\omega\varepsilon)$，与频率有关，同一媒质低频可当导体、高频可当介质。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;1　矢量分析&lt;/h2&gt;
+&lt;h3&gt;1.1 三种正交坐标系&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-coords.webp&quot; alt=&quot;三种坐标系&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 1-1　直角、圆柱、球坐标系的定义（MATLAB 重绘）。课件原图见下图。&lt;/em&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;坐标&lt;/th&gt;
+&lt;th&gt;单位矢量&lt;/th&gt;
+&lt;th&gt;长度元&lt;/th&gt;
+&lt;th&gt;体积元&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;直角&lt;/td&gt;
+&lt;td&gt;$x,y,z$&lt;/td&gt;
+&lt;td&gt;$\mathbf e_x,\mathbf e_y,\mathbf e_z$（常矢量）&lt;/td&gt;
+&lt;td&gt;$\mathrm dx,\mathrm dy,\mathrm dz$&lt;/td&gt;
+&lt;td&gt;$\mathrm dx,\mathrm dy,\mathrm dz$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;圆柱&lt;/td&gt;
+&lt;td&gt;$\rho,\varphi,z$&lt;/td&gt;
+&lt;td&gt;$\mathbf e_\rho,\mathbf e_\varphi,\mathbf e_z$&lt;/td&gt;
+&lt;td&gt;$\mathrm d\rho,\ \rho,\mathrm d\varphi,\ \mathrm dz$&lt;/td&gt;
+&lt;td&gt;$\rho,\mathrm d\rho,\mathrm d\varphi,\mathrm dz$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;球&lt;/td&gt;
+&lt;td&gt;$r,\theta,\varphi$&lt;/td&gt;
+&lt;td&gt;$\mathbf e_r,\mathbf e_\theta,\mathbf e_\varphi$&lt;/td&gt;
+&lt;td&gt;$\mathrm dr,\ r,\mathrm d\theta,\ r\sin\theta,\mathrm d\varphi$&lt;/td&gt;
+&lt;td&gt;$r^2\sin\theta,\mathrm dr,\mathrm d\theta,\mathrm d\varphi$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/cyl-coords.webp&quot; alt=&quot;圆柱坐标&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 1-2　课件：圆柱坐标系中各坐标变量的几何意义。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/sph-coords.webp&quot; alt=&quot;球坐标&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 1-3　课件：球坐标系中各坐标变量的几何意义。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;坐标变换（考试常考转换）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\rho=\sqrt{x^2+y^2},\ \ \varphi=\arctan\frac{y}{x},\ \ z=z
+\qquad\Longleftrightarrow\qquad
+x=\rho\cos\varphi,\ \ y=\rho\sin\varphi,\ \ z=z
+$$&lt;/p&gt;
+&lt;p&gt;$$
+r=\sqrt{x^2+y^2+z^2},\ \ \theta=\arccos\frac{z}{r},\ \ \varphi=\arctan\frac{y}{x}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\begin{bmatrix}A_\rho\A_\varphi\A_z\end{bmatrix}
+=\begin{bmatrix}\cos\varphi&amp;amp;\sin\varphi&amp;amp;0\-\sin\varphi&amp;amp;\cos\varphi&amp;amp;0\0&amp;amp;0&amp;amp;1\end{bmatrix}
+\begin{bmatrix}A_x\A_y\A_z\end{bmatrix}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键点&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;只有直角坐标系的单位矢量是&lt;strong&gt;常矢量&lt;/strong&gt;；圆柱的 $\mathbf e_\rho,\mathbf e_\varphi$ 随 $\varphi$ 变，球的三个单位矢量都随位置变。这正是 $\nabla$、散度、旋度在柱、球坐标里多出 $1/\rho$、$1/r$ 系数的根源。&lt;/li&gt;
+&lt;li&gt;矢量及其运算结果与坐标系无关（矢量不变性）——所以可以&quot;在哪个坐标系里好算就在哪里算&quot;。&lt;/li&gt;
+&lt;li&gt;对称性选题原则：&lt;strong&gt;球对称 → 球坐标；轴对称（无限长线、同轴）→ 圆柱；平面对称 → 直角/圆柱&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;1.2 方向导数与梯度&lt;/h3&gt;
+&lt;p&gt;标量场 $u(\mathbf r)$ 沿单位方向 $\mathbf e_l$ 的方向导数&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\partial u}{\partial l}=\nabla u\cdot\mathbf e_l
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;梯度&lt;/strong&gt;：大小 = 该点最大方向导数值，方向 = 等值面法线方向、指向 $u$ 增大一侧。&lt;/p&gt;
+&lt;p&gt;$$
+\nabla u\ \perp\ \text{等值面（等位面）}
+$$&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;坐标系&lt;/th&gt;
+&lt;th&gt;$\nabla u$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;直角&lt;/td&gt;
+&lt;td&gt;$\mathbf e_x\dfrac{\partial u}{\partial x}+\mathbf e_y\dfrac{\partial u}{\partial y}+\mathbf e_z\dfrac{\partial u}{\partial z}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;圆柱&lt;/td&gt;
+&lt;td&gt;$\mathbf e_\rho\dfrac{\partial u}{\partial\rho}+\mathbf e_\varphi\dfrac{1}{\rho}\dfrac{\partial u}{\partial\varphi}+\mathbf e_z\dfrac{\partial u}{\partial z}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;球&lt;/td&gt;
+&lt;td&gt;$\mathbf e_r\dfrac{\partial u}{\partial r}+\mathbf e_\theta\dfrac{1}{r}\dfrac{\partial u}{\partial\theta}+\mathbf e_\varphi\dfrac{1}{r\sin\theta}\dfrac{\partial u}{\partial\varphi}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;常考结论（用柱/球坐标算位置矢量的梯度）：&lt;/p&gt;
+&lt;p&gt;$$
+\nabla r=\mathbf e_r,\qquad \nabla\left(\frac1r\right)=-\frac{\mathbf e_r}{r^2},\qquad
+\nabla r=\mathbf e_\rho\ (\text{柱坐标}),\qquad \mathbf E=-\nabla\varphi
+$$&lt;/p&gt;
+&lt;h3&gt;1.3 通量与散度&lt;/h3&gt;
+&lt;p&gt;$$
+\Phi=\oint_S\mathbf A\cdot\mathrm d\mathbf S
+\qquad\Longrightarrow\qquad
+\mathrm{div},\mathbf A=\lim_{\Delta V\to0}\frac{\oint_S\mathbf A\cdot\mathrm d\mathbf S}{\Delta V}=\nabla\cdot\mathbf A
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$\nabla\cdot\mathbf A\gt 0$：该点有正通量源（源）；$\lt 0$：负源（沟/汇）；$=0$：无源。&lt;/li&gt;
+&lt;li&gt;散度是&lt;strong&gt;标量&lt;/strong&gt;，量度&quot;通量源&quot;的体密度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;坐标系&lt;/th&gt;
+&lt;th&gt;$\nabla\cdot\mathbf A$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;直角&lt;/td&gt;
+&lt;td&gt;$\dfrac{\partial A_x}{\partial x}+\dfrac{\partial A_y}{\partial y}+\dfrac{\partial A_z}{\partial z}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;圆柱&lt;/td&gt;
+&lt;td&gt;$\dfrac{1}{\rho}\dfrac{\partial(\rho A_\rho)}{\partial\rho}+\dfrac{1}{\rho}\dfrac{\partial A_\varphi}{\partial\varphi}+\dfrac{\partial A_z}{\partial z}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;球&lt;/td&gt;
+&lt;td&gt;$\dfrac{1}{r^2}\dfrac{\partial(r^2A_r)}{\partial r}+\dfrac{1}{r\sin\theta}\dfrac{\partial(A_\theta\sin\theta)}{\partial\theta}+\dfrac{1}{r\sin\theta}\dfrac{\partial A_\varphi}{\partial\varphi}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;高斯散度定理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_S\mathbf A\cdot\mathrm d\mathbf S=\int_V\nabla\cdot\mathbf A\ \mathrm dV
+$$&lt;/p&gt;
+&lt;p&gt;重要例子：位置矢量场 $\mathbf r=x\mathbf e_x+y\mathbf e_y+z\mathbf e_z$，$\nabla\cdot\mathbf r=3$（三个坐标系都一样）。&lt;/p&gt;
+&lt;h3&gt;1.4 环量与旋度&lt;/h3&gt;
+&lt;p&gt;$$
+\Gamma=\oint_C\mathbf A\cdot\mathrm d\mathbf l,\qquad
+(\mathrm{rot},\mathbf A)\cdot\mathbf e_n=\lim_{\Delta S\to0}\frac{\oint_C\mathbf A\cdot\mathrm d\mathbf l}{\Delta S}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;环量面密度最大值的方向即旋度方向；旋度是&lt;strong&gt;矢量&lt;/strong&gt;，量度&quot;旋涡源&quot;强度。&lt;/li&gt;
+&lt;li&gt;无旋 ⟺ 环量与路径无关（保守场）⟺ 可写成某标量的梯度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;坐标系&lt;/th&gt;
+&lt;th&gt;$\nabla\times\mathbf A$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;直角&lt;/td&gt;
+&lt;td&gt;$\left(\dfrac{\partial A_z}{\partial y}-\dfrac{\partial A_y}{\partial z}\right)\mathbf e_x+\left(\dfrac{\partial A_x}{\partial z}-\dfrac{\partial A_z}{\partial x}\right)\mathbf e_y+\left(\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}\right)\mathbf e_z$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;圆柱&lt;/td&gt;
+&lt;td&gt;$\left(\dfrac{1}{\rho}\dfrac{\partial A_z}{\partial\varphi}-\dfrac{\partial A_\varphi}{\partial z}\right)\mathbf e_\rho+\left(\dfrac{\partial A_\rho}{\partial z}-\dfrac{\partial A_z}{\partial\rho}\right)\mathbf e_\varphi+\dfrac{1}{\rho}\left(\dfrac{\partial(\rho A_\varphi)}{\partial\rho}-\dfrac{\partial A_\rho}{\partial\varphi}\right)\mathbf e_z$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;球&lt;/td&gt;
+&lt;td&gt;$\dfrac{1}{r\sin\theta}\left(\dfrac{\partial(A_\varphi\sin\theta)}{\partial\theta}-\dfrac{\partial A_\theta}{\partial\varphi}\right)\mathbf e_r+\dfrac{1}{r}\left(\dfrac{1}{\sin\theta}\dfrac{\partial A_r}{\partial\varphi}-\dfrac{\partial(rA_\varphi)}{\partial r}\right)\mathbf e_\theta+\dfrac{1}{r}\left(\dfrac{\partial(rA_\theta)}{\partial r}-\dfrac{\partial A_r}{\partial\theta}\right)\mathbf e_\varphi$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;斯托克斯定理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_C\mathbf A\cdot\mathrm d\mathbf l=\int_S(\nabla\times\mathbf A)\cdot\mathrm d\mathbf S
+$$&lt;/p&gt;
+&lt;p&gt;（$C$ 的绕行方向与 $\mathrm d\mathbf S$ 成右手螺旋。）&lt;/p&gt;
+&lt;h3&gt;1.5 二阶运算与场分类&lt;/h3&gt;
+&lt;p&gt;$$
+\nabla\times(\nabla u)\equiv\mathbf 0\qquad(\text{梯度场无旋})
+\qquad\qquad
+\nabla\cdot(\nabla\times\mathbf A)\equiv0\qquad(\text{旋度场无源})
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^2u=\nabla\cdot(\nabla u),\qquad
+\nabla^2\mathbf A=\nabla(\nabla\cdot\mathbf A)-\nabla\times(\nabla\times\mathbf A)
+$$&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;场的类型&lt;/th&gt;
+&lt;th&gt;$\nabla\cdot\mathbf A$&lt;/th&gt;
+&lt;th&gt;$\nabla\times\mathbf A$&lt;/th&gt;
+&lt;th&gt;典型例子&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;无源无旋（调和场）&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;无电荷区域的静电场、无电流区域的恒定磁场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;有源无旋（保守场）&lt;/td&gt;
+&lt;td&gt;$\neq0$&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;静电场、恒定电场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无源有旋&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;$\neq0$&lt;/td&gt;
+&lt;td&gt;恒定磁场、无源区时变场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;有源有旋&lt;/td&gt;
+&lt;td&gt;$\neq0$&lt;/td&gt;
+&lt;td&gt;$\neq0$&lt;/td&gt;
+&lt;td&gt;一般时变电磁场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;亥姆霍兹定理&lt;/strong&gt;：在无限空间中，矢量场由它的&lt;strong&gt;散度与旋度&lt;/strong&gt;（以及边界条件）唯一确定，且可分解为无旋部分 + 无源部分&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf F=-\nabla u+\nabla\times\mathbf A
+$$&lt;/p&gt;
+&lt;p&gt;这就是&quot;研究场要从散度和旋度两方面入手&quot;的依据，也正是麦克斯韦方程组写成四个散度/旋度方程的原因。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;记忆口诀：&lt;strong&gt;散度管源（通量源，标量），旋度管涡（旋涡源，矢量）；无旋必可梯度，无散必可旋度。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h2&gt;2　电磁场的物理量与基本规律&lt;/h2&gt;
+&lt;h3&gt;2.1 源量&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;源&lt;/th&gt;
+&lt;th&gt;定义&lt;/th&gt;
+&lt;th&gt;单位&lt;/th&gt;
+&lt;th&gt;与总电荷/电流的关系&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;体电荷密度 $\rho_V$&lt;/td&gt;
+&lt;td&gt;$\rho_V=\lim\limits_{\Delta V\to0}\dfrac{\Delta q}{\Delta V}$&lt;/td&gt;
+&lt;td&gt;C/m³&lt;/td&gt;
+&lt;td&gt;$q=\displaystyle\int_V\rho_V,\mathrm dV$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;面电荷密度 $\rho_S$&lt;/td&gt;
+&lt;td&gt;$\rho_S=\lim\limits_{\Delta S\to0}\dfrac{\Delta q}{\Delta S}$&lt;/td&gt;
+&lt;td&gt;C/m²&lt;/td&gt;
+&lt;td&gt;$q=\displaystyle\int_S\rho_S,\mathrm dS$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;线电荷密度 $\rho_l$&lt;/td&gt;
+&lt;td&gt;$\rho_l=\lim\limits_{\Delta l\to0}\dfrac{\Delta q}{\Delta l}$&lt;/td&gt;
+&lt;td&gt;C/m&lt;/td&gt;
+&lt;td&gt;$q=\displaystyle\int_l\rho_l,\mathrm dl$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;体电流密度 $\mathbf J$&lt;/td&gt;
+&lt;td&gt;$\mathbf J=\rho_V\mathbf v$&lt;/td&gt;
+&lt;td&gt;A/m²&lt;/td&gt;
+&lt;td&gt;$I=\displaystyle\int_S\mathbf J\cdot\mathrm d\mathbf S$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;面电流密度 $\mathbf J_S$（线密度）&lt;/td&gt;
+&lt;td&gt;$\mathbf J_S=\lim\limits_{\Delta h\to0}\mathbf J,\Delta h$&lt;/td&gt;
+&lt;td&gt;A/m&lt;/td&gt;
+&lt;td&gt;$I=\displaystyle\int_l\mathbf J_S\cdot\mathbf e_N,\mathrm dl$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;线电流 $I$&lt;/td&gt;
+&lt;td&gt;细导线上的电流&lt;/td&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;注意：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$\mathbf J$ 的方向规定为&lt;strong&gt;正电荷运动方向&lt;/strong&gt;；$\mathbf J$ 描述的是&quot;该点单位面积通过的电流&quot;，与 $\mathbf J=\rho_V\mathbf v$ 中的 $\rho_V$ 是载流子的电荷密度。&lt;/li&gt;
+&lt;li&gt;面电流与体电流&lt;strong&gt;不能同时存在&lt;/strong&gt;：若 $\mathbf J$ 有限，厚度为零的面上线密度只能为 0；若 $J_S$ 有限，则该面上的体密度只能是 $\infty$。所以 $\mathbf J_S$ 是理想化模型。&lt;/li&gt;
+&lt;li&gt;传导电流（导体中自由电子、离子的定向运动，服从欧姆定律）与运流电流（真空/气体中带电粒子的迁移运动，不服从欧姆定律）都属自由电流；极化电流与磁化电流属束缚电流。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2.2 电场强度与电位移&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;电场强度定义&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\lim_{q_0\to0}\frac{\mathbf F}{q_0}\qquad(\mathrm{V/m})
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;点电荷与库仑定律&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\frac{q}{4\pi\varepsilon_0R^2}\mathbf e_R=\frac{q}{4\pi\varepsilon_0}\frac{\mathbf R}{R^3},\qquad
+\mathbf F_{12}=\frac{q_1q_2}{4\pi\varepsilon_0R^2}\mathbf e_{R}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;电场强度的叠加积分&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\frac{1}{4\pi\varepsilon_0}\int_V\frac{\rho_V,\mathbf e_R}{R^2}\mathrm dV
+=\frac{1}{4\pi\varepsilon_0}\int_S\frac{\rho_S,\mathbf e_R}{R^2}\mathrm dS
+=\frac{1}{4\pi\varepsilon_0}\int_l\frac{\rho_l,\mathbf e_R}{R^2}\mathrm dl
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;极化与电位移&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;极化强度 $\mathbf P=\lim_{\Delta V\to0}\dfrac{\sum\mathbf p_i}{\Delta V}$（C/m²）；束缚电荷&lt;/p&gt;
+&lt;p&gt;$$
+\rho_{PV}=-\nabla\cdot\mathbf P,\qquad \rho_{PS}=\mathbf P\cdot\mathbf e_n
+$$&lt;/p&gt;
+&lt;p&gt;电位移（电通量密度）&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf D=\varepsilon_0\mathbf E+\mathbf P,\qquad \mathbf D=\varepsilon\mathbf E\ \ (\text{线性各向同性})
+$$&lt;/p&gt;
+&lt;p&gt;于是高斯定理的积分/微分形式只含&lt;strong&gt;自由&lt;/strong&gt;电荷，求解更方便：&lt;/p&gt;
+&lt;p&gt;$$
+\oint_S\mathbf D\cdot\mathrm d\mathbf S=\sum q_{\text{自由}},\qquad
+\nabla\cdot\mathbf D=\rho_V
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;三种极化&lt;/strong&gt;：电子极化（电子云位移）、离子极化（正负离子位移）、取向极化（固有电偶极子转向）。
+&lt;strong&gt;媒质分类&lt;/strong&gt;：线性/非线性（参数是否随场强变）、均匀/非均匀（参数是否随位置变）、各向同性/各向异性（参数是否随方向变）。&lt;/p&gt;
+&lt;h3&gt;2.3 磁感应强度与磁场强度&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;安培力定律与毕奥–萨伐尔定律&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf F_{12}=\frac{\mu_0}{4\pi}\oint_{C_1}\oint_{C_2}\frac{I_2\mathrm d\mathbf l_2\times(I_1\mathrm d\mathbf l_1\times\mathbf e_R)}{R^2}
+\quad\Longrightarrow\quad
+\mathbf B=\frac{\mu_0}{4\pi}\oint_C\frac{I,\mathrm d\mathbf l\times\mathbf e_R}{R^2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf B=\frac{\mu_0}{4\pi}\int_V\frac{\mathbf J\times\mathbf e_R}{R^2}\mathrm dV
+=\frac{\mu_0}{4\pi}\int_S\frac{\mathbf J_S\times\mathbf e_R}{R^2}\mathrm dS
+\qquad(\mathrm T,\ 1,\mathrm T=10^4,\mathrm{Gs})
+$$&lt;/p&gt;
+&lt;p&gt;洛伦兹力 $\mathbf F=q\mathbf v\times\mathbf B$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;磁化与磁场强度&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;磁化强度 $\mathbf M$（A/m）；磁化（束缚）电流&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf J_{mV}=\nabla\times\mathbf M,\qquad \mathbf J_{mS}=\mathbf M\times\mathbf e_n
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf H=\frac{\mathbf B}{\mu_0}-\mathbf M,\qquad \mathbf B=\mu\mathbf H
+$$&lt;/p&gt;
+&lt;p&gt;安培环路定理对 $\mathbf H$ 只含自由电流：&lt;/p&gt;
+&lt;p&gt;$$
+\oint_C\mathbf H\cdot\mathrm d\mathbf l=I_{\text{自由}},\qquad \nabla\times\mathbf H=\mathbf J
+$$&lt;/p&gt;
+&lt;p&gt;磁介质：顺磁质（$\mu_r\gtrsim1$）、抗磁质（$\mu_r\lesssim1$）、铁磁质（$\mu_r\gg1$，非线性、有磁滞）。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;对比&lt;/th&gt;
+&lt;th&gt;电场&lt;/th&gt;
+&lt;th&gt;磁场&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;基本场量&lt;/td&gt;
+&lt;td&gt;$\mathbf E$（V/m）、$\mathbf D$（C/m²）&lt;/td&gt;
+&lt;td&gt;$\mathbf B$（T）、$\mathbf H$（A/m）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;物质响应&lt;/td&gt;
+&lt;td&gt;极化 $\mathbf P$&lt;/td&gt;
+&lt;td&gt;磁化 $\mathbf M$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;本构&lt;/td&gt;
+&lt;td&gt;$\mathbf D=\varepsilon_0\mathbf E+\mathbf P$&lt;/td&gt;
+&lt;td&gt;$\mathbf B=\mu_0(\mathbf H+\mathbf M)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;束缚源&lt;/td&gt;
+&lt;td&gt;$\rho_{PV}=-\nabla\cdot\mathbf P$、$\rho_{PS}=\mathbf P\cdot\mathbf e_n$&lt;/td&gt;
+&lt;td&gt;$\mathbf J_{mV}=\nabla\times\mathbf M$、$\mathbf J_{mS}=\mathbf M\times\mathbf e_n$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;2.4 基本电磁定律&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;（1）电荷守恒 / 电流连续性方程&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_S\mathbf J\cdot\mathrm d\mathbf S=-\frac{\mathrm dq}{\mathrm dt}
+\qquad\Longleftrightarrow\qquad
+\nabla\cdot\mathbf J=-\frac{\partial\rho_V}{\partial t}
+$$&lt;/p&gt;
+&lt;p&gt;恒定电流时 $\nabla\cdot\mathbf J=0$：电流线闭合，无源。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（2）法拉第电磁感应定律&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathcal E=-\frac{\mathrm d\Phi}{\mathrm dt},\qquad
+\oint_C\mathbf E\cdot\mathrm d\mathbf l=-\frac{\mathrm d}{\mathrm dt}\int_S\mathbf B\cdot\mathrm d\mathbf S
+\qquad\Longrightarrow\qquad
+\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}
+$$&lt;/p&gt;
+&lt;p&gt;负号即楞次定律：感应电流的磁场阻碍原磁通变化。这就是&quot;变化的磁场激发涡旋电场&quot;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（3）高斯定理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_S\mathbf D\cdot\mathrm d\mathbf S=q,\qquad \nabla\cdot\mathbf D=\rho_V
+$$&lt;/p&gt;
+&lt;p&gt;电荷是电场的通量源；静电场有源无旋。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（4）全电流安培环路定理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_C\mathbf H\cdot\mathrm d\mathbf l=\int_S\left(\mathbf J+\frac{\partial\mathbf D}{\partial t}\right)\cdot\mathrm d\mathbf S
+\qquad\Longrightarrow\qquad
+\nabla\times\mathbf H=\mathbf J+\frac{\partial\mathbf D}{\partial t}
+$$&lt;/p&gt;
+&lt;p&gt;位移电流密度&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf J_d=\frac{\partial\mathbf D}{\partial t},\qquad \mathbf J_d=j\omega\varepsilon\mathbf E\ \ (\text{时谐})
+$$&lt;/p&gt;
+&lt;p&gt;全电流 $\mathbf J_t=\mathbf J+\mathbf J_d$，满足 $\nabla\cdot\mathbf J_t=0$（全电流连续）。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;为什么必须引入位移电流？&lt;/strong&gt; 以充电电容为例：取环绕导线的闭合回路，当所围面积穿过极板间隙时，没有传导电流穿过，$\oint\mathbf H\cdot\mathrm dl\neq0$ 而 $\int\mathbf J\cdot\mathrm dS=0$，与安培环路定理矛盾；补上 $\int\partial\mathbf D/\partial t\cdot\mathrm dS$ 后两边自洽，同时也保证了电流连续性。数量级判据：$\sigma\gg\omega\varepsilon$ 时可忽略位移电流（磁准静态），反之可忽略 $\partial\mathbf B/\partial t$（电准静态）。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;（5）磁通连续性原理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\oint_S\mathbf B\cdot\mathrm d\mathbf S=0,\qquad \nabla\cdot\mathbf B=0
+$$&lt;/p&gt;
+&lt;p&gt;不存在磁荷；$\mathbf B$ 线闭合，磁场是无源管形场。&lt;/p&gt;
+&lt;h3&gt;2.5 麦克斯韦方程组（宏观电磁理论的核心）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;非限定形式（适用于任何媒质）&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;积分形式&lt;/th&gt;
+&lt;th&gt;微分形式&lt;/th&gt;
+&lt;th&gt;物理含义&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;① 全电流定律&lt;/td&gt;
+&lt;td&gt;$\oint_C\mathbf H\cdot\mathrm d\mathbf l=\int_S\left(\mathbf J+\dfrac{\partial\mathbf D}{\partial t}\right)\cdot\mathrm d\mathbf S$&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf H=\mathbf J+\dfrac{\partial\mathbf D}{\partial t}$&lt;/td&gt;
+&lt;td&gt;传导/运流电流与位移电流都激发磁场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;② 法拉第定律&lt;/td&gt;
+&lt;td&gt;$\oint_C\mathbf E\cdot\mathrm d\mathbf l=-\dfrac{\mathrm d}{\mathrm dt}\int_S\mathbf B\cdot\mathrm d\mathbf S$&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}$&lt;/td&gt;
+&lt;td&gt;变化磁场激发涡旋电场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;③ 磁通连续&lt;/td&gt;
+&lt;td&gt;$\oint_S\mathbf B\cdot\mathrm d\mathbf S=0$&lt;/td&gt;
+&lt;td&gt;$\nabla\cdot\mathbf B=0$&lt;/td&gt;
+&lt;td&gt;无磁荷，磁场无源&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;④ 高斯定理&lt;/td&gt;
+&lt;td&gt;$\oint_S\mathbf D\cdot\mathrm d\mathbf S=q$&lt;/td&gt;
+&lt;td&gt;$\nabla\cdot\mathbf D=\rho_V$&lt;/td&gt;
+&lt;td&gt;电荷是电场通量源&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;限定形式（线性各向同性媒质，$\mathbf D=\varepsilon\mathbf E$、$\mathbf B=\mu\mathbf H$、$\mathbf J=\sigma\mathbf E$）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf H=\sigma\mathbf E+j\omega\varepsilon\mathbf E=j\omega\varepsilon_c\mathbf E,\qquad
+\nabla\times\mathbf E=-j\omega\mu\mathbf H,\qquad
+\nabla\cdot\mathbf H=0,\qquad
+\nabla\cdot\mathbf E=\frac{\rho_V}{\varepsilon}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;独立性&lt;/strong&gt;：四个方程中只有两个&lt;strong&gt;旋度&lt;/strong&gt;方程独立，两个散度方程可由旋度方程 + 电流连续性方程导出（也可由 ①④ 导回连续性方程）。未知量为 $\mathbf E,\mathbf H$（消除 $\mathbf D,\mathbf B,\mathbf J$ 后），配合本构关系即可求解。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;特例&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;情形&lt;/th&gt;
+&lt;th&gt;方程组简化&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;静态场 $\partial/\partial t=0$&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf H=\mathbf J,\ \nabla\cdot\mathbf B=0$（恒定磁场）；$\nabla\times\mathbf E=0,\ \nabla\cdot\mathbf D=\rho_V$（静电场），电场磁场&lt;strong&gt;解耦&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;磁准静态（$\mathbf J\gg\mathbf J_d$）&lt;/td&gt;
+&lt;td&gt;忽略位移电流，按恒定磁场方法算&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电准静态（库仑场 $\gg$ 感应场）&lt;/td&gt;
+&lt;td&gt;忽略 $\partial\mathbf B/\partial t$，按静电场方法算&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无源区（$\mathbf J=0,\rho_V=0$）&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf H=j\omega\varepsilon\mathbf E,\ \nabla\times\mathbf E=-j\omega\mu\mathbf H,\ \nabla\cdot\mathbf E=\nabla\cdot\mathbf H=0$，场可脱离源传播 ⇒ 电磁波&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;blockquote&gt;
+&lt;p&gt;麦克斯韦的贡献：把&quot;感应电动势&quot;抽象为&quot;感应（涡旋）电场&quot;，把&quot;电流连续性&quot;补全为&quot;位移电流&quot;，使静态场、恒定场、时变场统一为同一组方程；1887 年赫兹实验证实电磁波存在。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;2.6 电磁场的边界条件&lt;/h3&gt;
+&lt;p&gt;设界面法线 $\mathbf e_n$ 由媒质 1 指向媒质 2；$\rho_S$ 为面自由电荷密度，$\mathbf J_S$ 为面自由电流密度。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/bc-d-normal.webp&quot; alt=&quot;D 法向边界条件&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 2-1　课件：用跨界面小柱面推导 $\mathbf D$ 法向边界条件。&lt;/em&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;场量&lt;/th&gt;
+&lt;th&gt;边界条件&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;$\mathbf D$ 法向&lt;/td&gt;
+&lt;td&gt;$D_{2n}-D_{1n}=\rho_S$ 或 $\mathbf e_n\cdot(\mathbf D_2-\mathbf D_1)=\rho_S$&lt;/td&gt;
+&lt;td&gt;有面自由电荷时不连续&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$\mathbf B$ 法向&lt;/td&gt;
+&lt;td&gt;$B_{1n}=B_{2n}$ 或 $\mathbf e_n\cdot(\mathbf B_2-\mathbf B_1)=0$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;恒连续&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$\mathbf E$ 切向&lt;/td&gt;
+&lt;td&gt;$E_{1t}=E_{2t}$ 或 $\mathbf e_n\times(\mathbf E_2-\mathbf E_1)=0$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;恒连续&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$\mathbf H$ 切向&lt;/td&gt;
+&lt;td&gt;$\mathbf e_n\times(\mathbf H_2-\mathbf H_1)=\mathbf J_S$，即 $H_{1t}-H_{2t}=J_{SN}$&lt;/td&gt;
+&lt;td&gt;有面电流时不连续&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$\mathbf J$ 法向&lt;/td&gt;
+&lt;td&gt;$J_{2n}-J_{1n}=-\dfrac{\partial\rho_S}{\partial t}-\nabla_S\cdot\mathbf J_S$&lt;/td&gt;
+&lt;td&gt;恒定电流且无面电流源时 $J_{1n}=J_{2n}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/bc-e-tangent.webp&quot; alt=&quot;E 切向边界条件&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 2-2　课件：用小矩形回路推导电场切向分量边界条件。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/bc-h-tangent.webp&quot; alt=&quot;H 切向边界条件&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 2-3　课件：用小矩形回路推导磁场切向分量边界条件。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;两种常用特殊情形&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;两种理想介质分界面&lt;/strong&gt;（$\sigma_1=\sigma_2=0$，通常 $\rho_S=0$、$\mathbf J_S=0$）：
+$$
+D_{1n}=D_{2n},\quad B_{1n}=B_{2n},\quad E_{1t}=E_{2t},\quad H_{1t}=H_{2t}
+$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;理想导体（媒质 1）与理想介质（媒质 2）分界面&lt;/strong&gt;：导体内 $\mathbf E_1=\mathbf H_1=0$（时变场也被&quot;排斥&quot;到表面之外），故
+$$
+E_{2t}=0,\qquad D_{2n}=\rho_S,\qquad B_{2n}=0,\qquad \mathbf e_n\times\mathbf H_2=\mathbf J_S
+$$
+即：&lt;strong&gt;理想导体表面电场只有法向分量、磁场只有切向分量&lt;/strong&gt;，表面有感应面电荷与面电流；$\mathbf E_2$ 垂直于导体表面 ⇒ 导体表面是等位面。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+&lt;p&gt;做题口诀：&lt;strong&gt;&quot;法向看法拉第/高斯（D、B），切向看安培/斯托克斯（E、H）；E、B 连续，D、H 看面源。&quot;&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h2&gt;3　静电场与恒定电场&lt;/h2&gt;
+&lt;h3&gt;3.1 静电场基本方程&lt;/h3&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf E=0,\qquad \nabla\cdot\mathbf D=\rho_V
+\qquad\Longrightarrow\qquad
+\mathbf E=-\nabla\varphi,\qquad \nabla^2\varphi=-\frac{\rho_V}{\varepsilon}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;无旋 ⇒ 可引入电位 $\varphi$；电位参考点：电荷分布有限区域取无穷远，电荷分布无限区域取有限远点。&lt;/li&gt;
+&lt;li&gt;有源 ⇒ 有源无旋场；电场线始于正电荷止于负电荷。&lt;/li&gt;
+&lt;li&gt;电位差与参考点无关，$U_{AB}=\varphi_A-\varphi_B=\int_A^B\mathbf E\cdot\mathrm dl$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;真空中的两个基本方程可由库仑定律 + 立体角证明&lt;/strong&gt;：闭合面对点电荷所张的立体角为 $4\pi$（电荷在面内）或 $0$（在面外），故通量只取决于面内电荷。&lt;/p&gt;
+&lt;h3&gt;3.2 静电场典型结果&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;电荷分布&lt;/th&gt;
+&lt;th&gt;电场&lt;/th&gt;
+&lt;th&gt;电位&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;点电荷 $q$&lt;/td&gt;
+&lt;td&gt;$\mathbf E=\dfrac{q}{4\pi\varepsilon_0 r^2}\mathbf e_r$&lt;/td&gt;
+&lt;td&gt;$\varphi=\dfrac{q}{4\pi\varepsilon_0 r}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限长线电荷 $\rho_l$（$\rho=\rho_0$ 处为参考）&lt;/td&gt;
+&lt;td&gt;$\mathbf E=\dfrac{\rho_l}{2\pi\varepsilon_0\rho}\mathbf e_\rho$&lt;/td&gt;
+&lt;td&gt;$\varphi=\dfrac{\rho_l}{2\pi\varepsilon_0}\ln\dfrac{\rho_0}{\rho}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限大均匀面电荷 $\rho_S$&lt;/td&gt;
+&lt;td&gt;$\mathbf E=\dfrac{\rho_S}{2\varepsilon_0}\mathbf e_n$（两侧反向）&lt;/td&gt;
+&lt;td&gt;以面为零电位时 $\varphi=-\dfrac{\rho_S}{2\varepsilon_0}\lvert z\rvert$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;均匀带电球（半径 $a$，体密度 $\rho_V$）&lt;/td&gt;
+&lt;td&gt;$r\lt a$：$\dfrac{\rho_V r}{3\varepsilon_0}$；$r\gt a$：$\dfrac{\rho_Va^3}{3\varepsilon_0r^2}$&lt;/td&gt;
+&lt;td&gt;$r\gt a$：$\dfrac{Q}{4\pi\varepsilon_0r}$；$r\lt a$：$\dfrac{\rho_V}{6\varepsilon_0}(3a^2-r^2)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限长同轴线（内 $a$ 外 $b$，电压 $U_0$）&lt;/td&gt;
+&lt;td&gt;$E_\rho=\dfrac{U_0}{\rho\ln(b/a)}$&lt;/td&gt;
+&lt;td&gt;$\varphi=\dfrac{U_0}{\ln(b/a)}\ln\dfrac{b}{\rho}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/plane-e-field.webp&quot; alt=&quot;无限大平面电场&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 3-1　课件：无限大均匀带电平面的电场（左右两侧方向相反、大小相等）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;电偶极子&lt;/strong&gt;（$\mathbf p=q\mathbf d$，由负电荷指向正电荷，远场 $r\gg d$）&lt;/p&gt;
+&lt;p&gt;$$
+\varphi=\frac{p\cos\theta}{4\pi\varepsilon_0r^2},\qquad
+\mathbf E=\frac{p}{4\pi\varepsilon_0r^3}(2\cos\theta,\mathbf e_r+\sin\theta,\mathbf e_\theta)
+$$&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/dipole-field.webp&quot; alt=&quot;电偶极子&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 3-2　课件：电偶极子的电力线（蓝）与等位线（紫），两者处处正交。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-dipole.webp&quot; alt=&quot;电偶极子重绘&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 3-3　同一结论的 MATLAB 重绘：等位线 $r=C\sqrt{\cos\theta}$，电力线 $r=D\sin^2\theta$。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;电力线与等位线性质：&lt;strong&gt;E 线不相交；始于正电荷、止于负电荷；越密处场强越大；与等位线正交。&lt;/strong&gt;&lt;/p&gt;
+&lt;h3&gt;3.3 电介质中的场&lt;/h3&gt;
+&lt;p&gt;$$
+\oint_S\mathbf D\cdot\mathrm d\mathbf S=\sum q_{\text{自由}},\qquad
+\nabla\cdot\mathbf D=\rho_V,\qquad
+\nabla\times\mathbf E=0
+$$&lt;/p&gt;
+&lt;p&gt;介质中的场 = 自由电荷 + 束缚电荷在真空中产生的场之叠加；由于 $\mathbf D$ 的方程只与自由电荷有关，通常先用 $\mathbf D$ 求场，再由 $\mathbf P=\mathbf D-\varepsilon_0\mathbf E$（线性介质 $\mathbf P=(\varepsilon-\varepsilon_0)\mathbf E$）求束缚电荷。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例&lt;/strong&gt;（课件例 1，平行板插入介质）：充电后断开电源 ⇒ 极板自由电荷 $\rho_S$ 不变 ⇒ 空气隙 $E_0=\sigma/\varepsilon_0$，介质内 $E=\sigma/\varepsilon$（&lt;strong&gt;变小&lt;/strong&gt;）。介质内 $\rho_{PV}=-\nabla\cdot\mathbf P=0$（均匀介质、均匀场），表面束缚电荷 $\rho_{PS}=\mathbf P\cdot\mathbf e_n=\pm(\varepsilon-\varepsilon_0)E$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例&lt;/strong&gt;（介质球内均匀体电荷）：先由高斯定理得 $\mathbf E$，再积分得 $\varphi$，最后 $\rho_{PV}=-\nabla\cdot\mathbf P$、$\rho_{PS}=\mathbf P\cdot\mathbf e_n$。&lt;/p&gt;
+&lt;h3&gt;3.4 电位的微分方程与边值问题&lt;/h3&gt;
+&lt;p&gt;$$
+\nabla^2\varphi=-\frac{\rho_V}{\varepsilon}\quad(\text{泊松方程}),
+\qquad
+\nabla^2\varphi=0\quad(\text{拉普拉斯方程，}\rho_V=0)
+$$&lt;/p&gt;
+&lt;p&gt;直角坐标：$\dfrac{\partial^2\varphi}{\partial x^2}+\dfrac{\partial^2\varphi}{\partial y^2}+\dfrac{\partial^2\varphi}{\partial z^2}=0$。
+求解思路：&lt;strong&gt;利用对称性 + 高斯定理&lt;/strong&gt; ⇒ 简单；&lt;strong&gt;积分公式&lt;/strong&gt; ⇒ 已知电荷分布；&lt;strong&gt;解泊松/拉普拉斯方程 + 边界条件&lt;/strong&gt; ⇒ 一般边值问题。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（平板电容器含体电荷）&lt;/strong&gt;：一维问题 $\dfrac{\mathrm d^2\varphi}{\mathrm dx^2}=-\rho_V/\varepsilon$，积分两次，用 $\varphi(0)=0$、$\varphi(d)=U_0$ 定常数。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（导体球电位 $U_0$）&lt;/strong&gt;：球外解拉普拉斯方程 $\varphi=C_1/r+C_2$，用 $\varphi(a)=U_0$、$\varphi(\infty)=0$ 得 $\varphi=U_0a/r$；球内为等位体。&lt;/p&gt;
+&lt;h3&gt;3.5 静电场的边界条件&lt;/h3&gt;
+&lt;p&gt;$$
+E_{1t}=E_{2t},\qquad D_{2n}-D_{1n}=\rho_S
+$$&lt;/p&gt;
+&lt;p&gt;用电位表示：&lt;/p&gt;
+&lt;p&gt;$$
+\varphi_1=\varphi_2\ (\text{电位连续}),\qquad
+\varepsilon_1\frac{\partial\varphi_1}{\partial n}-\varepsilon_2\frac{\partial\varphi_2}{\partial n}=\rho_S
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;两种介质分界面（无自由面电荷）：$\varphi_1=\varphi_2$，$\varepsilon_1\dfrac{\partial\varphi_1}{\partial n}=\varepsilon_2\dfrac{\partial\varphi_2}{\partial n}$ ⇒ 电场方向&lt;strong&gt;偏折&lt;/strong&gt;（$\tan\theta_1/\tan\theta_2=\varepsilon_1/\varepsilon_2$）。&lt;/li&gt;
+&lt;li&gt;导体与介质分界面：导体内 $\mathbf E=0$，$\varphi=$ 常数；导体表面 $\mathbf E$ 垂直于表面；$D_n=\rho_S$（导体表面自由电荷面密度）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;例（两种介质填充的平板电容，介质 1 内有体电荷 $\rho$）&lt;/strong&gt;：两介质串联，$D$ 在法向连续（分界面无自由面电荷），故 $D_1=D_2$；再积分 $\mathrm d\varphi/\mathrm dx=-E$ 得电位分布，最后用总电压 $U$ 定积分常数。&lt;/p&gt;
+&lt;h3&gt;3.6 电容&lt;/h3&gt;
+&lt;p&gt;$$
+C=\frac{Q}{U}\qquad(\mathrm F)
+$$&lt;/p&gt;
+&lt;p&gt;计算套路：设 $+q,-q$ ⇒ 求 $\mathbf E$ ⇒ 求 $U=\int\mathbf E\cdot\mathrm dl$ ⇒ $C=q/U$；或设 $U$ ⇒ 求 $\mathbf E$、$\mathbf D$ ⇒ 求 $q$ ⇒ $C$。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;结构&lt;/th&gt;
+&lt;th&gt;电容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;平行板（面积 $S$、间距 $d$、介质 $\varepsilon$）&lt;/td&gt;
+&lt;td&gt;$C=\dfrac{\varepsilon S}{d}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;同轴线（单位长度）&lt;/td&gt;
+&lt;td&gt;$C=\dfrac{2\pi\varepsilon}{\ln(b/a)}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;同心球（内外半径 $a,b$）&lt;/td&gt;
+&lt;td&gt;$C=\dfrac{4\pi\varepsilon ab}{b-a}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;孤立导体球（半径 $a$）&lt;/td&gt;
+&lt;td&gt;$C=4\pi\varepsilon a$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;多介质串联可看作多个电容&lt;strong&gt;串联&lt;/strong&gt;（$1/C=\sum1/C_i$），并联则 $C=\sum C_i$。&lt;/p&gt;
+&lt;h3&gt;3.7 静电能量&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;场源式&lt;/strong&gt;（只适用于静电场）&lt;/p&gt;
+&lt;p&gt;$$
+W_e=\frac12\int_V\rho_V\varphi,\mathrm dV\quad(\text{体电荷})
+=\frac12\int_S\rho_S\varphi,\mathrm dS
+=\frac12\sum_iq_i\varphi_i\quad(\text{点电荷})
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;场量式&lt;/strong&gt;（普遍适用）&lt;/p&gt;
+&lt;p&gt;$$
+W_e=\frac12\int_V\mathbf D\cdot\mathbf E,\mathrm dV=\int_V\frac12\varepsilon E^2,\mathrm dV,
+\qquad w_e=\frac12\mathbf D\cdot\mathbf E=\frac12\varepsilon E^2\ \ (\mathrm{J/m^3})
+$$&lt;/p&gt;
+&lt;p&gt;注意：$\frac12\mathbf D\cdot\mathbf E$ 才是能量密度，$\frac12\rho_V\varphi$ &lt;strong&gt;不是&lt;/strong&gt;能量密度；积分遍及整个场空间。也常写 $W_e=\frac12CU^2=\frac{Q^2}{2C}=\frac12QU$。&lt;/p&gt;
+&lt;h3&gt;3.8 恒定电场&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;基本方程&lt;/strong&gt;（导电媒质中的恒定电流场）&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf E=0,\qquad \nabla\cdot\mathbf J=0,\qquad
+\mathbf J=\sigma\mathbf E
+\qquad\Longrightarrow\qquad
+\nabla\cdot(\sigma\nabla\varphi)=0,\quad \nabla^2\varphi=0\ (\sigma\text{ 均匀})
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;恒定电场&lt;strong&gt;无源无旋&lt;/strong&gt;（电流线闭合），仍是库仑场，可用电位描述、满足拉普拉斯方程。&lt;/li&gt;
+&lt;li&gt;在理想导体（$\sigma=\infty$）内 $\mathbf E=0$；有直流电源时，电源内部存在非静电场 $\mathbf E&apos;$（局外场），电动势 $\mathcal E=\int_{\text{电源内}}\mathbf E&apos;\cdot\mathrm dl$。&lt;/li&gt;
+&lt;li&gt;均匀导体内 $\rho_V=0$，净电荷只能分布在导体表面。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;边界条件&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+E_{1t}=E_{2t},\qquad J_{1n}=J_{2n}\ \Longrightarrow\ \sigma_1E_{1n}=\sigma_2E_{2n}
+$$&lt;/p&gt;
+&lt;p&gt;由 $\varepsilon_1E_{1n}-\varepsilon_2E_{2n}=\rho_S$ 可得界面自由面电荷&lt;/p&gt;
+&lt;p&gt;$$
+\rho_S=\varepsilon_1\frac{\sigma_2}{\sigma_1}E_{2n}-\varepsilon_2E_{2n}
+=\left(\varepsilon_1\frac{\sigma_2}{\sigma_1}-\varepsilon_2\right)E_{2n}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结论（考试爱考）&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;良导体 ↔ 不良导体（$\sigma_1\gg\sigma_2$）：$\sigma_1E_{1n}=\sigma_2E_{2n}$ ⇒ $E_{1n}\ll E_{2n}$，而 $E_{1t}=E_{2t}$ ⇒ &lt;strong&gt;良导体内的电场几乎与界面平行&lt;/strong&gt;，电流线近似垂直流入良导体，良导体表面近似等位面（与静电场中导体相似）。&lt;/li&gt;
+&lt;li&gt;良导体 ↔ 理想介质（$\sigma_2=0$）：介质侧无电流（$J_{2n}=0$），故 $J_{1n}=0$，导体中电流平行于界面；介质侧仍有法向电场 $E_{2n}=\rho_S/\varepsilon_2$，&lt;strong&gt;导体表面不是等位面&lt;/strong&gt;，沿电流方向有电压降。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;静电场 vs 恒定电场&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;静电场&lt;/th&gt;
+&lt;th&gt;恒定电场&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;源&lt;/td&gt;
+&lt;td&gt;静止电荷&lt;/td&gt;
+&lt;td&gt;区域外电源维持的电荷分布&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;场性质&lt;/td&gt;
+&lt;td&gt;有源无旋&lt;/td&gt;
+&lt;td&gt;无源无旋&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;导体内部&lt;/td&gt;
+&lt;td&gt;$\mathbf E=0$&lt;/td&gt;
+&lt;td&gt;$\mathbf E=0$（理想导体）/ $\mathbf J=\sigma\mathbf E\neq0$（有耗导体）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;状态&lt;/td&gt;
+&lt;td&gt;静态平衡&lt;/td&gt;
+&lt;td&gt;动态平衡&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电位&lt;/td&gt;
+&lt;td&gt;处处可定义，$\nabla^2\varphi=0$&lt;/td&gt;
+&lt;td&gt;同样满足拉普拉斯方程（$\sigma$ 均匀区）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;焦耳定律&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+p=\mathbf J\cdot\mathbf E=\sigma E^2\ (\mathrm{W/m^3}),\qquad
+P=\int_V\mathbf J\cdot\mathbf E,\mathrm dV=UI=I^2R
+$$&lt;/p&gt;
+&lt;p&gt;对比电容：静电比拟中 $C\leftrightarrow G$（电导）、$1/\varepsilon\leftrightarrow 1/\sigma$ 等（可用来求电阻）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（同轴线填两种介质/两种电导率）&lt;/strong&gt;：设径向电流 $I$ ⇒ $J_\rho=I/(2\pi\rho)$ ⇒ $E_\rho=J_\rho/\sigma$ ⇒ 积分得电位 ⇒ 用电压 $U_0$ 定 $I$ ⇒ 边界 $\rho=a$ 面（两介质交界）上 $\rho_S=\varepsilon_1E_{1\rho}-\varepsilon_2E_{2\rho}$。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;5　恒定磁场&lt;/h2&gt;
+&lt;h3&gt;4.1 基本方程&lt;/h3&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf H=\mathbf J,\qquad \nabla\cdot\mathbf B=0,\qquad \mathbf B=\mu\mathbf H
+$$&lt;/p&gt;
+&lt;p&gt;积分形式：&lt;/p&gt;
+&lt;p&gt;$$
+\oint_C\mathbf H\cdot\mathrm d\mathbf l=I,\qquad \oint_S\mathbf B\cdot\mathrm d\mathbf S=0
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;恒定磁场&lt;strong&gt;有旋无源&lt;/strong&gt;：电流是旋涡源，无磁荷，磁力线闭合。&lt;/li&gt;
+&lt;li&gt;求解方法（课件总结 4 种）：① 毕奥–萨伐尔积分；② 矢量磁位 $\mathbf A$ 积分；③ 安培环路定理（对称性）；④ 解 $\mathbf A$ 的泊松方程。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;4.2 真空中的恒定磁场&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;磁通连续性 ⇒ 矢量磁位&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf B=0\ \Longrightarrow\ \mathbf B=\nabla\times\mathbf A
+$$&lt;/p&gt;
+&lt;p&gt;库仑规范 $\nabla\cdot\mathbf A=0$，则&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf A=\frac{\mu_0}{4\pi}\int_V\frac{\mathbf J,\mathrm dV}{R}
+=\frac{\mu_0}{4\pi}\oint_C\frac{I,\mathrm d\mathbf l}{R},\qquad
+\nabla^2\mathbf A=-\mu_0\mathbf J\ (\text{泊松方程})
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\Psi=\int_S\mathbf B\cdot\mathrm d\mathbf S=\oint_C\mathbf A\cdot\mathrm dl\ (\text{用 A 求磁通})
+$$&lt;/p&gt;
+&lt;p&gt;参考点：电流分布在有限区域取无穷远；无限长电流取有限远点。参考点改变只使 $\mathbf A$ 差一常数，不影响 $\mathbf B$。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/mag-dipole.webp&quot; alt=&quot;磁偶极子&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 4-1　课件：小电流环（磁偶极子）的远场计算，$\mathbf A=\frac{\mu_0m\sin\theta}{4\pi r^2}\mathbf e_\varphi$，$\mathbf B=\frac{\mu_0}{4\pi r^3}(2\cos\theta,\mathbf e_r+\sin\theta,\mathbf e_\theta)$，与电偶极子形式对偶。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;典型结果（安培环路定理）&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;电流分布&lt;/th&gt;
+&lt;th&gt;磁场&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;无限长直导线 $I$&lt;/td&gt;
+&lt;td&gt;$B_\varphi=\dfrac{\mu_0I}{2\pi\rho}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;载流圆柱导体（半径 $a$，均匀分布）&lt;/td&gt;
+&lt;td&gt;$\rho\lt a$：$\dfrac{\mu_0I\rho}{2\pi a^2}$；$\rho\gt a$：$\dfrac{\mu_0I}{2\pi\rho}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限大载流面（面电流 $J_S$）&lt;/td&gt;
+&lt;td&gt;两侧 $\mathbf B=\pm\dfrac{\mu_0J_S}{2}$（平行于面、方向相反）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限长螺线管（$n$ 匝/米）&lt;/td&gt;
+&lt;td&gt;内部 $B=\mu_0nI$，外部 $B\approx0$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;环形螺线管（$N$ 匝，半径 $\rho$）&lt;/td&gt;
+&lt;td&gt;$B_\varphi=\dfrac{\mu_0NI}{2\pi\rho}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/wire-h-field.webp&quot; alt=&quot;无限长导线磁场&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 4-2　课件：用安培环路定理求无限长载流导线内外的磁场（分 $\rho\lt a$、$\rho\gt a$ 两段）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（双导体传输线）&lt;/strong&gt;：两根方向相反的无限长平行线电流，各自场叠加，用圆柱坐标分别求 $\mathbf B_1$、$\mathbf B_2$ 再叠加。&lt;/p&gt;
+&lt;h3&gt;4.3 磁介质中的恒定磁场&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf B=\mu_0(\mathbf H+\mathbf M),\qquad \mathbf B=\mu\mathbf H,\qquad
+\nabla\times\mathbf H=\mathbf J,\qquad \nabla\cdot\mathbf B=0
+$$&lt;/p&gt;
+&lt;p&gt;束缚电流：$\mathbf J_{mV}=\nabla\times\mathbf M$，$\mathbf J_{mS}=\mathbf M\times\mathbf e_n$。
+线性均匀介质中 $\mathbf J_{mV}=\nabla\times(\chi_m\mathbf H)=\chi_m\mathbf J$，故&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$\chi_m\gt 0$（顺磁质）束缚电流与自由电流同向；$\chi_m\lt 0$（抗磁质）反向；&lt;/li&gt;
+&lt;li&gt;无自由电流处无体束缚电流；表面一般有面束缚电流（相当于螺线管）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/coax-field.webp&quot; alt=&quot;磁介质同轴线&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 4-3　课件：同轴线内导体电流（红）与磁介质中的磁力线（蓝）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（同轴线，内外导体间为磁介质）&lt;/strong&gt;：安培环路定理求各区域 $\mathbf B,\mathbf H$ ⇒ $\mathbf M=(\mu/\mu_0-1)\mathbf H$ ⇒ $\mathbf J_{mV}=\nabla\times\mathbf M$ 与 $\mathbf J_{mS}=\mathbf M\times\mathbf e_n$（$a$ 面与 $b$ 面，大小相等方向相反）。&lt;/p&gt;
+&lt;h3&gt;4.4 矢量磁位的微分方程&lt;/h3&gt;
+&lt;p&gt;库仑规范下&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^2\mathbf A=-\mu\mathbf J,\qquad \nabla^2\mathbf A=0\ (\text{无电流区})
+$$&lt;/p&gt;
+&lt;p&gt;直角坐标中分解为三个标量泊松方程，与电位方程形式一致，可借用静电场的解法。已知 $\mathbf A$ 后 $\mathbf B=\nabla\times\mathbf A$，也常用 $\mathbf A$ 求磁通。&lt;/p&gt;
+&lt;h3&gt;4.5 恒定磁场的边界条件&lt;/h3&gt;
+&lt;p&gt;$$
+B_{1n}=B_{2n},\qquad H_{1t}-H_{2t}=J_{SN}\ (\text{无面电流时 }H_{1t}=H_{2t})
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;方向关系&lt;/strong&gt;：无面电流时&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\tan\theta_1}{\tan\theta_2}=\frac{\mu_1}{\mu_2}
+$$&lt;/p&gt;
+&lt;p&gt;铁磁质与非铁磁质分界面（$\mu_1\gg\mu_2$）：只要 $\theta_1\neq90^\circ$，则 $\theta_2\to0$ ⇒ &lt;strong&gt;铁磁质内磁力线几乎平行于界面&lt;/strong&gt;，铁磁质表面近似等位面（磁位）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（有切口的铁心磁环）&lt;/strong&gt;：密绕 $N$ 匝、电流 $I$，安培环路 $\oint H\cdot\mathrm dl=NI$。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;无切口：$H=\dfrac{NI}{2\pi\rho}$，$B=\mu H$。&lt;/li&gt;
+&lt;li&gt;有切口（气隙长 $l_g$）：$H_{Fe}l_{Fe}+H_gl_g=NI$；由 $B_{Fe}=B_g\equiv B$ 得
+$$
+B=\frac{NI}{\dfrac{l_{Fe}}{\mu_{Fe}}+\dfrac{l_g}{\mu_0}}\approx\frac{\mu_0NI}{l_g}
+$$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;（$\mu_{Fe}\gg\mu_0$，气隙决定磁阻）。这就是&quot;气隙使磁通大幅下降&quot;的定量解释。&lt;/p&gt;
+&lt;h3&gt;4.6 电感&lt;/h3&gt;
+&lt;p&gt;$$
+\Psi=LI,\qquad L=\frac{\Psi}{I}\ (\mathrm H),\qquad M=\frac{\Psi_{21}}{I_1}=\frac{\Psi_{12}}{I_2}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;自感只与线圈几何、匝数、介质有关，与电流无关；粗导线分内自感（导线内部磁链）与外自感。&lt;/li&gt;
+&lt;li&gt;互感 $M_{12}=M_{21}$；$M_{12}\le\sqrt{L_1L_2}$。&lt;/li&gt;
+&lt;li&gt;计算套路：设 $I$ ⇒ $\mathbf B$（安培环路/毕奥–萨伐尔）⇒ 磁通 $\Phi=\int\mathbf B\cdot\mathrm d\mathbf S$ ⇒ 磁链 $\Psi=N\Phi$（或按内磁链积分）⇒ $L=\Psi/I$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;结构&lt;/th&gt;
+&lt;th&gt;电感&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;同轴线（单位长度，外自感）&lt;/td&gt;
+&lt;td&gt;$L_o=\dfrac{\mu_0}{2\pi}\ln\dfrac{b}{a}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;同轴线（单位长度，内自感）&lt;/td&gt;
+&lt;td&gt;$L_i=\dfrac{\mu_0}{8\pi}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;平行双线（单位长度）&lt;/td&gt;
+&lt;td&gt;$L=\dfrac{\mu_0}{\pi}\ln\dfrac{D}{a}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无限长螺线管（单位长度）&lt;/td&gt;
+&lt;td&gt;$L=\mu n^2S$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;4.7 磁场能量&lt;/h3&gt;
+&lt;p&gt;$$
+W_m=\frac12\sum_kL_kI_k^2+\sum_{j\lt k}M_{jk}I_jI_k
+=\frac12\int_V\mathbf A\cdot\mathbf J,\mathrm dV\quad(\text{体电流})
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{W_m=\frac12\int_V\mathbf H\cdot\mathbf B,\mathrm dV}
+\qquad
+w_m=\frac12\mathbf H\cdot\mathbf B=\frac12\mu H^2=\frac{B^2}{2\mu}\ (\mathrm{J/m^3})
+$$&lt;/p&gt;
+&lt;p&gt;对线性介质成立；也常写 $W_m=\frac12LI^2$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（同轴线单位长度磁场能量）&lt;/strong&gt;：分 $0\lt \rho\lt a$（内导体）、$a\lt \rho\lt b$（介质）、$\rho\gt b$ 三段，各段 $\mathbf H$ 由安培环路给出，积分 $\frac12\mu H^2$；注意到 $\rho\gt b$ 时内外电流抵消、$H=0$，故能量只在前两段。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;6　时变电磁场&lt;/h2&gt;
+&lt;h3&gt;5.1 波动方程&lt;/h3&gt;
+&lt;p&gt;无源（$\mathbf J=0,\rho_V=0$）、线性各向同性均匀媒质中，由麦克斯韦方程组消元得&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^2\mathbf E=\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}
++\mu\sigma\frac{\partial\mathbf E}{\partial t},\qquad
+\nabla^2\mathbf H=\mu\varepsilon\frac{\partial^2\mathbf H}{\partial t^2}
++\mu\sigma\frac{\partial\mathbf H}{\partial t}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;理想介质（$\sigma=0$）：$\nabla^2\mathbf E-\mu\varepsilon\dfrac{\partial^2\mathbf E}{\partial t^2}=0$，波速 $v=1/\sqrt{\mu\varepsilon}$。&lt;/li&gt;
+&lt;li&gt;时谐：$\nabla^2\mathbf E+k^2\mathbf E=0$（&lt;strong&gt;齐次亥姆霍兹方程&lt;/strong&gt;），$k=\omega\sqrt{\mu\varepsilon}$；导电媒质用 $K=\omega\sqrt{\mu\varepsilon_c}$。&lt;/li&gt;
+&lt;li&gt;有源：右端出现源项（$-\mu\partial\mathbf J/\partial t$ 等），为非齐次方程。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;物理图像&lt;/strong&gt;：变化的电场产生变化的磁场，变化的磁场又产生变化的电场，二者相互激发、交替前进 ⇒ 电磁波可脱离源传播。这也是引入辅助位函数的动机（直接解场量困难）。&lt;/p&gt;
+&lt;h3&gt;5.2 动态位 $\mathbf A$、$\varphi$ 与达朗贝尔方程&lt;/h3&gt;
+&lt;p&gt;因 $\nabla\cdot\mathbf B=0$ 引入 $\mathbf A$；因 $\nabla\times\mathbf E\neq0$，令&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf B=\nabla\times\mathbf A,\qquad \mathbf E=-\nabla\varphi-\frac{\partial\mathbf A}{\partial t}
+$$&lt;/p&gt;
+&lt;p&gt;位函数不唯一（规范不变性）：$\mathbf A&apos;=\mathbf A+\nabla\psi$，$\varphi&apos;=\varphi-\partial\psi/\partial t$。
+取&lt;strong&gt;洛伦兹规范&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf A=-\mu\varepsilon\frac{\partial\varphi}{\partial t}
+$$&lt;/p&gt;
+&lt;p&gt;则（不导电、线性、各向同性、有源媒质）&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\nabla^2\mathbf A-\mu\varepsilon\frac{\partial^2\mathbf A}{\partial t^2}=-\mu\mathbf J,\qquad
+\nabla^2\varphi-\mu\varepsilon\frac{\partial^2\varphi}{\partial t^2}=-\frac{\rho_V}{\varepsilon}}
+$$&lt;/p&gt;
+&lt;p&gt;即&lt;strong&gt;达朗贝尔方程&lt;/strong&gt;。时谐形式：&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^2\dot{\mathbf A}+k^2\dot{\mathbf A}=-\mu\dot{\mathbf J},\qquad
+\nabla^2\dot\varphi+k^2\dot\varphi=-\frac{\dot\rho_V}{\varepsilon}
+$$&lt;/p&gt;
+&lt;p&gt;洛伦兹规范的意义：$\mathbf A$ 只由 $\mathbf J$ 决定、$\varphi$ 只由 $\rho_V$ 决定，二者解耦；静态时退化为库仑规范 $\nabla\cdot\mathbf A=0$，波动方程退化为泊松方程。&lt;/p&gt;
+&lt;h3&gt;5.3 坡印廷定理与坡印廷矢量&lt;/h3&gt;
+&lt;p&gt;由 $\nabla\cdot(\mathbf E\times\mathbf H)=-\mathbf E\cdot\dfrac{\partial\mathbf D}{\partial t}-\mathbf H\cdot\dfrac{\partial\mathbf B}{\partial t}-\mathbf E\cdot\mathbf J$ 得&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;微分形式&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+-\nabla\cdot\mathbf S=\frac{\partial}{\partial t}(w_e+w_m)+p
+\qquad
+\begin{cases}
+w_e=\frac12\mathbf E\cdot\mathbf D,\quad w_m=\frac12\mathbf H\cdot\mathbf B\[2pt]
+p=\mathbf E\cdot\mathbf J=\sigma E^2
+\end{cases}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;积分形式&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+-\oint_S\mathbf S\cdot\mathrm d\mathbf S
+=\frac{\mathrm d}{\mathrm dt}\int_V(w_e+w_m)\mathrm dV+\int_Vp,\mathrm dV
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;坡印廷矢量&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S=\mathbf E\times\mathbf H\qquad(\mathrm{W/m^2})
+$$&lt;/p&gt;
+&lt;p&gt;方向 = 瞬时功率流动方向（$\mathbf E,\mathbf H,\mathbf S$ 右手螺旋），大小 = 单位面积瞬时功率。&lt;/p&gt;
+&lt;p&gt;物理意义：进入闭合面的电磁功率 = 体积内电磁储能增加率 + 焦耳热损耗功率。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/coax-poynting.webp&quot; alt=&quot;同轴线中的能流&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 5-1　课件：同轴线内外导体间的 $\mathbf E$（径向）与 $\mathbf H$（周向），$\mathbf S=\mathbf E\times\mathbf H$ 沿轴向，功率在介质中传输而非在导体中。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（同轴线传输功率）&lt;/strong&gt;：由高斯定理得 $E_\rho=\dfrac{U}{\rho\ln(b/a)}$，由安培环路得 $H_\varphi=\dfrac{I}{2\pi\rho}$，则&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S=\frac{UI}{2\pi\rho^2\ln(b/a)}\mathbf e_z,\qquad
+P=\int_a^bS_\rho,2\pi\rho,\mathrm d\rho=UI
+$$&lt;/p&gt;
+&lt;p&gt;（与电路结论一致，但物理上能量走的是导体&lt;strong&gt;外部&lt;/strong&gt;的介质空间。）
+再考虑有限电导率：导体表面 $S$ 有法向分量指向导体内部，积分所得即焦耳损耗 $I^2R$，说明&quot;能量从场进入导体变为热&quot;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结论（讨论题常考）&lt;/strong&gt;：导线只起&quot;引导能量&quot;作用，能量在导线周围的场中传输；频率升高时导线辐射损耗增大，可用同轴结构（金属套管屏蔽）约束能量。&lt;/p&gt;
+&lt;h3&gt;5.4 时谐电磁场（复数形式）&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf E(\mathbf r,t)=\mathrm{Re}[\dot{\mathbf E}(\mathbf r)e^{j\omega t}],
+\qquad
+\frac{\partial}{\partial t};\to;j\omega,\qquad
+\int\mathrm dt\to\frac{1}{j\omega}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;麦克斯韦方程组复数形式&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\dot{\mathbf H}=\dot{\mathbf J}+j\omega\dot{\mathbf D},\qquad
+\nabla\times\dot{\mathbf E}=-j\omega\dot{\mathbf B},\qquad
+\nabla\cdot\dot{\mathbf B}=0,\qquad
+\nabla\cdot\dot{\mathbf D}=\dot\rho_V
+$$&lt;/p&gt;
+&lt;p&gt;时谐好处：时空四维 → 空间三维；时域 → 频域；任意时变源可用傅里叶分解为各频谐波叠加。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;瞬时值与复矢量互换&lt;/strong&gt;：$\dot E=\lvert\dot E\rvert e^{j\phi}$ ⇒ $E(t)=\lvert\dot E\rvert\cos(\omega t+\phi)$。注意同一表达式里各分量相位要统一用余弦表示（否则会差 $90^\circ$）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（课件例 6-4-1）&lt;/strong&gt;：给定瞬时值 ⇒ 写成余弦形式取复振幅 ⇒ 由 $\nabla\times\dot{\mathbf E}=-j\omega\mu\dot{\mathbf H}$ 求 $\dot{\mathbf H}$ ⇒ 再取实部还原瞬时值。&lt;/p&gt;
+&lt;h3&gt;5.5 亥姆霍兹方程&lt;/h3&gt;
+&lt;p&gt;无源简单媒质：&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^2\dot{\mathbf E}+K^2\dot{\mathbf E}=0,\qquad
+\nabla^2\dot{\mathbf H}+K^2\dot{\mathbf H}=0,\qquad
+K=\omega\sqrt{\mu\varepsilon_c}=\omega\sqrt{\mu\varepsilon\left(1-j\frac{\sigma}{\omega\varepsilon}\right)}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;理想介质：$K=k=\omega\sqrt{\mu\varepsilon}$ 为实数。&lt;/li&gt;
+&lt;li&gt;导电媒质：引入复介电常数 $\varepsilon_c=\varepsilon-j\sigma/\omega$，则形式与理想介质完全相同；$\nabla\times\dot{\mathbf H}=j\omega\varepsilon_c\dot{\mathbf E}$，相当于把传导电流并入等效位移电流。&lt;/li&gt;
+&lt;li&gt;位函数的非齐次亥姆霍兹方程：$\nabla^2\dot{\mathbf A}+K^2\dot{\mathbf A}=-\mu\dot{\mathbf J}$，洛伦兹规范 $\nabla\cdot\dot{\mathbf A}=-j\omega\mu\varepsilon\dot\varphi$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;5.6 复坡印廷定理&lt;/h3&gt;
+&lt;p&gt;时谐量乘积的时间平均：$\overline{\mathbf A\times\mathbf B}=\frac12\mathrm{Re}(\dot{\mathbf A}\times\dot{\mathbf B}^&lt;em&gt;)$，$\overline{\mathbf A\cdot\mathbf B}=\frac12\mathrm{Re}(\dot{\mathbf A}\cdot\dot{\mathbf B}^&lt;/em&gt;)$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;复坡印廷矢量&lt;/strong&gt; $\ \dot{\mathbf S}=\dfrac12\dot{\mathbf E}\times\dot{\mathbf H}^*$，&lt;strong&gt;平均坡印廷矢量&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S_{av}=\mathrm{Re}(\dot{\mathbf S})=\frac12\mathrm{Re}(\dot{\mathbf E}\times\dot{\mathbf H}^*)
+\qquad(\mathrm{W/m^2})
+$$&lt;/p&gt;
+&lt;p&gt;复坡印廷定理：&lt;/p&gt;
+&lt;p&gt;$$
+-\oint_S\dot{\mathbf S}\cdot\mathrm d\mathbf S
+=\int_V\left(\frac12\sigma\lvert\dot{\mathbf E}\rvert^2\right)\mathrm dV
++j2\omega\int_V\left(\overline{w_m}-\overline{w_e}\right)\mathrm dV
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;实部 = 有功功率 = 焦耳热损耗平均值；&lt;/li&gt;
+&lt;li&gt;虚部 = 无功功率 = $2\omega$(磁场平均储能 − 电场平均储能)；两侧相等时无净无功交换。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;5.7 媒质的损耗与色散、唯一性定理&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;高频下 $\varepsilon,\mu,\sigma$ 都随频率变（色散），介质损耗用复介电常数虚部描述，损耗正切 $\tan\delta$。&lt;/li&gt;
+&lt;li&gt;良导体判据 $\sigma/(\omega\varepsilon)\gg1$；良介质反之；同一媒质低频/高频可不同。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;唯一性定理&lt;/strong&gt;：若 $t=0$ 时区域内 $\mathbf E,\mathbf H$ 已知，且 $t\ge0$ 时边界上 $\mathbf E$ 的切向分量或 $\mathbf H$ 的切向分量已知，则区域内电磁场唯一确定。⇒ 只要构造出满足方程和边界的解，就是唯一解（&quot;假设一个解再验证&quot;合法）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;7　平面电磁波&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;讨论前提：无界、线性、各向同性、均匀媒质中的&lt;strong&gt;无源&lt;/strong&gt;区，时谐场。
+均匀平面波：等相位面为平面，且等相位面上 $\mathbf E$、$\mathbf H$ 的大小和方向处处相同。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;6.1 理想介质中的均匀平面波&lt;/h3&gt;
+&lt;p&gt;设波沿 $+z$ 传播、$\mathbf E$ 沿 $x$：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\mathbf e_x\dot E_0e^{-jkz},\qquad
+\mathbf H=\mathbf e_y\frac{\dot E_0}{\eta}e^{-jkz},\qquad
+\eta=\sqrt{\frac{\mu}{\varepsilon}},\quad k=\omega\sqrt{\mu\varepsilon}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;核心关系&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf H=\frac{1}{\eta},\mathbf e_z\times\mathbf E,\qquad
+\mathbf E=\eta,\mathbf H\times\mathbf e_z
+$$&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-planewave.webp&quot; alt=&quot;均匀平面波&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-1　均匀平面波的三矢量关系（MATLAB 重绘）：$\mathbf E\perp\mathbf H\perp\mathbf k$，右手螺旋，等相位面上场量均匀。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;基本特性&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;TEM 波&lt;/strong&gt;：$E_z=H_z=0$，$\mathbf E,\mathbf H,\mathbf k$ 两两垂直且右手螺旋。&lt;/li&gt;
+&lt;li&gt;$\mathbf E$ 与 $\mathbf H$ 时间上&lt;strong&gt;同相&lt;/strong&gt;（$\eta$ 为实数）。&lt;/li&gt;
+&lt;li&gt;振幅不衰减（等振幅波），$\mathbf S_{av}$ 与 $z$ 无关。&lt;/li&gt;
+&lt;li&gt;无耗、无色散：$v_p=1/\sqrt{\mu\varepsilon}=\omega/k$ 与频率无关。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;参量与公式&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;量&lt;/th&gt;
+&lt;th&gt;公式&lt;/th&gt;
+&lt;th&gt;备注&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;周期、频率&lt;/td&gt;
+&lt;td&gt;$T=1/f=2\pi/\omega$&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;相位常数、波数&lt;/td&gt;
+&lt;td&gt;$\beta=k=\omega\sqrt{\mu\varepsilon}$&lt;/td&gt;
+&lt;td&gt;单位长度相位变化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;波长&lt;/td&gt;
+&lt;td&gt;$\lambda=2\pi/k=v_p/f$&lt;/td&gt;
+&lt;td&gt;相位变化 $2\pi$ 的距离&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;相速&lt;/td&gt;
+&lt;td&gt;$v_p=\omega/k=1/\sqrt{\mu\varepsilon}$&lt;/td&gt;
+&lt;td&gt;真空中等于 $c$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;波阻抗&lt;/td&gt;
+&lt;td&gt;$\eta=\sqrt{\mu/\varepsilon}$&lt;/td&gt;
+&lt;td&gt;真空中 $\eta_0=120\pi\approx377\ \Omega$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;能量关系&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+w_e=\frac12\varepsilon E^2,\qquad w_m=\frac12\mu H^2=\frac12\varepsilon E^2=w_e
+$$&lt;/p&gt;
+&lt;p&gt;（任意时刻、任意地点电场能量密度等于磁场能量密度。）&lt;/p&gt;
+&lt;p&gt;$$
+\overline{w_e}=\overline{w_m}=\frac14\varepsilon\lvert E_0\rvert^2,\qquad
+\overline w=\frac12\varepsilon\lvert E_0\rvert^2
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S_{av}=\frac12\mathrm{Re}(\dot{\mathbf E}\times\dot{\mathbf H}^*)
+=\mathbf e_z\frac{\lvert E_0\rvert^2}{2\eta},\qquad
+v_e=\frac{\lvert\mathbf S_{av}\rvert}{\overline w}=\frac{1}{\sqrt{\mu\varepsilon}}=v_p
+$$&lt;/p&gt;
+&lt;p&gt;（能速等于相速。）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例（课件 7-1-1）&lt;/strong&gt;：已知 $\mathbf H$ 求 $\eta,\varepsilon_r,\mathbf E,\mathbf S_{av}$。
+思路：从 $\mathbf H$ 的 $e^{-jkz}$ 读出 $k$、传播方向；$v_p=\omega/k$、$\eta=\lvert\mathbf E\rvert/\lvert\mathbf H\rvert$；由 $\mathbf E=\eta\mathbf H\times\mathbf e_z$ 定方向与相位；$\mathbf S_{av}=\frac12\lvert\mathbf E\rvert^2/\eta$。&lt;/p&gt;
+&lt;h3&gt;6.2 导电媒质中的均匀平面波&lt;/h3&gt;
+&lt;p&gt;$$
+\varepsilon_c=\varepsilon-j\frac{\sigma}{\omega},\qquad
+K=\omega\sqrt{\mu\varepsilon_c}=\beta-j\alpha,\qquad
+\Gamma=jK=\alpha+j\beta
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\mathbf e_xE_0e^{-\alpha z}e^{-j\beta z},\qquad
+\mathbf H=\mathbf e_y\frac{E_0}{\eta_c}e^{-\alpha z}e^{-j\beta z},\qquad
+\eta_c=\sqrt{\frac{\mu}{\varepsilon_c}}=\lvert\eta_c\rvert e^{j\theta}
+$$&lt;/p&gt;
+&lt;p&gt;其中 $\alpha$ 为衰减常数（Np/m）、$\beta$ 为相位常数（rad/m），$1,\mathrm{Np}=8.686,\mathrm{dB}$。&lt;/p&gt;
+&lt;p&gt;$$
+\alpha=\omega\sqrt{\frac{\mu\varepsilon}{2}\left[\sqrt{1+\left(\frac{\sigma}{\omega\varepsilon}\right)^2}-1\right]},\qquad
+\beta=\omega\sqrt{\frac{\mu\varepsilon}{2}\left[\sqrt{1+\left(\frac{\sigma}{\omega\varepsilon}\right)^2}+1\right]}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;特性&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;仍是 TEM 波、右手螺旋；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;衰减波&lt;/strong&gt;：振幅按 $e^{-\alpha z}$ 衰减，$\sigma$ 越大、频率越高衰减越快；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;色散&lt;/strong&gt;：$v_p=\omega/\beta$ 随频率变，信号会色散失真；&lt;/li&gt;
+&lt;li&gt;$\mathbf E$ 超前 $\mathbf H$ 相位 $\theta$（$0\lt \theta\lt \pi/4$），$\eta_c$ 为复数；&lt;/li&gt;
+&lt;li&gt;$\overline{w_m}\gt \overline{w_e}$（传导电流激发附加磁场）。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-skindepth.webp&quot; alt=&quot;趋肤深度&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-2　良导体趋肤深度 $\delta=\sqrt{2/(\omega\mu\sigma)}$ 随频率下降（MATLAB 重绘）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;良介质（$\sigma/\omega\varepsilon\ll1$）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\alpha\approx\frac{\sigma}{2}\sqrt{\frac{\mu}{\varepsilon}},\qquad
+\beta\approx\omega\sqrt{\mu\varepsilon},\qquad
+\eta_c\approx\eta\left(1-j\frac{\sigma}{2\omega\varepsilon}\right)
+$$&lt;/p&gt;
+&lt;p&gt;与理想介质几乎一样，只有微弱衰减。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;良导体（$\sigma/\omega\varepsilon\gg1$）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\alpha\approx\beta\approx\sqrt{\frac{\omega\mu\sigma}{2}}=\sqrt{\pi f\mu\sigma},\qquad
+\eta_c\approx(1+j)\sqrt{\frac{\omega\mu}{2\sigma}}=(1+j)\frac{1}{\sigma\delta},\qquad
+\theta=45^\circ
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;趋肤深度&lt;/strong&gt; $\delta=1/\alpha=\sqrt{\dfrac{2}{\omega\mu\sigma}}$：场幅衰减到表面值 $1/e$ 的深度；&lt;/li&gt;
+&lt;li&gt;相速 $v_p=\omega/\beta=\sqrt{2\omega/(\mu\sigma)}$，随频率增大，$\sigma$ 越大越慢、波长越短；&lt;/li&gt;
+&lt;li&gt;良导体中 $\eta_c$ 很小，$T=\dfrac{2\eta_c}{\eta_c+\eta_1}$ 很小，而 $H_{t0}=T E_{i0}/\eta_c$，故 $H_{t0}\approx2H_{i0}$（&lt;strong&gt;磁场的透射振幅约为入射的 2 倍&lt;/strong&gt;，与理想导体表面 $H=2H_i$ 的极限一致）；电场被强烈反射，$\sigma$ 越大 $\lvert\eta_c\rvert$ 越小、$\lvert\Gamma\rvert$ 越接近 1、$\lvert T\rvert$ 越小。&lt;/li&gt;
+&lt;li&gt;表面阻抗 $Z_S=R_S+jX_S=\eta_c$，$R_S=X_S=\dfrac{1}{\sigma\delta}=\sqrt{\dfrac{\omega\mu}{2\sigma}}$（单位方块电阻）；&lt;/li&gt;
+&lt;li&gt;单位面积平均损耗功率 $P_s=\dfrac12\lvert H_0\rvert^2R_S=\dfrac12\lvert J_S\rvert^2R_S$；&lt;/li&gt;
+&lt;li&gt;应用：电磁屏蔽（$\delta$ 越小屏蔽越有效）、微波器件镀银降损、高频电阻增大。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;例（海水中的传播）&lt;/strong&gt;：先判 $\sigma/(\omega\varepsilon)$ 判断良导体/不良导体，再套对应近似公式算 $\alpha,\beta,v_p,\lambda$，用 $e^{-2\alpha z}$ 算功率衰减。&lt;/p&gt;
+&lt;h3&gt;6.3 沿任意方向传播的均匀平面波&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf E=\dot{\mathbf E}_0e^{-j\mathbf k\cdot\mathbf r},\qquad
+\mathbf k=k,\mathbf e_k=k_x\mathbf e_x+k_y\mathbf e_y+k_z\mathbf e_z
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;等相位面：$\mathbf k\cdot\mathbf r=\text{const}$，即垂直于 $\mathbf k$ 的平面；&lt;/li&gt;
+&lt;li&gt;仍满足 $\mathbf H=\dfrac1\eta\mathbf e_k\times\mathbf E$、$\mathbf E\perp\mathbf k$、$\mathbf k\cdot\dot{\mathbf E}_0=0$；&lt;/li&gt;
+&lt;li&gt;波矢量 $\mathbf k$ 沿波传播方向，大小 $k=\omega\sqrt{\mu\varepsilon}$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;例（课件）&lt;/strong&gt;：已知 $\mathbf E$ 表达式或 $\mathbf k$ 与某分量，先用 $\mathbf k\cdot\mathbf E=0$ 求未知分量或常数 $A$，再求 $\eta$、$\lambda=2\pi/k$、$\mathbf S_{av}$。&lt;/p&gt;
+&lt;h3&gt;6.4 电磁波的极化&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;定义&lt;/strong&gt;：空间固定点上 $\mathbf E$ 矢端随时间变化的轨迹。&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=\mathbf e_xE_{xm}\cos(\omega t-kz+\phi_x)+\mathbf e_yE_{ym}\cos(\omega t-kz+\phi_y)
+$$&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;极化&lt;/th&gt;
+&lt;th&gt;条件（$\Delta\phi=\phi_y-\phi_x$）&lt;/th&gt;
+&lt;th&gt;轨迹&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;线极化&lt;/td&gt;
+&lt;td&gt;$\Delta\phi=0$ 或 $\pm\pi$&lt;/td&gt;
+&lt;td&gt;直线（斜率 $\pm E_{ym}/E_{xm}$）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;圆极化&lt;/td&gt;
+&lt;td&gt;$E_{xm}=E_{ym}$ 且 $\Delta\phi=\pm\pi/2$&lt;/td&gt;
+&lt;td&gt;圆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;椭圆极化&lt;/td&gt;
+&lt;td&gt;其他一般情形&lt;/td&gt;
+&lt;td&gt;椭圆（长轴与 $x$ 轴夹角 $\alpha$）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-polar.webp&quot; alt=&quot;极化的三种情形&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-3　三种极化状态下 $\mathbf E$ 矢端的轨迹（MATLAB 重绘，取 $z=0$）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-polar-helix.webp&quot; alt=&quot;圆极化螺旋&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-4　圆极化波的空间结构：固定时刻 $\mathbf E$ 的矢端沿 $z$ 呈螺旋线；左为右旋，右为左旋（MATLAB 重绘）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;旋向判别（关键，易错）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;沿 $+z$ 传播：$\mathbf E$ 逆时针旋转（从 $+z$ 端看）= 与传播方向成&lt;strong&gt;右手&lt;/strong&gt;螺旋，即&lt;strong&gt;右旋&lt;/strong&gt;；顺时针即左旋。&lt;/li&gt;
+&lt;li&gt;沿 $-z$ 传播时规则互换，务必&lt;strong&gt;先确定传播方向&lt;/strong&gt;再判断。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;复数判别（推荐，最不易错）&lt;/strong&gt;：沿 $+z$ 传播时，
+$$
+\dot E_y/\dot E_x=-j\ \ (\phi_y-\phi_x=-90^\circ)\ \Rightarrow\ \text{右旋},\qquad
+$$
+$$
+\dot E_y/\dot E_x=+j\ \ (\phi_y-\phi_x=+90^\circ)\ \Rightarrow\ \text{左旋}
+$$
+推导：$\dot E_y /\dot E_x=-j$ 时，$E_x=\cos\omega t$、$E_y=\cos(\omega t-90^\circ)=\sin\omega t$，矢端由 $+x$ 转向 $+y$（逆时针）。沿 $-z$ 传播时两条结论对调。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;分解与合成&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;任一线极化波可分解为两个等幅、旋向相反的圆极化波之和；&lt;/li&gt;
+&lt;li&gt;任意极化波可分解为两个正交线极化波之和；&lt;/li&gt;
+&lt;li&gt;两个正交、等幅、相位差 $90^\circ$ 的线极化波合成圆极化；相位差 $0$ 或 $180^\circ$ 合成线极化；振幅、相位任意则为椭圆极化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;例 1（课件 7-4-2 之(1)）&lt;/strong&gt;：$\dot{\mathbf E}=E_0(-\mathbf e_x+j\mathbf e_y)e^{-jkz}$，沿 $+z$ 传播。&lt;/p&gt;
+&lt;p&gt;写成振幅-相位形式：$\dot{\mathbf E}=E_0\left(\mathbf e_xe^{j\pi}+\mathbf e_ye^{j\pi/2}\right)e^{-jkz}$，故 $E_{xm}=E_{ym}=E_0$、$\phi_y-\phi_x=-\pi/2$，且 $\dot E_y/\dot E_x=-j$ ⇒ &lt;strong&gt;右旋圆极化波&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;（验证：$\mathbf E(t)=-E_0\cos(\omega t-kz)\mathbf e_x-E_0\sin(\omega t-kz)\mathbf e_y$，$z=0$ 处矢端由 $-\mathbf e_x$ 转向 $-\mathbf e_y$，逆时针 ⇒ 右手螺旋 ⇒ 右旋。）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例 2（课件 7-4-2 之(2)）&lt;/strong&gt;：$\dot{\mathbf E}=E_0(j\mathbf e_x-2j\mathbf e_y)e^{-jkz}$，即
+$\dot{\mathbf E}=E_0\left(\mathbf e_xe^{j\pi/2}-2\mathbf e_ye^{j\pi/2}\right)e^{-jkz}$，$E_{xm}\neq E_{ym}$ 但 $\phi_y-\phi_x=-\pi$（同相或反相）⇒ &lt;strong&gt;线极化波&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3&gt;6.5 相速、群速与色散&lt;/h3&gt;
+&lt;p&gt;$$
+v_p=\frac{\omega}{\beta},\qquad
+v_g=\frac{\mathrm d\omega}{\mathrm d\beta}
+=v_p-\lambda\frac{\mathrm dv_p}{\mathrm d\lambda}
+$$&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-group.webp&quot; alt=&quot;相速与群速&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-5　两个频率相近波的叠加：载波以 $v_p$ 传播、包络以 $v_g$ 传播（MATLAB 重绘）。&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;非色散媒质&lt;/strong&gt;（理想介质）：$v_p$ 与频率无关，$v_g=v_p$。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;正常色散&lt;/strong&gt;（$\mathrm dv_p/\mathrm d\lambda\gt 0$）：$v_g\lt v_p$；&lt;strong&gt;反常色散&lt;/strong&gt;：$v_g\gt v_p$。&lt;/li&gt;
+&lt;li&gt;能速 $v_e=\lvert\mathbf S_{av}\rvert/\overline w$：理想介质 $v_e=v_p$；色散媒质中正常色散时 $v_e\lt v_p$。&lt;/li&gt;
+&lt;li&gt;群速只对窄带信号、$\beta(\omega)$ 近似线性时有意义。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;6.6 垂直入射&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;理想介质分界面&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1},\qquad
+T=\frac{2\eta_2}{\eta_2+\eta_1},\qquad
+1+\Gamma=T
+$$&lt;/p&gt;
+&lt;p&gt;媒质 1 中（$z\lt 0$）合成波：&lt;/p&gt;
+&lt;p&gt;$$
+\dot E_1=\dot E_{i0}\left(e^{-j\beta_1z}+\Gamma e^{+j\beta_1z}\right)
+$$&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/standing-traveling.webp&quot; alt=&quot;行驻波&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-6　课件：$\lvert\Gamma\rvert\lt 1$ 时媒质 1 中为行驻波，波腹 $z_{\max}=-n\lambda_1/2$、波节 $z_{\min}=-(2n+1)\lambda_1/4$。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;特点&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;媒质 2 中为单向行波；媒质 1 中为&lt;strong&gt;行驻波&lt;/strong&gt;（波节处振幅不为 0）；&lt;/li&gt;
+&lt;li&gt;$\eta_2\gt \eta_1$ 时 $\Gamma\gt 0$，$z=0$ 处为&lt;strong&gt;电场波腹&lt;/strong&gt;，反之（$\Gamma\lt 0$）为&lt;strong&gt;波节&lt;/strong&gt;；&lt;/li&gt;
+&lt;li&gt;$\mathbf H$ 的腹、节位置与 $\mathbf E$ 正好相反。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;驻波比&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+S=\frac{\lvert E\rvert_{\max}}{\lvert E\rvert_{\min}}=\frac{1+\lvert\Gamma\rvert}{1-\lvert\Gamma\rvert},\qquad
+\lvert\Gamma\rvert=\frac{S-1}{S+1}
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$\lvert\Gamma\rvert=0$（$S=1$）：行波（无反射）；&lt;/li&gt;
+&lt;li&gt;$\lvert\Gamma\rvert=1$（$S=\infty$）：纯驻波（全反射）；&lt;/li&gt;
+&lt;li&gt;$0\lt \lvert\Gamma\rvert\lt 1$：行驻波（部分反射）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-standing.webp&quot; alt=&quot;驻波分布&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-7　不同反射系数下媒质 1 中电场振幅随 $z$ 的分布（MATLAB 重绘）：可看出 $S$ 与波节位置随 $\Gamma$ 的变化。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;功率关系&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S_{iav}=\frac{\lvert E_{i0}\rvert^2}{2\eta_1},\qquad
+\mathbf S_{rav}=-\lvert\Gamma\rvert^2\mathbf S_{iav},\qquad
+\mathbf S_{tav}=\lvert T\rvert^2\frac{\eta_1}{\eta_2}\mathbf S_{iav}
+$$&lt;/p&gt;
+&lt;p&gt;且 $\mathbf S_{iav}+\mathbf S_{rav}=\mathbf S_{tav}$，透射功率占比 $1-\lvert\Gamma\rvert^2$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;理想导体表面（$\eta_2=0$，$\Gamma=-1$，$T=0$）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\dot E_1=-j2E_{i0}\sin\beta_1z,\qquad
+\dot H_1=2\frac{E_{i0}}{\eta_1}\cos\beta_1z
+$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;纯驻波&lt;/strong&gt;，不传输能量（只有能量在电场与磁场间转换）；&lt;/li&gt;
+&lt;li&gt;导体表面（$z=0$）$E=0$、$H$ 最大，表面有感应面电流 $\mathbf J_S=\mathbf e_n\times\mathbf H$；&lt;/li&gt;
+&lt;li&gt;电场波节处即磁场波腹，相邻腹节间距 $\lambda/4$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/pec-standing.webp&quot; alt=&quot;理想导体驻波&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-8　课件：理想导体表面垂直入射的纯驻波，E、H 的腹节位置互换。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;良导体表面（$\eta_c$ 复数）&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\Gamma=\frac{\eta_c-\eta_1}{\eta_c+\eta_1}\approx-1\quad(\text{接近全反射})
+$$&lt;/p&gt;
+&lt;p&gt;透射波只进入约一个趋肤深度 $\delta$ 并被全部吸收，故表面单位面积吸收功率&lt;/p&gt;
+&lt;p&gt;$$
+P_S=\frac12\lvert H_{t0}\rvert^2R_S,\qquad
+R_S=\sqrt{\frac{\omega\mu}{2\sigma}}
+$$&lt;/p&gt;
+&lt;p&gt;与&quot;表面电流在表面电阻上的焦耳损耗&quot;一致。&lt;/p&gt;
+&lt;h3&gt;6.7 斜入射&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;概念&lt;/strong&gt;：入射面 = 入射线与分界面法线构成的平面；入射角/反射角/折射角 = 各射线与法线夹角。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/oblique-geom.webp&quot; alt=&quot;斜入射几何&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-9　课件：垂直极化（$\mathbf E\perp$ 入射面）斜入射时波矢量与 $\mathbf E$、$\mathbf H$ 的方向关系。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/parallel-pol-geom.webp&quot; alt=&quot;平行极化几何&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-10　课件：平行极化（$\mathbf E\parallel$ 入射面，$\mathbf H\perp$ 入射面）的对应几何关系。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;反射与折射定律&lt;/strong&gt;（相位匹配：三个波矢量的切向分量相等）&lt;/p&gt;
+&lt;p&gt;$$
+\theta_r=\theta_i,\qquad
+\frac{\sin\theta_i}{\sin\theta_t}=\frac{k_2}{k_1}=\frac{n_2}{n_1}
+\qquad\Longrightarrow\qquad
+n_1\sin\theta_i=n_2\sin\theta_t
+$$&lt;/p&gt;
+&lt;p&gt;非磁性介质 $n=\sqrt{\varepsilon_r}$。入射线、反射线、折射线在同一入射面内。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;反射系数与折射系数（非磁性介质）&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;极化&lt;/th&gt;
+&lt;th&gt;反射系数&lt;/th&gt;
+&lt;th&gt;折射系数&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;垂直极化（$\mathbf E\perp$ 入射面）&lt;/td&gt;
+&lt;td&gt;$\Gamma_\perp=\dfrac{n_1\cos\theta_i-n_2\cos\theta_t}{n_1\cos\theta_i+n_2\cos\theta_t}$&lt;/td&gt;
+&lt;td&gt;$T_\perp=\dfrac{2n_1\cos\theta_i}{n_1\cos\theta_i+n_2\cos\theta_t}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;平行极化（$\mathbf E\parallel$ 入射面）&lt;/td&gt;
+&lt;td&gt;$\Gamma_\parallel=\dfrac{n_2\cos\theta_i-n_1\cos\theta_t}{n_2\cos\theta_i+n_1\cos\theta_t}$&lt;/td&gt;
+&lt;td&gt;$T_\parallel=\dfrac{2n_1\cos\theta_i}{n_2\cos\theta_i+n_1\cos\theta_t}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;（按课件约定，$\mathbf H$ 取同向时平行极化 $\Gamma_\parallel$ 的分母为 $n_2\cos\theta_i+n_1\cos\theta_t$。）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;两种特殊现象&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（1）全反射&lt;/strong&gt;：光密 → 光疏（$n_1\gt n_2$），当 $\theta_i\gt \theta_c$ 时 $\sin\theta_t\gt 1$ 无实数解，反射系数的模为 1。临界角&lt;/p&gt;
+&lt;p&gt;$$
+\theta_c=\arcsin\frac{n_2}{n_1}
+$$&lt;/p&gt;
+&lt;p&gt;此时介质 2 中为沿界面传播、沿法向指数衰减的&lt;strong&gt;表面波&lt;/strong&gt;，法向平均能流为 0（无净能量进入介质 2）。应用：光纤（数值孔径 $\mathrm{NA}=\sqrt{n_1^2-n_2^2}$）、介质波导。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（2）全折射（布儒斯特角）&lt;/strong&gt;：平行极化波在&lt;/p&gt;
+&lt;p&gt;$$
+\tan\theta_B=\frac{n_2}{n_1}=\sqrt{\frac{\varepsilon_2}{\varepsilon_1}}
+\qquad\Longrightarrow\qquad
+\theta_B+\theta_t=90^\circ
+$$&lt;/p&gt;
+&lt;p&gt;时 $\Gamma_\parallel=0$，无反射；垂直极化波&lt;strong&gt;不会&lt;/strong&gt;发生全折射。应用：偏振滤波（布儒斯特窗）。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://luuton.github.io/images/electromagnetics/fig-fresnel.webp&quot; alt=&quot;Fresnel 曲线&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 6-11　反射系数随入射角的变化（MATLAB 重绘，$\varepsilon_r=4$）：左 空气→介质，$\theta_B=63.4^\circ$；右 介质→空气，$\theta_c=30^\circ$ 之后全反射。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;对理想导体表面斜入射&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;全反射，$E_{1t}=0$。合成波沿界面方向为行波、法向为纯驻波，是&lt;strong&gt;非均匀平面波&lt;/strong&gt;：垂直极化合成 &lt;strong&gt;TE 波&lt;/strong&gt;、平行极化合成 &lt;strong&gt;TM 波&lt;/strong&gt;。两块平行理想导体板可构成平行板波导，其中的波即导行波。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;斜入射解题套路&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;由 $\theta_i$ 用折射定律求 $\theta_t$（并判断是否全反射）；&lt;/li&gt;
+&lt;li&gt;判定极化类型，选对应的 $\Gamma$、$T$（注意 $\cos\theta_i$、$\cos\theta_t$ 的位置别记反）；&lt;/li&gt;
+&lt;li&gt;求反射波复振幅 $\dot E_{r0}=\Gamma\dot E_{i0}$；&lt;/li&gt;
+&lt;li&gt;写出入射/反射/透射波的 $\mathbf k$ 与偏振方向，叠加得合成场。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 A　公式速查&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;矢量恒等式&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times(\nabla u)=0,\qquad \nabla\cdot(\nabla\times\mathbf A)=0,\qquad
+\nabla\cdot(u\mathbf A)=u\nabla\cdot\mathbf A+\mathbf A\cdot\nabla u
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times(u\mathbf A)=u\nabla\times\mathbf A+\nabla u\times\mathbf A,\qquad
+\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\mathbf A-\mathbf A\cdot\nabla\times\mathbf B
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\nabla\times\mathbf A=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;静电场&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E=-\nabla\varphi,\quad \nabla^2\varphi=-\rho_V/\varepsilon,\quad
+C=Q/U,\quad W_e=\tfrac12\int\varepsilon E^2,\mathrm dV
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;恒定电场&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf J=\sigma\mathbf E,\quad \nabla\cdot\mathbf J=0,\quad
+p=\sigma E^2,\quad P=I^2R
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;恒定磁场&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf B=\nabla\times\mathbf A,\quad \nabla^2\mathbf A=-\mu\mathbf J,\quad
+\oint\mathbf H\cdot\mathrm dl=I,\quad L=\Psi/I,\quad W_m=\tfrac12\int\mu H^2,\mathrm dV
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;时变场&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf H=\mathbf J+\partial_t\mathbf D,\qquad
+\nabla\times\mathbf E=-\partial_t\mathbf B,\qquad
+\mathbf S=\mathbf E\times\mathbf H
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S_{av}=\tfrac12\mathrm{Re}(\dot{\mathbf E}\times\dot{\mathbf H}^*),\qquad
+\overline w=\tfrac14\varepsilon\lvert\dot{\mathbf E}\rvert^2+\tfrac14\mu\lvert\dot{\mathbf H}\rvert^2
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;平面波&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;$$
+\eta=\sqrt{\mu/\varepsilon},\quad k=\omega\sqrt{\mu\varepsilon},\quad
+\lambda=2\pi/k,\quad v_p=\omega/k,\quad
+\mathbf H=\frac{\mathbf e_k\times\mathbf E}{\eta}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1},\quad
+T=\frac{2\eta_2}{\eta_2+\eta_1},\quad
+S=\frac{1+\lvert\Gamma\rvert}{1-\lvert\Gamma\rvert},\quad
+\delta=\sqrt{\frac{2}{\omega\mu\sigma}}
+$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 B　易错点清单（考前必看）&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;符号与约定&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;时谐因子是 $e^{j\omega t}$，因此 $\partial_t\to j\omega$、$\nabla\times\mathbf E=-j\omega\mu\mathbf H$（负号别丢）、$\nabla\times\mathbf H=j\omega\varepsilon_c\mathbf E$。&lt;/li&gt;
+&lt;li&gt;复坡印廷矢量带 $1/2$：$\dot{\mathbf S}=\frac12\dot{\mathbf E}\times\dot{\mathbf H}^*$，平均坡印廷矢量再取实部。&lt;/li&gt;
+&lt;li&gt;课件写 $\Gamma=jK=\alpha+j\beta$，波因子为 $e^{-\Gamma z}=e^{-\alpha z}e^{-j\beta z}$；不要又把 $K$ 当作 $k$ 用。&lt;/li&gt;
+&lt;li&gt;波阻抗 $\eta=\sqrt{\mu/\varepsilon}$，不是 $\sqrt{\varepsilon/\mu}$；导电媒质用 $\eta_c=\sqrt{\mu/\varepsilon_c}$。&lt;/li&gt;
+&lt;li&gt;静电比拟：同一结构的 $C/G=\varepsilon/\sigma$。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;概念易错&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;散度是标量（通量源密度）、旋度是矢量（旋涡源密度）；无旋 ⟺ 可写梯度，无散 ⟺ 可写旋度，反之亦然。&lt;/li&gt;
+&lt;li&gt;静电场有源无旋；恒定磁场有旋无源；恒定电场无源无旋；一般时变场有源有旋。&lt;/li&gt;
+&lt;li&gt;$\frac12\mathbf D\cdot\mathbf E$ 是能量密度，$\frac12\rho_V\varphi$ 不是。&lt;/li&gt;
+&lt;li&gt;均匀导电媒质内部净电荷为零，但 $\mathbf E\neq0$、$\mathbf J\neq0$（理想导体除外）。&lt;/li&gt;
+&lt;li&gt;&quot;理想导体内部无场&quot;只对 $\sigma=\infty$；有限电导率导体内部有场、有趋肤深度。&lt;/li&gt;
+&lt;li&gt;理想导体表面：$E_t=0$、$D_n=\rho_S$、$B_n=0$、$\mathbf e_n\times\mathbf H=\mathbf J_S$。&lt;/li&gt;
+&lt;li&gt;全反射是平均功率全反射，不是场强为零；介质 2 中仍有表面波。&lt;/li&gt;
+&lt;li&gt;垂直极化波不会发生全折射；只有平行极化在布儒斯特角才无反射。&lt;/li&gt;
+&lt;li&gt;极化旋向必须先定传播方向；沿 $-z$ 传播时左右旋判据互换。&lt;/li&gt;
+&lt;li&gt;理想介质中 $\overline{w_e}=\overline{w_m}$；导电媒质中 $\overline{w_m}\gt \overline{w_e}$。&lt;/li&gt;
+&lt;li&gt;$\eta$ 为实数 ⇒ $\mathbf E,\mathbf H$ 同相；$\eta$ 为复数 ⇒ 有相位差（导电媒质中 $\mathbf E$ 超前 $\mathbf H$）。&lt;/li&gt;
+&lt;li&gt;驻波比 $S=1$ 为行波、$S\to\infty$ 为纯驻波；$\lvert\Gamma\rvert=1$ 对应理想导体或全反射。&lt;/li&gt;
+&lt;li&gt;行驻波的波节处振幅不为零（与纯驻波区分）。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;计算易错&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;圆柱/球坐标散度、旋度里的 $1/\rho$、$1/r$、$1/(r\sin\theta)$ 因子常漏；旋度行列式的第二列分别是 $\rho\mathbf e_\varphi$、$r\mathbf e_\theta$、$r\sin\theta\mathbf e_\varphi$。&lt;/li&gt;
+&lt;li&gt;用高斯定理求场，先判对称性并选对高斯面，$\mathbf E$ 或 $\mathbf D$ 要能提出积分号。&lt;/li&gt;
+&lt;li&gt;求电位先定参考点：无限大电荷分布不能取无穷远。&lt;/li&gt;
+&lt;li&gt;电偶极矩 $\mathbf p$ 由负电荷指向正电荷；磁偶极矩 $\mathbf m$ 与电流成右手螺旋。&lt;/li&gt;
+&lt;li&gt;矢量磁位的参考点影响 $\mathbf A$ 但不影响 $\mathbf B$；无限长电流取有限远参考点。&lt;/li&gt;
+&lt;li&gt;内自感不能漏：实心导线内磁链按部分磁链 $\mathrm d\Psi\propto(\rho/a)^2$ 积分。&lt;/li&gt;
+&lt;li&gt;边界条件中 $\mathbf e_n$ 由媒质 1 指向媒质 2，$D_{2n}-D_{1n}=\rho_S$ 的顺序别反。&lt;/li&gt;
+&lt;li&gt;磁环开气隙：$B$ 连续、$H$ 不连续，磁压降按 $H_{Fe}l_{Fe}+H_gl_g=NI$ 分配。&lt;/li&gt;
+&lt;li&gt;斜入射时 $1+\Gamma=T$ 一般不成立（只有垂直入射成立）；平行极化还有 $\mathbf H$ 方向约定引起的符号差别。&lt;/li&gt;
+&lt;li&gt;平均功率用 $\lvert\dot{\mathbf E}\rvert^2/(2\eta)$，别拿瞬时值直接平均。&lt;/li&gt;
+&lt;li&gt;衰减常数单位 Np/m，$1,\mathrm{Np}=8.686,\mathrm{dB}$。&lt;/li&gt;
+&lt;li&gt;算 $\alpha,\beta$ 前先判 $\sigma/(\omega\varepsilon)$ 属良介质还是良导体，套近似式又快又准。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 C　典型题型与解题模板&lt;/h2&gt;
+&lt;h3&gt;C1 已知场求源（散度/旋度）&lt;/h3&gt;
+&lt;p&gt;给 $\mathbf A(\mathbf r)$，求 $\nabla\cdot\mathbf A$、$\nabla\times\mathbf A$ 并判断场类型。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;模板&lt;/strong&gt;：看表达式的对称性选坐标系 → 套散度/旋度公式 → 为零则对应&quot;无源/无旋&quot;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例&lt;/strong&gt;：$\mathbf A=\rho^2\mathbf e_\rho$ ⇒ $\nabla\cdot\mathbf A=\frac1\rho\frac{\partial(\rho^3)}{\partial\rho}=3\rho$（有源），$\nabla\times\mathbf A=0$（无旋）。&lt;/p&gt;
+&lt;h3&gt;C2 高斯定理求电场（对称）&lt;/h3&gt;
+&lt;p&gt;均匀带电球、无限长圆柱、无限大平面、同轴线。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;模板&lt;/strong&gt;：判对称性 → 作高斯面（球面/同轴圆柱面/柱形盒） → $\oint\mathbf D\cdot\mathrm d\mathbf S=Q_f$ → 求 $\mathbf E$ → 需要时积分求 $\varphi$ → 由 $\mathbf P$ 求束缚电荷。&lt;/p&gt;
+&lt;h3&gt;C3 安培环路定理求磁场（对称）&lt;/h3&gt;
+&lt;p&gt;无限长直导线/圆柱导体/同轴线/无限大电流面/螺线管。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;模板&lt;/strong&gt;：判对称性 → 选圆形或矩形回路 → $\oint\mathbf H\cdot\mathrm dl=I_{内}$ → 分区域讨论 → 需要时求 $\mathbf M$、$\mathbf J_m$、$L$、$W_m$。&lt;/p&gt;
+&lt;h3&gt;C4 电容、电感、电阻的计算&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;电容：设 $q$ → $\mathbf E,\mathbf D$ → $U=\int\mathbf E\cdot\mathrm dl$ → $C=q/U$；&lt;/li&gt;
+&lt;li&gt;电感：设 $I$ → $\mathbf B$ → $\Phi$ → $\Psi$ → $L=\Psi/I$；&lt;/li&gt;
+&lt;li&gt;电阻：设 $I$ → $\mathbf J$ → $\mathbf E=\mathbf J/\sigma$ → $U=\int\mathbf E\cdot\mathrm dl$ → $R=U/I$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;共同点：&lt;strong&gt;先设一个激励量，求出场，再用积分定义求比值&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3&gt;C5 边值问题（泊松/拉普拉斯方程）&lt;/h3&gt;
+&lt;p&gt;平板电容含体电荷、同轴/同心球电位、两层介质分界面。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;模板&lt;/strong&gt;：选坐标系、写一维方程 → 积分两次得通解 → 用两个边界条件定常数 → $\mathbf E=-\nabla\varphi$ → 用分界面条件求 $\rho_S$。&lt;/p&gt;
+&lt;h3&gt;C6 时谐场计算&lt;/h3&gt;
+&lt;p&gt;已知瞬时值求复矢量或相反；由 $\mathbf E$ 求 $\mathbf H$；求 $\mathbf S_{av}$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;模板&lt;/strong&gt;：统一写成余弦 → 取复振幅 → 用 $\nabla\times\dot{\mathbf E}=-j\omega\mu\dot{\mathbf H}$ 或 $\dot{\mathbf H}=\frac{1}{\eta}\mathbf e_k\times\dot{\mathbf E}$ → $\mathbf S_{av}=\frac12\mathrm{Re}(\dot{\mathbf E}\times\dot{\mathbf H}^*)$ → 必要时还原瞬时值。&lt;/p&gt;
+&lt;h3&gt;C7 平面波特性与极化判别&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;从 $e^{-j\mathbf k\cdot\mathbf r}$ 读出 $\mathbf k$、$\omega$、$k$；&lt;/li&gt;
+&lt;li&gt;$\eta=\omega\mu/k$、$\lambda=2\pi/k$、$v_p=\omega/k$；&lt;/li&gt;
+&lt;li&gt;用 $\mathbf k\cdot\dot{\mathbf E}_0=0$ 求未知分量；&lt;/li&gt;
+&lt;li&gt;极化：比较两个垂直分量的振幅与相位差，套线/圆/椭圆判据，再判旋向；&lt;/li&gt;
+&lt;li&gt;若是导电媒质，先判良介质/良导体，用复 $\eta_c$、$K$。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;C8 反射、透射与驻波&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;垂直入射：$\Gamma=(\eta_2-\eta_1)/(\eta_2+\eta_1)$、$T=2\eta_2/(\eta_2+\eta_1)$；&lt;/li&gt;
+&lt;li&gt;求合成场、$S$、波腹与波节位置；&lt;/li&gt;
+&lt;li&gt;功率分配：$1-\lvert\Gamma\rvert^2$ 进入媒质 2；&lt;/li&gt;
+&lt;li&gt;斜入射：Snell 定律 → 选 $\Gamma_\perp$ 或 $\Gamma_\parallel$ → 反射波复振幅 → 叠加；&lt;/li&gt;
+&lt;li&gt;理想导体：$\Gamma=-1$，纯驻波，表面 $\mathbf J_S=\mathbf e_n\times\mathbf H$。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;C9 同轴线综合题（高频）&lt;/h3&gt;
+&lt;p&gt;$$
+E_\rho=\frac{U}{\rho\ln(b/a)},\qquad
+H_\varphi=\frac{I}{2\pi\rho},\qquad
+\mathbf S=\frac{UI}{2\pi\rho^2\ln(b/a)}\mathbf e_z,\qquad
+P=UI
+$$&lt;/p&gt;
+&lt;p&gt;$$
+C=\frac{2\pi\varepsilon}{\ln(b/a)},\qquad
+L=\frac{\mu_0}{2\pi}\ln\frac ba+\frac{\mu_0}{8\pi},\qquad
+R_S=\sqrt{\frac{\omega\mu}{2\sigma}}
+$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 D　四类场对照表&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;静电场&lt;/th&gt;
+&lt;th&gt;恒定电场&lt;/th&gt;
+&lt;th&gt;恒定磁场&lt;/th&gt;
+&lt;th&gt;时变电磁场&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;源&lt;/td&gt;
+&lt;td&gt;静止电荷 $\rho_V$&lt;/td&gt;
+&lt;td&gt;电源维持的电荷分布&lt;/td&gt;
+&lt;td&gt;恒定电流 $\mathbf J$&lt;/td&gt;
+&lt;td&gt;$\rho_V,\mathbf J$ 及其变化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;基本方程&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf E=0$，$\nabla\cdot\mathbf D=\rho_V$&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf E=0$，$\nabla\cdot\mathbf J=0$&lt;/td&gt;
+&lt;td&gt;$\nabla\times\mathbf H=\mathbf J$，$\nabla\cdot\mathbf B=0$&lt;/td&gt;
+&lt;td&gt;四个麦克斯韦方程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;场性质&lt;/td&gt;
+&lt;td&gt;有源无旋&lt;/td&gt;
+&lt;td&gt;无源无旋&lt;/td&gt;
+&lt;td&gt;有旋无源&lt;/td&gt;
+&lt;td&gt;有源有旋（互相激发）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;势函数&lt;/td&gt;
+&lt;td&gt;电位 $\varphi$&lt;/td&gt;
+&lt;td&gt;电位 $\varphi$&lt;/td&gt;
+&lt;td&gt;矢量磁位 $\mathbf A$&lt;/td&gt;
+&lt;td&gt;动态位 $\mathbf A,\varphi$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;位方程&lt;/td&gt;
+&lt;td&gt;$\nabla^2\varphi=-\rho_V/\varepsilon$&lt;/td&gt;
+&lt;td&gt;$\nabla^2\varphi=0$&lt;/td&gt;
+&lt;td&gt;$\nabla^2\mathbf A=-\mu\mathbf J$&lt;/td&gt;
+&lt;td&gt;达朗贝尔方程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;边界条件&lt;/td&gt;
+&lt;td&gt;$E_t$ 连续，$D_n$ 跳变 $\rho_S$&lt;/td&gt;
+&lt;td&gt;$E_t$、$J_n$ 连续&lt;/td&gt;
+&lt;td&gt;$B_n$ 连续，$H_t$ 跳变 $J_S$&lt;/td&gt;
+&lt;td&gt;$E_t$、$B_n$ 连续，$D_n$、$H_t$ 跳变&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;能量密度&lt;/td&gt;
+&lt;td&gt;$\frac12\varepsilon E^2$&lt;/td&gt;
+&lt;td&gt;焦耳损耗 $\sigma E^2$&lt;/td&gt;
+&lt;td&gt;$\frac12\mu H^2$&lt;/td&gt;
+&lt;td&gt;$\frac12\varepsilon E^2+\frac12\mu H^2$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;典型问题&lt;/td&gt;
+&lt;td&gt;电容、电场力&lt;/td&gt;
+&lt;td&gt;电阻、漏电、接地&lt;/td&gt;
+&lt;td&gt;电感、磁场力&lt;/td&gt;
+&lt;td&gt;波的传播、屏蔽&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 E　一页纸要点（考前十分钟）&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;$\nabla$ 三件套：&lt;strong&gt;梯度用标量场，散度看通量源，旋度看旋涡源&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;麦克斯韦四方程 = 两条旋度（电流与变化磁场激发场）+ 两条散度（电荷是电通量源、无磁荷）。&lt;/li&gt;
+&lt;li&gt;边界条件：&lt;strong&gt;E、B 连续，D、H 看面源&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;静态场：静电场有源无旋，恒定电场无源无旋，恒定磁场有旋无源。&lt;/li&gt;
+&lt;li&gt;位函数：$\mathbf E=-\nabla\varphi$、$\mathbf B=\nabla\times\mathbf A$；泊松方程是位与源的统一关系。&lt;/li&gt;
+&lt;li&gt;平面波三要素：$\eta=\sqrt{\mu/\varepsilon}$、$k=\omega\sqrt{\mu\varepsilon}$、$v_p=1/\sqrt{\mu\varepsilon}$，且 $\mathbf H=\mathbf e_k\times\mathbf E/\eta$。&lt;/li&gt;
+&lt;li&gt;导电媒质把 $\varepsilon$ 换成 $\varepsilon_c$ 后形式全同；$\alpha$ 管衰减、$\beta$ 管相位、$\delta=1/\alpha$ 管穿透。&lt;/li&gt;
+&lt;li&gt;极化：看两个分量的振幅与相位差，再判旋向与传播方向的螺旋关系。&lt;/li&gt;
+&lt;li&gt;垂直入射：$\Gamma=(\eta_2-\eta_1)/(\eta_2+\eta_1)$，$1+\Gamma=T$，$S=(1+\lvert\Gamma\rvert)/(1-\lvert\Gamma\rvert)$。&lt;/li&gt;
+&lt;li&gt;斜入射：Snell 定律 + 垂直/平行两套 Fresnel 系数；全反射看临界角，全折射看布儒斯特角。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 F　关于插图&lt;/h2&gt;
+&lt;p&gt;本文插图分两类：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;MATLAB 重绘&lt;/strong&gt;：三种坐标系、电偶极子、均匀平面波、趋肤深度、极化轨迹、
+相速与群速、行驻波、Fresnel 曲线等，按课件结论重新绘制，线条与标注更清晰；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;课件裁切&lt;/strong&gt;：柱/球坐标示意、边界条件、同轴线场与坡印廷矢量、
+斜入射几何等，直接取自课程 PPT，保留原始标注。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;复习建议：先按&quot;麦克斯韦方程组 + 边界条件&quot;与&quot;平面波&quot;两条主线过公式，再用附录 B 的 30 条易错点自查，最后按附录 C 的模板各做一道题。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 G　第 3 章题目解答（3.28–3.34）&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;题目来源：教材 3.28、3.30、3.32、3.33、3.34
+说明：3-28、3-30、3-32 为静电场 / 恒定电场问题；3-33、3-34 为恒定电流场（导电媒质）问题。
+数学约定：$\mathbf e_\rho,\mathbf e_\theta,\mathbf e_r$ 为对应坐标的单位矢量，$\varepsilon_0$ 为真空介电常数。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;题 3-28　两种介质分界面上带电荷的导体球&lt;/h3&gt;
+&lt;p&gt;半径为 $a$、带电量为 $q$ 的导体球，球心位于两种介质的分界面上（分界面为无限大平面），两种介质的介电常数分别为 $\varepsilon_1$（上半空间）、$\varepsilon_2$（下半空间）。&lt;/p&gt;
+&lt;h4&gt;(1) 导体球外的电场强度&lt;/h4&gt;
+&lt;p&gt;由对称性，场强沿径向 $\mathbf E=E(r)\mathbf e_r$。在分界面上径向即为切向，切向 $E$ 连续，故上下两个质中的 $E(r)$ 相同。&lt;/p&gt;
+&lt;p&gt;作半径 $r\ (r&amp;gt;a)$ 的高斯球面，上半球面贡献 $\varepsilon_1 E\cdot 2\pi r^2$，下半球面贡献 $\varepsilon_2 E\cdot 2\pi r^2$：&lt;/p&gt;
+&lt;p&gt;$$
+\oint \mathbf D\cdot d\mathbf S=(\varepsilon_1+\varepsilon_2)E\cdot 2\pi r^2=q&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf E=\frac{q}{2\pi(\varepsilon_1+\varepsilon_2)r^{2}},\mathbf e_r,\qquad r&amp;gt;a\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(2) 球外表面的自由电荷与束缚电荷面密度&lt;/h4&gt;
+&lt;p&gt;自由电荷面密度 $\sigma_f=\mathbf D\cdot\mathbf n=\varepsilon E(a)$：&lt;/p&gt;
+&lt;p&gt;$$
+\sigma_{f1}=\frac{\varepsilon_1 q}{2\pi(\varepsilon_1+\varepsilon_2)a^{2}}\ (\text{上半球}),\qquad
+\sigma_{f2}=\frac{\varepsilon_2 q}{2\pi(\varepsilon_1+\varepsilon_2)a^{2}}\ (\text{下半球})&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;束缚电荷面密度 $\sigma_b=-P_n=-(\varepsilon-\varepsilon_0)E(a)$：&lt;/p&gt;
+&lt;p&gt;$$
+\sigma_{b1}=-\frac{(\varepsilon_1-\varepsilon_0)q}{2\pi(\varepsilon_1+\varepsilon_2)a^{2}},\qquad
+\sigma_{b2}=-\frac{(\varepsilon_2-\varepsilon_0)q}{2\pi(\varepsilon_1+\varepsilon_2)a^{2}}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：当 $\varepsilon_1=\varepsilon_2=\varepsilon$ 时，总束缚电荷 $=-\dfrac{q(\varepsilon-\varepsilon_0)}{\varepsilon}$，与已知结论一致。
+且恒有 $\sigma_f+\sigma_b=\varepsilon_0 E(a)$。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(3) 导体球的电容&lt;/h4&gt;
+&lt;p&gt;$$
+U=\int_a^{\infty}E,dr=\frac{q}{2\pi(\varepsilon_1+\varepsilon_2)a}
+\quad\Longrightarrow\quad
+\boxed{\ C=\frac{q}{U}=2\pi(\varepsilon_1+\varepsilon_2)a\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(4) 总的静电能量&lt;/h4&gt;
+&lt;p&gt;$$
+W=\frac12 qU=\boxed{\ \frac{q^{2}}{4\pi(\varepsilon_1+\varepsilon_2)a}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（亦可由 $W=\dfrac12\displaystyle\int \mathbf D\cdot\mathbf E,dV$ 得到相同结果。）&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;题 3-30　同轴线中能量分布（证明）&lt;/h3&gt;
+&lt;p&gt;同轴线内导体外半径为 $a$，外导体内半径为 $b$，其间介质介电常数为 $\varepsilon$。证明：单位长度同轴线所储存的电场能量有一半是在半径 $a\le\rho\le\sqrt{ab}$ 的区域内。&lt;/p&gt;
+&lt;p&gt;设内导体单位长度电荷为 $\lambda$，则&lt;/p&gt;
+&lt;p&gt;$$
+E(\rho)=\frac{\lambda}{2\pi\varepsilon\rho},\qquad
+w=\frac12\varepsilon E^{2}=\frac{\lambda^{2}}{8\pi^{2}\varepsilon\rho^{2}}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;半径 $a$ 到 $R$ 之间单位长度储能：&lt;/p&gt;
+&lt;p&gt;$$
+W(R)=\int_a^{R} w\cdot 2\pi\rho,d\rho
+=\frac{\lambda^{2}}{4\pi\varepsilon}\int_a^{R}\frac{d\rho}{\rho}
+=\frac{\lambda^{2}}{4\pi\varepsilon}\ln\frac{R}{a}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;全程（$a\to b$）单位长度总储能：&lt;/p&gt;
+&lt;p&gt;$$
+W_{\text{tot}}=\frac{\lambda^{2}}{4\pi\varepsilon}\ln\frac{b}{a}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;令 $W(R)=\dfrac12 W_{\text{tot}}$：&lt;/p&gt;
+&lt;p&gt;$$
+\ln\frac{R}{a}=\frac12\ln\frac{b}{a}=\ln\sqrt{\frac{b}{a}}
+\quad\Longrightarrow\quad
+\boxed{\ R=\sqrt{ab}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;即单位长度电场能量的一半储存在 $a\le\rho\le\sqrt{ab}$ 的区域内。$\blacksquare$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;题 3-32　两层导电媒质的同轴线（恒定电流场）&lt;/h3&gt;
+&lt;p&gt;内导体外半径为 $a$，外导体内半径为 $c$。$a\le\rho\le b$ 为介质 1（$\varepsilon_1,\gamma_1$），$b\le\rho\le c$ 为介质 2（$\varepsilon_2,\gamma_2$），分界面为半径 $b$ 的圆柱面。内导体电位 $U$，外导体电位为零。&lt;/p&gt;
+&lt;p&gt;设单位长度径向电流为 $I$，则 $\mathbf J=\dfrac{I}{2\pi\rho}\mathbf e_\rho$。恒定电流下 $J$ 法向连续，两区 $J$ 相同。&lt;/p&gt;
+&lt;h4&gt;(1) 两种介质中的 $\mathbf J$ 和 $\mathbf E$&lt;/h4&gt;
+&lt;p&gt;$$
+\mathbf J=\frac{I}{2\pi\rho},\mathbf e_\rho,\qquad
+\mathbf E_1=\frac{\mathbf J}{\gamma_1}=\frac{I}{2\pi\gamma_1\rho},\mathbf e_\rho,\qquad
+\mathbf E_2=\frac{\mathbf J}{\gamma_2}=\frac{I}{2\pi\gamma_2\rho},\mathbf e_\rho&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;由电位差确定 $I$：&lt;/p&gt;
+&lt;p&gt;$$
+U=\int_a^{b}E_1,d\rho+\int_b^{c}E_2,d\rho
+=\frac{I}{2\pi}\left[\frac1{\gamma_1}\ln\frac{b}{a}+\frac1{\gamma_2}\ln\frac{c}{b}\right]
+\equiv \frac{I}{2\pi}A&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;其中 $A=\dfrac1{\gamma_1}\ln\dfrac{b}{a}+\dfrac1{\gamma_2}\ln\dfrac{c}{b}$，故 $I=\dfrac{2\pi U}{A}$，于是&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf E_1=\frac{U}{\gamma_1\rho A},\mathbf e_\rho,\quad
+\mathbf E_2=\frac{U}{\gamma_2\rho A},\mathbf e_\rho,\quad
+\mathbf J=\frac{U}{\rho A},\mathbf e_\rho\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(2) 分界面（$\rho=b$）上的自由电荷面密度&lt;/h4&gt;
+&lt;p&gt;$$
+\sigma_f=D_{1n}-D_{2n}=\varepsilon_1 E_1(b)-\varepsilon_2 E_2(b)
+=\boxed{\ \frac{U}{bA}\left(\frac{\varepsilon_1}{\gamma_1}-\frac{\varepsilon_2}{\gamma_2}\right)\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(3) 内外导体之间单位长度的电阻&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ R=\frac{U}{I}=\frac{A}{2\pi}
+=\frac{1}{2\pi}\left[\frac{1}{\gamma_1}\ln\frac{b}{a}+\frac{1}{\gamma_2}\ln\frac{c}{b}\right]\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（即两段绝缘电阻串联。）&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;题 3-33　扇形双层导体弧片（串联型）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;已知&lt;/strong&gt;：$a=30\ \text{cm}=0.3,\text{m}$，$b=45\ \text{cm}=0.45,\text{m}$，片厚 $h=2,\text{mm}=0.002,\text{m}$，
+$\gamma_1=6.5\times10^{7},\text{S/m}$，$\gamma_2=1.2\times10^{7},\text{S/m}$。
+电极 $A$（$\theta=\pi/2$）电位 $30,\text{V}$，电极 $B$（$\theta=0$）电位 $0$；两弧片在 $\theta=\pi/4$ 处相接，分界面 $MN$ 为径向线。
+设介质 1 占 $\theta\in[\pi/4,\pi/2]$，介质 2 占 $\theta\in[0,\pi/4]$。&lt;/p&gt;
+&lt;p&gt;电位只与 $\theta$ 有关：$\mathbf E=-\dfrac1\rho\dfrac{d\phi}{d\theta}\mathbf e_\theta$，
+由 $\nabla\cdot\mathbf J=0$（$J_\theta$ 与 $\theta$ 无关）得 $\mathbf J=\dfrac{C}{\rho}\mathbf e_\theta$。
+分界面 $\theta=\pi/4$ 处 $J_\theta$ 连续，故两区 $C$ 相同（串联，电流处处相等）。&lt;/p&gt;
+&lt;p&gt;取 $\phi_2(0)=0$：&lt;/p&gt;
+&lt;p&gt;$$
+\phi_2(\theta)=-\frac{C\theta}{\gamma_2},\qquad
+\phi_1(\theta)=A_1-\frac{C\theta}{\gamma_1}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;由 $\phi_1(\pi/4)=\phi_2(\pi/4)$ 与 $\phi_1(\pi/2)=U$ 解得&lt;/p&gt;
+&lt;p&gt;$$
+C=-\frac{4U\gamma_1\gamma_2}{\pi(\gamma_1+\gamma_2)}=-3.869\times10^{8}\ \text{A/m}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(1) 两种导体弧片内的电位分布&lt;/h4&gt;
+&lt;p&gt;$$
+\phi_1(\theta)=\frac{U\big[(\gamma_1-\gamma_2)+\frac{4\gamma_2}{\pi}\theta\big]}{\gamma_1+\gamma_2},\qquad \frac{\pi}{4}\le\theta\le\frac{\pi}{2}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\phi_2(\theta)=\frac{4U\gamma_1}{\pi(\gamma_1+\gamma_2)},\theta,\qquad 0\le\theta\le\frac{\pi}{4}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;代入数值：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \phi_1(\theta)=20.65+5.95,\theta\ \text{(V)}\ (\text{弧度}),\qquad
+\phi_2(\theta)=32.24,\theta\ \text{(V)}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：$\theta=\pi/4$ 处两式均约 $25.3,\text{V}$；$\theta=\pi/2$ 处为 $30,\text{V}$。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 总电流 $I$ 与 $A$、$B$ 间的电阻&lt;/h4&gt;
+&lt;p&gt;$$
+I=\int_a^{b}\mathbf J\cdot h,d\rho=|C|,h\ln\frac{b}{a}
+=3.869\times10^{8}\times0.002\times\ln1.5\approx3.14\times10^{5}\ \text{A}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ I\approx3.14\times10^{5}\ \text{A},\qquad R=\frac{U}{I}\approx9.56\times10^{-5}\ \Omega\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（公式：$R=\dfrac{\pi!\left(\frac1{\gamma_1}+\frac1{\gamma_2}\right)}{4h\ln(b/a)}$，为两段电阻串联。）&lt;/p&gt;
+&lt;h4&gt;(3) 分界面 $MN$ 上的自由电荷面密度&lt;/h4&gt;
+&lt;p&gt;$$
+\sigma_f=D_{1n}-D_{2n}=\frac{C}{\rho}\left(\frac{\varepsilon_1}{\gamma_1}-\frac{\varepsilon_2}{\gamma_2}\right)
+=J\left(\frac{\varepsilon_1}{\gamma_1}-\frac{\varepsilon_2}{\gamma_2}\right),\qquad J=\frac{|C|}{\rho}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;若两金属薄片取 $\varepsilon_1=\varepsilon_2=\varepsilon_0$：&lt;/p&gt;
+&lt;p&gt;$$
+\sigma_f=\varepsilon_0,\frac{|C|}{\rho}\left(\frac1{\gamma_1}-\frac1{\gamma_2}\right)
+\approx\frac{2.33\times10^{-10}}{\rho}\ \text{C/m}^{2}\quad(\rho\ \text{以 m 计})&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;题 3-34　电极改在内、外圆弧处（并联型）&lt;/h3&gt;
+&lt;p&gt;将电极 $A$ 改在内圆弧（$\rho=a$，$30,\text{V}$），$B$ 改在外圆弧（$\rho=b$，$0,\text{V}$）。&lt;/p&gt;
+&lt;p&gt;此时电位只与 $\rho$ 有关，$\phi=\phi(\rho)$，$\mathbf E=-\dfrac{d\phi}{d\rho}\mathbf e_\rho$。
+径向为 $MN$ 的切向，故两片中 $\mathbf E$ 相同，$\mathbf J_1=\gamma_1\mathbf E$，$\mathbf J_2=\gamma_2\mathbf E$，两片&lt;strong&gt;并联&lt;/strong&gt;导电。&lt;/p&gt;
+&lt;p&gt;$$
+I=\frac{\pi}{4}h\rho E(\gamma_1+\gamma_2),\qquad U=\int_a^{b}E,d\rho&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(1) 电位分布（两片相同，与 $\theta$ 无关）&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ \phi(\rho)=\frac{U\ln\frac{b}{\rho}}{\ln\frac{b}{a}}
+=\frac{30\ln\frac{0.45}{\rho}}{\ln1.5}\ \text{(V)}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;$\phi(a)=30,\text{V}$，$\phi(b)=0$。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 总电流 $I$ 与 $A$、$B$ 间的电阻&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ R=\frac{4\ln\frac{b}{a}}{\pi h(\gamma_1+\gamma_2)}\approx3.35\times10^{-6}\ \Omega,
+\qquad I=\frac{U}{R}\approx8.95\times10^{6}\ \text{A}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(3) 分界面 $MN$ 上的自由电荷面密度&lt;/h4&gt;
+&lt;p&gt;此时电流方向（径向）与 $MN$ 平行，$MN$ 的法向分量为零，无自由电荷堆积：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \sigma_f=0\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;小结：3-33 与 3-34 的对比&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;3-33（电极在侧边 A、B）&lt;/th&gt;
+&lt;th&gt;3-34（电极在内、外圆弧）&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;连接方式&lt;/td&gt;
+&lt;td&gt;两弧片&lt;strong&gt;串联&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;两弧片&lt;strong&gt;并联&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电位变量&lt;/td&gt;
+&lt;td&gt;$\phi=\phi(\theta)$&lt;/td&gt;
+&lt;td&gt;$\phi=\phi(\rho)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;场方向&lt;/td&gt;
+&lt;td&gt;$\mathbf e_\theta$ 方向&lt;/td&gt;
+&lt;td&gt;$\mathbf e_\rho$ 方向&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;分界面 $MN$&lt;/td&gt;
+&lt;td&gt;与 $\mathbf E$ 垂直，有自由电荷&lt;/td&gt;
+&lt;td&gt;与 $\mathbf E$ 平行，$\sigma_f=0$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电阻&lt;/td&gt;
+&lt;td&gt;$R\propto\left(\dfrac1{\gamma_1}+\dfrac1{\gamma_2}\right)$&lt;/td&gt;
+&lt;td&gt;$R\propto\dfrac{1}{\gamma_1+\gamma_2}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 H　第 5 章习题解答（5.1–5.22）与 6.1&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;题号：&lt;strong&gt;5.1、5.2、5.4、5.6、5.12、5.15、5.22、6.1&lt;/strong&gt;
+题面见同目录 7 张截图。
+约定：$\mu_0=4\pi\times10^{-7}\ \text{H/m}$，$\varepsilon_0=8.854\times10^{-12}\ \text{F/m}$，
+$c=3\times10^{8}\ \text{m/s}$，$c=1/\sqrt{\mu_0\varepsilon_0}$。
+全部结果已用 &lt;code&gt;numpy&lt;/code&gt; / &lt;code&gt;scipy&lt;/code&gt; 数值积分或有限差分复核。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.1　均匀带状面电流的磁感应强度&lt;/h3&gt;
+&lt;p&gt;宽 $b$ 的无限长带状面电流（位于 $xOy$ 面，$x$ 方向无限、$y\in[-b/2,b/2]$），
+面电流密度 $\mathbf K=K_0\mathbf e_x$，求 $P(0,0,z)$ 处的 $\mathbf B$（$\mu_0$）。&lt;/p&gt;
+&lt;h4&gt;1. 取元、定方向&lt;/h4&gt;
+&lt;p&gt;在 $y=y&apos;$ 处取宽 $\mathrm dy&apos;$ 的条带，相当于一根沿 $x$ 方向的无限长线电流&lt;/p&gt;
+&lt;p&gt;$$
+\mathrm dI=K_0,\mathrm dy&apos;&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;线电流的磁场大小 $\mathrm dB=\dfrac{\mu_0,\mathrm dI}{2\pi\rho}$，方向为 $\hat{\mathbf x}\times\hat{\mathbf R}$。
+源点到场点 $\mathbf R=(0,-y&apos;,z)$，$\rho=\sqrt{y&apos;^2+z^{2}}$：&lt;/p&gt;
+&lt;p&gt;$$
+\hat{\mathbf x}\times\hat{\mathbf R}
+=\frac{1}{\rho},\mathbf e_x\times\left(-y&apos;\mathbf e_y+z\mathbf e_z\right)
+=\frac{1}{\rho}\left(-z,\mathbf e_y-y&apos;,\mathbf e_z\right)&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;故&lt;/p&gt;
+&lt;p&gt;$$
+\mathrm d\mathbf B=\frac{\mu_0K_0,\mathrm dy&apos;}{2\pi\left(y&apos;^2+z^2\right)}
+\left(-z,\mathbf e_y-y&apos;,\mathbf e_z\right)&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;2. 积分&lt;/h4&gt;
+&lt;p&gt;$$
+B_y=-\frac{\mu_0K_0z}{2\pi}\int_{-b/2}^{b/2}\frac{\mathrm dy&apos;}{y&apos;^2+z^2}
+=-\frac{\mu_0K_0z}{2\pi|z|}\cdot2\arctan\frac{b}{2|z|}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+B_z=-\frac{\mu_0K_0}{2\pi}\int_{-b/2}^{b/2}\frac{y&apos;,\mathrm dy&apos;}{y&apos;^2+z^2}
+=-\frac{\mu_0K_0}{4\pi}\Big[\ln(y&apos;^2+z^2)\Big]_{-b/2}^{b/2}=0&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;3. 结果&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B=-\mathbf e_y,\frac{\mu_0K_0}{\pi}\arctan\frac{b}{2z}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（该式对 $z&amp;gt;0$、$z&amp;lt;0$ 统一成立：$\arctan$ 为奇函数，$z\to-z$ 时 $\mathbf B$ 反号。）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;两个极限校验&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$z\to0$：$\arctan\dfrac{b}{2z}\to\dfrac{\pi}{2}$ ⇒ $\mathbf B\to-\dfrac{\mu_0K_0}{2}\mathbf e_y$，
+正是无限大电流片的 $\pm\dfrac{\mu_0}{2}\mathbf K\times\mathbf n$ 结果（$\mathbf e_x\times\mathbf e_z=-\mathbf e_y$）。&lt;/li&gt;
+&lt;li&gt;$z\to\infty$：$\arctan\dfrac{b}{2z}\approx\dfrac{b}{2z}$ ⇒ $B\sim-\dfrac{\mu_0K_0b}{2\pi z}=-\dfrac{\mu_0I}{2\pi z}$
+（$I=K_0b$），退化为线电流场，合理。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;数值复核&lt;/strong&gt;：取 $b=0.4$、$K_0=1$，与 $\int_{-b/2}^{b/2}$ 数值积分逐点相符（相对误差 $&amp;lt;10^{-12}$）。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.2　无限大载流导体板的磁场（安培环路定理）&lt;/h3&gt;
+&lt;p&gt;导体板厚度 $d$（$|x|\le d/2$），平行于 $yOz$ 面，恒定电流密度 $\mathbf J=J_0\mathbf e_z$，$\mu_0$ 处处相同。&lt;/p&gt;
+&lt;h4&gt;1. 对称性分析&lt;/h4&gt;
+&lt;p&gt;板在 $y,z$ 方向无限，电流沿 $z$。故场量与 $y,z$ 无关，只可能是 $x$ 的函数；
+由 $\mathbf J\parallel\mathbf e_z$ 与对称性（$\mathbf B\perp\mathbf J$、$\mathbf B\perp\mathbf e_x$）得&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf B=B_y(x),\mathbf e_y&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;电流沿 $+z$ 时，由右手定则 $x&amp;gt;0$ 一侧 $\mathbf B$ 沿 $+\mathbf e_y$；
+又因板对 $x=0$ 面对称、电流同向，$\mathbf B$ 关于 $x$ 为&lt;strong&gt;奇函数&lt;/strong&gt;：$B_y(-x)=-B_y(x)$。&lt;/p&gt;
+&lt;h4&gt;2. 安培环路定理&lt;/h4&gt;
+&lt;p&gt;取矩形回路：两条长 $L$ 的边平行于 $y$（分别位于 $x_1,x_2$），另两条边平行于 $x$。&lt;/p&gt;
+&lt;p&gt;$$
+\oint\mathbf B\cdot\mathrm d\mathbf l=\left[B_y(x_2)-B_y(x_1)\right]L&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（1）板内 $|x|\le d/2$&lt;/strong&gt;：取 $x_1=-x,\ x_2=x$。&lt;/p&gt;
+&lt;p&gt;$$
+2B_y(x)L=\mu_0 J_0,(2x)L\ \Longrightarrow\ B_y(x)=\mu_0J_0x&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;（2）板外 $|x|&amp;gt;d/2$&lt;/strong&gt;：取对称回路，回路只穿过厚度 $d$ 的载流区。&lt;/p&gt;
+&lt;p&gt;$$
+2B_y(x)L=\mu_0J_0,d,L\ \Longrightarrow\ B_y(x)=\frac{\mu_0J_0d}{2}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;3. 结果&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B=\begin{cases}
+-\dfrac{\mu_0J_0d}{2},\mathbf e_y, &amp;amp; x\le-\dfrac d2\[8pt]
+\mu_0J_0x,\mathbf e_y, &amp;amp; -\dfrac d2\le x\le\dfrac d2\[8pt]
+\dfrac{\mu_0J_0d}{2},\mathbf e_y, &amp;amp; x\ge\dfrac d2
+\end{cases}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：$x=\pm d/2$ 处两侧值相等（$\pm\mu_0J_0d/2$），$\mathbf B$ 连续；
+板外场强与把整板看成面电流 $K=J_0d$ 的无限大电流片一致。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.4　载流中空导体圆柱的磁场与磁化电流&lt;/h3&gt;
+&lt;p&gt;内半径 $a$、外半径 $b$ 的无限长中空导体圆柱，轴向电流密度 $\mathbf J=J_0\mathbf e_z$
+（$a\le\rho\le b$，导体均匀载流）；导体内磁导率 $\mu$，外部 $\mu_0$。&lt;/p&gt;
+&lt;h4&gt;(1) 空间各处的 $\mathbf B$&lt;/h4&gt;
+&lt;p&gt;由轴对称性 $\mathbf H=H_\varphi(\rho)\mathbf e_\varphi$，取半径 $\rho$ 的圆为安培回路：&lt;/p&gt;
+&lt;p&gt;$$
+\oint\mathbf H\cdot\mathrm d\mathbf l=2\pi\rho H_\varphi=I_{\text{内}}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;① $\rho&amp;lt;a$（空腔）&lt;/strong&gt;：$I_{\text{内}}=0$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf B=0&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② $a\le\rho\le b$（导体内）&lt;/strong&gt;：$I_{\text{内}}=J_0\pi(\rho^2-a^2)$，且 $\mathbf B=\mu\mathbf H$&lt;/p&gt;
+&lt;p&gt;$$
+H_\varphi=\frac{J_0(\rho^2-a^2)}{2\rho}
+\quad\Longrightarrow\quad
+\boxed{\ \mathbf B=\mathbf e_\varphi,\frac{\mu J_0\left(\rho^2-a^2\right)}{2\rho}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ $\rho&amp;gt;b$（外部）&lt;/strong&gt;：$I_{\text{内}}=J_0\pi(b^2-a^2)=I$，$\mathbf B=\mu_0\mathbf H$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B=\mathbf e_\varphi,\frac{\mu_0J_0\left(b^2-a^2\right)}{2\rho}
+=\mathbf e_\varphi,\frac{\mu_0I}{2\pi\rho}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;注意 $\rho=b$ 处 $\mathbf B$ 的法向分量为零、切向分量发生突变
+（$B_\varphi(b^-)=\mu,\cdot$，$B_\varphi(b^+)=\mu_0,\cdot$），这个跳变正是外表面&lt;strong&gt;自由面电流&lt;/strong&gt;造成的。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 磁化电流密度&lt;/h4&gt;
+&lt;p&gt;磁化强度&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf M=\chi_m\mathbf H=\left(\frac{\mu}{\mu_0}-1\right)\mathbf H&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;导体内的体磁化电流密度&lt;/strong&gt;（$\mathbf M=M_\varphi\mathbf e_\varphi$，$M_\varphi=\left(\mu_r-1\right)\dfrac{J_0(\rho^2-a^2)}{2\rho}$）：&lt;/p&gt;
+&lt;p&gt;$$
+J_{mz}=\left(\nabla\times\mathbf M\right)&lt;em&gt;z=\frac1\rho\frac{\partial(\rho M&lt;/em&gt;\varphi)}{\partial\rho}
+=\frac{\mu_r-1}{\rho}\cdot\frac{J_0}{2}\cdot2\rho&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf J_m=\left(\frac{\mu}{\mu_0}-1\right)J_0,\mathbf e_z\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（均匀分布，$\mu&amp;gt;\mu_0$ 时与自由电流同向。）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;表面磁化电流&lt;/strong&gt; $\mathbf K_m=\mathbf M\times\hat{\mathbf n}$（$\hat{\mathbf n}$ 由磁性介质指向外部）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;内表面 $\rho=a$：介质在 $\rho&amp;gt;a$ 一侧，$\hat{\mathbf n}=-\mathbf e_\rho$；而此处 $H_\varphi(a)=0$，
+故 $\mathbf M(a)=0$：&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf K_{m}\big|_{\rho=a}=0\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;外表面 $\rho=b$：介质在 $\rho&amp;lt;b$ 一侧，$\hat{\mathbf n}=+\mathbf e_\rho$
+（$\mathbf e_\varphi\times\mathbf e_\rho=-\mathbf e_z$）：&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf K_{m}\big|_{\rho=b}=-\mathbf e_z\left(\frac{\mu}{\mu_0}-1\right)
+\frac{J_0\left(b^2-a^2\right)}{2b}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：磁化电流总量应为零。&lt;/p&gt;
+&lt;p&gt;$$
+J_{m}\cdot\pi\left(b^2-a^2\right)+K_m\cdot2\pi b
+=\left(\mu_r-1\right)J_0\pi\left(b^2-a^2\right)
+-\left(\mu_r-1\right)J_0\pi\left(b^2-a^2\right)=0\ \checkmark&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.6　哪些矢量函数可以表示磁感应强度&lt;/h3&gt;
+&lt;p&gt;判据：$\nabla\cdot\mathbf B=0$（磁通连续性）。若成立，再由 $\nabla\times\mathbf B=\mu_0\mathbf J$ 求电流密度。&lt;/p&gt;
+&lt;h4&gt;(1) $\mathbf B=\mathbf e_x(-ay)+\mathbf e_y(ax)$&lt;/h4&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf B=\frac{\partial(-ay)}{\partial x}+\frac{\partial(ax)}{\partial y}=0+0=0
+\quad\Longrightarrow\quad \text{可以表示}\ \mathbf B&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf B=
+\begin{vmatrix}
+\mathbf e_x&amp;amp;\mathbf e_y&amp;amp;\mathbf e_z\
+\dfrac{\partial}{\partial x}&amp;amp;\dfrac{\partial}{\partial y}&amp;amp;\dfrac{\partial}{\partial z}\
+-ay&amp;amp;ax&amp;amp;0
+\end{vmatrix}
+=\mathbf e_z\left(\frac{\partial(ax)}{\partial x}-\frac{\partial(-ay)}{\partial y}\right)
+=2a,\mathbf e_z&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf J=\frac{2a}{\mu_0},\mathbf e_z\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;即均匀电流密度沿 $z$ 的圆柱对称场（磁力线为 $xy$ 平面内的同心圆）。&lt;/p&gt;
+&lt;h4&gt;(2) $\mathbf B=\mathbf e_x(ax)-\mathbf e_y(ay)$&lt;/h4&gt;
+&lt;p&gt;$$
+\nabla\cdot\mathbf B=a-a=0\quad\Longrightarrow\quad \text{也可以表示}\ \mathbf B&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\nabla\times\mathbf B=
+\mathbf e_z\left(\frac{\partial(-ay)}{\partial x}-\frac{\partial(ax)}{\partial y}\right)
+=\mathbf e_z(0-0)=0&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf J=0\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;这是一&lt;strong&gt;无源区&lt;/strong&gt;（真空）的静磁场：$\mathbf B=a\left(x,\mathbf e_x-y,\mathbf e_y\right)=a\nabla\dfrac{x^2-y^2}{2}$，
+标量磁位 $\varphi_m=-a(x^2-y^2)/2$ 满足 $\nabla^2\varphi_m=0$，磁力线为双曲线 $xy=\text{const}$，
+相当于四极磁铁在中心区域的场。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;小结&lt;/strong&gt;：两式都满足 $\nabla\cdot\mathbf B=0$，&lt;strong&gt;都能&lt;/strong&gt;表示磁感应强度；
+区别在于 (1) 有源（$J_z=2a/\mu_0$）、(2) 无源（$J=0$）。
+若教材另一版本把 (2) 写成 $\mathbf B=\mathbf e_xax+\mathbf e_yay$，则 $\nabla\cdot\mathbf B=2a\neq0$，
+&lt;strong&gt;不能&lt;/strong&gt;表示磁感应强度——判断时务必看清第二项前的符号。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.12　磁介质分界面上的边界条件&lt;/h3&gt;
+&lt;p&gt;$y&amp;lt;0$：磁介质，$\mu_r=5\times10^3$（记为介质 1）；$y&amp;gt;0$：空气（记为介质 2，$\mu_2=\mu_0$）。
+分界面为 $y=0$ 平面，法线 $\mathbf e_y$。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;边界条件&lt;/strong&gt;（分界面上无自由面电流）：&lt;/p&gt;
+&lt;p&gt;$$
+B_{1n}=B_{2n}\quad(\text{即 }B_{1y}=B_{2y}),\qquad
+H_{1t}=H_{2t}\quad\left(\text{即 }\frac{B_{1x}}{\mu_1}=\frac{B_{2x}}{\mu_2}\right)&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(1) 已知空气中 $\mathbf B_0=\mathbf e_x0.5-\mathbf e_y10\ (\text{mT})$，求介质中的 $\mathbf B$&lt;/h4&gt;
+&lt;p&gt;$B_{2x}=0.5$ mT，$B_{2y}=-10$ mT。&lt;/p&gt;
+&lt;p&gt;$$
+B_{1y}=B_{2y}=-10\ \text{mT}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+B_{1x}=\frac{\mu_1}{\mu_2}B_{2x}=\mu_r B_{2x}=5\times10^{3}\times0.5=2.5\times10^{3}\ \text{mT}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B=\mathbf e_x,2.5\times10^{3}-\mathbf e_y,10\ \ (\text{mT})
+=\mathbf e_x,2.5-\mathbf e_y,0.01\ \ (\text{T})\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;相对磁导率很大，&lt;strong&gt;切向分量放大约 $\mu_r$ 倍&lt;/strong&gt;，法向分量不变。
+校验：$H_{1x}=\dfrac{2.5}{5000\mu_0}=\dfrac{5\times10^{-4}}{\mu_0}=H_{2x}=\dfrac{5\times10^{-4}}{\mu_0}\ \checkmark$&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 已知介质中 $\mathbf B=\mathbf e_x10+\mathbf e_y0.5\ (\text{mT})$，求空气中的 $\mathbf B_0$&lt;/h4&gt;
+&lt;p&gt;$$
+B_{2y}=B_{1y}=0.5\ \text{mT}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+B_{2x}=\frac{\mu_2}{\mu_1}B_{1x}=\frac{10}{5\times10^{3}}=2\times10^{-3}\ \text{mT}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B_0=\mathbf e_x,2\times10^{-3}+\mathbf e_y,0.5\ \ (\text{mT})
+=\mathbf e_x,2\times10^{-6}+\mathbf e_y,5\times10^{-4}\ \ (\text{T})\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;由高 $\mu_r$ 介质进入空气时，&lt;strong&gt;切向分量被压缩为 $1/\mu_r$&lt;/strong&gt;，法向分量仍连续。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.15　已知电流分布求矢量磁位与磁感应强度&lt;/h3&gt;
+&lt;p&gt;无限长圆柱内电流密度 $\mathbf J=\rho J_0,\mathbf e_z$（$\rho\le a$），$\rho&amp;gt;a$ 无电流，$\mu_0$。&lt;/p&gt;
+&lt;h4&gt;1. 先求 $\mathbf B$（安培环路）&lt;/h4&gt;
+&lt;p&gt;$$
+\oint\mathbf B\cdot\mathrm d\mathbf l=2\pi\rho B_\varphi=\mu_0I_{\text{内}}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$\rho\le a$&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+I_{\text{内}}=\int_0^\rho \left(\rho&apos;J_0\right)2\pi\rho&apos;,\mathrm d\rho&apos;
+=\frac{2\pi J_0\rho^{3}}{3}
+\ \Longrightarrow
+B_\varphi=\frac{\mu_0J_0\rho^{2}}{3}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$\rho\ge a$&lt;/strong&gt;：$I_{\text{内}}=\dfrac{2\pi J_0a^{3}}{3}$，&lt;/p&gt;
+&lt;p&gt;$$
+B_\varphi=\frac{\mu_0J_0a^{3}}{3\rho}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf B=\begin{cases}
+\mathbf e_\varphi\dfrac{\mu_0J_0\rho^{2}}{3}, &amp;amp; \rho\le a\[8pt]
+\mathbf e_\varphi\dfrac{\mu_0J_0a^{3}}{3\rho}, &amp;amp; \rho\ge a
+\end{cases}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;2. 再求矢量磁位 $\mathbf A$&lt;/h4&gt;
+&lt;p&gt;电流与场均无 $z$ 依赖，取 $\mathbf A=A_z(\rho)\mathbf e_z$。由
+$\left(\nabla\times\mathbf A\right)&lt;em&gt;\varphi=-\dfrac{\partial A_z}{\partial\rho}=B&lt;/em&gt;\varphi$：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\partial A_z}{\partial\rho}=-B_\varphi&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$\rho\le a$&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+A_z=-\int_0^{\rho}\frac{\mu_0J_0\rho&apos;^{2}}{3},\mathrm d\rho&apos;+C_1
+=-\frac{\mu_0J_0\rho^{3}}{9}+C_1&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$\rho\ge a$&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+A_z=-\frac{\mu_0J_0a^{3}}{3}\ln\rho+C_2&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;取规范 $A_z(a)=0$（$\mathbf A$ 只能确定到 $\nabla\psi$，此处取该常数为零），并利用 $\rho=a$ 处连续性：&lt;/p&gt;
+&lt;p&gt;$$
+C_1=\frac{\mu_0J_0a^{3}}{9},\qquad C_2=\frac{\mu_0J_0a^{3}}{3}\ln a&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf A=\begin{cases}
+\mathbf e_z\dfrac{\mu_0J_0\left(a^{3}-\rho^{3}\right)}{9}, &amp;amp; \rho\le a\[8pt]
+-\mathbf e_z\dfrac{\mu_0J_0a^{3}}{3}\ln\dfrac{\rho}{a}, &amp;amp; \rho\ge a
+\end{cases}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：$\rho=a$ 处两式均为 $0$（连续）；
+由 $-\partial A_z/\partial\rho$ 回代，与上面 $B_\varphi$ 完全一致
+（已用有限差分逐点核对，相对误差 $&amp;lt;10^{-10}$）。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 5.22　两种磁介质填充的同轴线：磁能与自感&lt;/h3&gt;
+&lt;p&gt;内导体半径 $a$，外导体内半径 $b$（厚度忽略），其间两种磁介质 $\mu_1,\mu_2$，
+分界面为过轴线的平面，总电流 $I$。&lt;/p&gt;
+&lt;h4&gt;0. 先明确磁场分布（关键！）&lt;/h4&gt;
+&lt;p&gt;&lt;strong&gt;不能&lt;/strong&gt;直接用 $H_\varphi=I/(2\pi\rho)$。因为磁力线是以轴为圆心的圆，
+它在半径 $\rho$ 处&lt;strong&gt;一半周长在介质 1、一半在介质 2&lt;/strong&gt;——两种介质对磁通是&lt;strong&gt;串联&lt;/strong&gt;的。&lt;/p&gt;
+&lt;p&gt;分界面（过轴线的平面）的法向是 $\mathbf e_\varphi$，而 $\mathbf B=B_\varphi\mathbf e_\varphi$
+正好&lt;strong&gt;垂直于分界面&lt;/strong&gt;，故由 $B_{1n}=B_{2n}$ 得&lt;/p&gt;
+&lt;p&gt;$$
+B_1=B_2\equiv B_\varphi(\rho)\quad(\text{两种介质中 }B\text{ 相同})&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;再由安培环路定理（半个圆周在介质 1、半个在介质 2）：&lt;/p&gt;
+&lt;p&gt;$$
+\oint\mathbf H\cdot\mathrm d\mathbf l=\pi\rho H_1+\pi\rho H_2=\pi\rho B\left(\frac1{\mu_1}+\frac1{\mu_2}\right)=I&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ B_\varphi(\rho)=\frac{I}{\pi\rho\left(\dfrac1{\mu_1}+\dfrac1{\mu_2}\right)}
+=\frac{\mu_1\mu_2,I}{\pi\left(\mu_1+\mu_2\right)\rho},\qquad a\le\rho\le b\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+H_1=\frac{B}{\mu_1}=\frac{\mu_2I}{\pi(\mu_1+\mu_2)\rho},\qquad
+H_2=\frac{B}{\mu_2}=\frac{\mu_1I}{\pi(\mu_1+\mu_2)\rho}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：$\oint\mathbf H\cdot\mathrm d\mathbf l=\pi\rho(H_1+H_2)=I\ \checkmark$；
+且 $\mu_1=\mu_2=\mu$ 时退化为 $B=\mu I/(2\pi\rho)$，与均匀介质同轴线一致。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(1) 单位长度储存的磁能&lt;/h4&gt;
+&lt;p&gt;磁场能量密度 $w_m=\dfrac12\mathbf B\cdot\mathbf H=\dfrac12B_\varphi H$，两种介质各占半个圆环：&lt;/p&gt;
+&lt;p&gt;$$
+W_m=\int_a^b\frac12B_\varphi^2\left(\frac1{\mu_1}+\frac1{\mu_2}\right)\cdot\pi\rho,\mathrm d\rho&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;代入 $B_\varphi^2=\left[\dfrac{I}{\pi\rho(1/\mu_1+1/\mu_2)}\right]^2$：&lt;/p&gt;
+&lt;p&gt;$$
+W_m=\frac{I^{2}}{2\pi\left(\dfrac1{\mu_1}+\dfrac1{\mu_2}\right)}\int_a^b\frac{\mathrm d\rho}{\rho}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ W_m=\frac{\mu_1\mu_2,I^{2}}{2\pi\left(\mu_1+\mu_2\right)}\ln\frac{b}{a}
+\quad(\text{单位长度})\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(2) 单位长度的自感&lt;/h4&gt;
+&lt;p&gt;$$
+W_m=\frac12LI^{2}\quad\Longrightarrow\quad
+\boxed{\ L=\frac{2W_m}{I^{2}}=\frac{\mu_1\mu_2}{\pi\left(\mu_1+\mu_2\right)}\ln\frac{b}{a}
+=\frac{\ln(b/a)}{\pi\left(\dfrac1{\mu_1}+\dfrac1{\mu_2}\right)}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;等效磁导率 $\mu_{\text{eq}}=\dfrac{\mu_1\mu_2}{\mu_1+\mu_2}$（两介质&quot;串联&quot;）。
+若 $\mu_1=\mu_2=\mu$：$L=\dfrac{\mu}{2\pi}\ln\dfrac ba$，与熟知结果一致。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 6.1　空气中的非均匀平面波&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf E=\mathbf e_y,0.1\sin(10\pi x)\cos\left(6\pi\times10^{9}t-\beta z\right)\quad(\text{V/m})&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;h4&gt;(1) 用波动方程求 $\beta$&lt;/h4&gt;
+&lt;p&gt;无源区中&lt;/p&gt;
+&lt;p&gt;$$
+\nabla^{2}\mathbf E=\mu_0\varepsilon_0\dfrac{\partial^{2}\mathbf E}{\partial t^{2}}
+=\dfrac{1}{c^{2}}\dfrac{\partial^{2}\mathbf E}{\partial t^{2}}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;。逐项求导：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\partial^{2}E_y}{\partial x^{2}}=-(10\pi)^{2}E_y,\qquad
+\frac{\partial^{2}E_y}{\partial z^{2}}=-\beta^{2}E_y,\qquad
+\frac{\partial^{2}E_y}{\partial t^{2}}=-\left(6\pi\times10^{9}\right)^{2}E_y&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;代入波动方程，两边约去 $E_y$：&lt;/p&gt;
+&lt;p&gt;$$
+-\left[(10\pi)^{2}+\beta^{2}\right]
+=-\frac{1}{c^{2}}\left(6\pi\times10^{9}\right)^{2}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+(10\pi)^{2}+\beta^{2}=\left(\frac{6\pi\times10^{9}}{3\times10^{8}}\right)^{2}=(20\pi)^{2}=400\pi^{2}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \beta^{2}=300\pi^{2}\ \Longrightarrow\ \beta=10\sqrt3,\pi\approx54.4\ \text{rad/m}\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;（等价说法：$k_0^2=k_x^2+\beta^2$，$k_0=\omega/c=20\pi$，$k_x=10\pi$。）&lt;/p&gt;
+&lt;h4&gt;(2) 求 $\mathbf H$&lt;/h4&gt;
+&lt;p&gt;由 $\nabla\times\mathbf E=-\mu_0\dfrac{\partial\mathbf H}{\partial t}$。因 $E_x=E_z=0$：&lt;/p&gt;
+&lt;p&gt;$$
+\left(\nabla\times\mathbf E\right)_x=-\frac{\partial E_y}{\partial z},\qquad
+\left(\nabla\times\mathbf E\right)_z=\frac{\partial E_y}{\partial x}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\partial E_y}{\partial z}=0.1\beta\sin(10\pi x)\sin(\omega t-\beta z),\qquad
+\frac{\partial E_y}{\partial x}=\pi\cos(10\pi x)\cos(\omega t-\beta z)&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;于是&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\partial H_x}{\partial t}=\frac{0.1\beta}{\mu_0}\sin(10\pi x)\sin(\omega t-\beta z),\qquad
+\frac{\partial H_z}{\partial t}=-\frac{\pi}{\mu_0}\cos(10\pi x)\cos(\omega t-\beta z)&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;对 $t$ 积分：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf H=-\mathbf e_x\frac{0.1\beta}{\mu_0\omega}\sin(10\pi x)\cos(\omega t-\beta z)
+-\mathbf e_z\frac{\pi}{\mu_0\omega}\cos(10\pi x)\sin(\omega t-\beta z)\ \ (\text{A/m})\ }&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;代入 $\mu_0=4\pi\times10^{-7}$、$\omega=6\pi\times10^{9}$、$\beta=10\sqrt3\pi$：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf H=-\mathbf e_x,2.30\times10^{-4}\sin(10\pi x)\cos(\omega t-\beta z)
+-\mathbf e_z,1.33\times10^{-4}\cos(10\pi x)\sin(\omega t-\beta z)\ \ (\text{A/m})&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;说明&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;$\mathbf E\perp\mathbf H$；坡印廷矢量 $\mathbf S=\mathbf E\times\mathbf H$ 的 $z$ 分量为正（$S_z=-E_yH_x&amp;gt;0$），能量沿 $+z$ 传播，与相位因子 $\omega t-\beta z$ 一致；$S_x=E_yH_z$ 随 $x$ 正负交替，空间平均为零。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;该波&lt;strong&gt;不是&lt;/strong&gt;均匀平面波：$E_y$ 随 $x$ 按 $\sin(10\pi x)$ 变化，故 $\mathbf H$ 必须出现 $z$ 分量以满足 $\nabla\cdot\mathbf B=0$。
+校验：
+$$
+\frac{\partial H_x}{\partial x}+\frac{\partial H_z}{\partial z}
+=\frac{\pi\beta}{\mu_0\omega}\cos(10\pi x)\cos(\omega t-\beta z)
+-\frac{\pi\beta}{\mu_0\omega}\cos(10\pi x)\cos(\omega t-\beta z)=0\ \checkmark&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;横向波阻抗 $\left|E_y/H_x\right|=\dfrac{\mu_0\omega}{\beta}\approx435,\Omega$；中间量 $\dfrac{0.1\beta}{\mu_0\omega}=2.30\times10^{-4}$。因 $k_x\neq0$，它不是纯 TEM 波。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h3&gt;附：关键结论速查&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;题号&lt;/th&gt;
+&lt;th&gt;关键结果&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;5.1&lt;/td&gt;
+&lt;td&gt;$\mathbf B=-\mathbf e_y\dfrac{\mu_0K_0}{\pi}\arctan\dfrac{b}{2z}$；$z\to0$ 时 $\to-\dfrac{\mu_0K_0}{2}\mathbf e_y$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.2&lt;/td&gt;
+&lt;td&gt;板内 $\mathbf B=\mu_0J_0x,\mathbf e_y$；板外 $\mathbf B=\pm\dfrac{\mu_0J_0d}{2}\mathbf e_y$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.4&lt;/td&gt;
+&lt;td&gt;腔内 $0$；导体内 $\dfrac{\mu J_0(\rho^2-a^2)}{2\rho}\mathbf e_\varphi$；外部 $\dfrac{\mu_0J_0(b^2-a^2)}{2\rho}\mathbf e_\varphi$；$\mathbf J_m=(\mu_r-1)J_0\mathbf e_z$，$K_m\big&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.6&lt;/td&gt;
+&lt;td&gt;两者都可表示 $\mathbf B$；(1) $\mathbf J=\dfrac{2a}{\mu_0}\mathbf e_z$；(2) $\mathbf J=0$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.12&lt;/td&gt;
+&lt;td&gt;(1) $\mathbf B=\mathbf e_x2.5\times10^{3}-\mathbf e_y10$ (mT)；(2) $\mathbf B_0=\mathbf e_x2\times10^{-3}+\mathbf e_y0.5$ (mT)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.15&lt;/td&gt;
+&lt;td&gt;$B_\varphi=\dfrac{\mu_0J_0\rho^2}{3}(\rho\le a)$、$\dfrac{\mu_0J_0a^3}{3\rho}(\rho\ge a)$；$A_z=\dfrac{\mu_0J_0(a^3-\rho^3)}{9}$、$-\dfrac{\mu_0J_0a^3}{3}\ln\dfrac{\rho}{a}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5.22&lt;/td&gt;
+&lt;td&gt;$B_\varphi=\dfrac{\mu_1\mu_2I}{\pi(\mu_1+\mu_2)\rho}$（两介质中相同）；$W_m=\dfrac{\mu_1\mu_2I^2}{2\pi(\mu_1+\mu_2)}\ln\dfrac ba$；$L=\dfrac{\mu_1\mu_2}{\pi(\mu_1+\mu_2)}\ln\dfrac ba$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6.1&lt;/td&gt;
+&lt;td&gt;$\beta=10\sqrt3\pi\approx54.4$ rad/m；$\mathbf H=-\mathbf e_x\dfrac{0.1\beta}{\mu_0\omega}\sin(10\pi x)\cos(\omega t-\beta z)-\mathbf e_z\dfrac{\pi}{\mu_0\omega}\cos(10\pi x)\sin(\omega t-\beta z)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr /&gt;
+&lt;h2&gt;附录 I　第 7 章习题解答（7.9–7.40）&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;题号：&lt;strong&gt;7.9、7.11、7.13、7.14、7.16、7.17、7.21、7.26、7.27、7.29、7.30、7.31、7.36、7.38、7.40&lt;/strong&gt;
+题号对应教材 7.9 ~ 7.40；题面已按原题重述，无需对照截图。
+约定：时谐因子取 $\mathrm e^{\mathrm j\omega t}$，故 $+z$ 向传播的波相位写作 $\omega t-\beta z$；
+$\eta_0=120\pi\approx377,\Omega$，$c=3\times10^{8}$ m/s，$\mu_0=4\pi\times10^{-7}$ H/m。
+&lt;strong&gt;圆极化旋向判定（本解答统一采用）&lt;/strong&gt;：电矢量角速度 $\boldsymbol{\Omega}=\mathbf E\times\partial_t\mathbf E$ 与传播方向 $\hat{\mathbf k}$ &lt;strong&gt;同向&lt;/strong&gt;（成右手螺旋）为&lt;strong&gt;右旋&lt;/strong&gt;，反向为&lt;strong&gt;左旋&lt;/strong&gt;；
+等价说法：&lt;strong&gt;迎着波的传播方向看，电矢量逆时针旋转为右旋&lt;/strong&gt;（IEEE 约定），顺时针为左旋。在右手系 $(\hat u,\hat w,\hat k)$ 中，$E_w/E_u=-\mathrm j\Rightarrow$ 右旋，$+\mathrm j\Rightarrow$ 左旋。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.9　太阳辐射的场强与功率&lt;/h3&gt;
+&lt;p&gt;地面测得平均功率流密度 $S_{\rm av}=1300\ \mathrm{W/m^2}$，平面单色线偏振波。&lt;/p&gt;
+&lt;h4&gt;(1) 地面处的电场、磁场振幅&lt;/h4&gt;
+&lt;p&gt;均匀平面波的平均坡印廷矢量&lt;/p&gt;
+&lt;p&gt;$$
+S_{\rm av}=\frac12 E_{\rm m}H_{\rm m}=\frac{E_{\rm m}^{2}}{2\eta_0}=\frac{\eta_0H_{\rm m}^{2}}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ E_{\rm m}=\sqrt{2\eta_0S_{\rm av}}=\sqrt{2\times377\times1300}=9.90\times10^{2}\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ H_{\rm m}=\frac{E_{\rm m}}{\eta_0}=\frac{990}{377}=2.63\ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;(2) 太阳的辐射功率&lt;/h4&gt;
+&lt;p&gt;日地距离 $R=1.5\times10^{11}$ m，太阳全向辐射穿过半径 $R$ 的球面：&lt;/p&gt;
+&lt;p&gt;$$
+P=S_{\rm av}\cdot4\pi R^{2}=1300\times4\pi\left(1.5\times10^{11}\right)^{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ P\approx3.7\times10^{26}\ \mathrm{W}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;(3) 太阳表面的场强振幅&lt;/h4&gt;
+&lt;p&gt;太阳半径 $r_{\rm s}=7\times10^{8}$ m，表面功率流密度&lt;/p&gt;
+&lt;p&gt;$$
+S_{\rm s}=S_{\rm av}\left(\frac{R}{r_{\rm s}}\right)^{2}
+=1300\times\left(\frac{1.5\times10^{11}}{7\times10^{8}}\right)^{2}
+=1300\times4.59\times10^{4}=5.97\times10^{7}\ \mathrm{W/m^{2}}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ E_{\rm m,s}=\sqrt{2\eta_0S_{\rm s}}\approx2.1\times10^{5}\ \mathrm{V/m},
+\qquad H_{\rm m,s}=\frac{E_{\rm m,s}}{\eta_0}\approx5.6\times10^{2}\ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;也可由振幅按 $\sqrt{S}$ 缩放直接得：$E_{\rm m,s}=990\times\sqrt{4.59\times10^{4}}=2.12\times10^{5}$ V/m。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.11　已知复矢量求功率流密度与 $\varepsilon_r$&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf E=\left(\mathbf e_x4-\mathbf e_y1+\mathbf e_z2\right)\mathrm{kV/m},\qquad
+\mathbf H=\left(\mathbf e_x6+\mathbf e_y18-\mathbf e_z3\right)\mathrm{A/m}
+$$&lt;/p&gt;
+&lt;p&gt;先验证横波条件：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E\cdot\mathbf H=4\times6+(-1)\times18+2\times(-3)=24-18-6=0\ \checkmark
+$$&lt;/p&gt;
+&lt;h4&gt;(1) 平均功率流密度与传播方向&lt;/h4&gt;
+&lt;p&gt;$$
+\mathbf S_{\rm av}=\frac12\operatorname{Re}\left(\mathbf E\times\mathbf H^{*}\right)=\frac12\left(\mathbf E\times\mathbf H\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E\times\mathbf H=
+\begin{vmatrix}\mathbf e_x&amp;amp;\mathbf e_y&amp;amp;\mathbf e_z\ 4&amp;amp;-1&amp;amp;2\ 6&amp;amp;18&amp;amp;-3\end{vmatrix}
+=\mathbf e_x(-33)+\mathbf e_y(24)+\mathbf e_z(78)\quad(\times10^{3})
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf S_{\rm av}=\left(-16.5,\mathbf e_x+12,\mathbf e_y+39,\mathbf e_z\right)\mathrm{kW/m^{2}},
+\qquad \left|\mathbf S_{\rm av}\right|=44.0\ \mathrm{kW/m^{2}}\ }
+$$&lt;/p&gt;
+&lt;p&gt;传播方向即 $\mathbf S_{\rm av}$ 的方向：&lt;/p&gt;
+&lt;p&gt;$$
+\hat{\mathbf s}=\frac{\mathbf E\times\mathbf H^{&lt;em&gt;}}{\left|\mathbf E\times\mathbf H^{&lt;/em&gt;}\right|}
+=\frac{-33\mathbf e_x+24\mathbf e_y+78\mathbf e_z}{88.03}
+=\boxed{\frac{-11\mathbf e_x+8\mathbf e_y+26\mathbf e_z}{\sqrt{861}}}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\approx-0.375,\mathbf e_x+0.273,\mathbf e_y+0.886,\mathbf e_z
+$$&lt;/p&gt;
+&lt;h4&gt;(2) 相对介电常数&lt;/h4&gt;
+&lt;p&gt;波阻抗 $\eta=\left|\mathbf E\right|/\left|\mathbf H\right|$：&lt;/p&gt;
+&lt;p&gt;$$
+\left|\mathbf E\right|=\sqrt{16+1+4}\times10^{3}=4.583\times10^{3}\ \mathrm{V/m},\qquad
+\left|\mathbf H\right|=\sqrt{36+324+9}=19.21\ \mathrm{A/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\eta=\frac{4583}{19.21}=238.6\ \Omega=\frac{\eta_0}{\sqrt{\mu_r\varepsilon_r}}
+\ \Longrightarrow&lt;br /&gt;
+\sqrt{\varepsilon_r}=\frac{377}{238.6}=1.580
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \varepsilon_r\approx2.5\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：$\mu_r=1$ 时 $\eta=\eta_0/\sqrt{\varepsilon_r}$，且&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf S_{\rm av}=\tfrac12|\mathbf E||\mathbf H|\hat{\mathbf s}
+=\tfrac12\times4583\times19.21,\hat{\mathbf s}=44.0\ \mathrm{kW/m^2}\cdot\hat{\mathbf s}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;p&gt;，与 (1) 一致。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.13　已知 $\mathbf H$ 求传播方向、波长频率、$\mathbf E$ 与 $\mathbf S_{\rm av}$&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf H=10^{-6}\left(\frac32\mathbf e_x+\mathbf e_y+\mathbf e_z\right)
+\cos\left[\omega t+\pi\left(x-y-\frac12z\right)\right]\ \mathrm{A/m}
+$$&lt;/p&gt;
+&lt;h4&gt;(1) 传播方向&lt;/h4&gt;
+&lt;p&gt;相位 $\varphi=\omega t+\pi\left(x-y-\frac z2\right)=\omega t-\mathbf k\cdot\mathbf r$，故&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf k=-\pi\left(\mathbf e_x-\mathbf e_y-\frac12\mathbf e_z\right)=\pi\left(-\mathbf e_x+\mathbf e_y+\frac12\mathbf e_z\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\left|\mathbf k\right|=\pi\sqrt{1+1+\frac14}=\frac{3\pi}{2},
+\qquad
+\boxed{\ \hat{\mathbf s}=\frac{\mathbf k}{\left|\mathbf k\right|}
+=\frac{-\mathbf e_x+\mathbf e_y+\frac12\mathbf e_z}{1.5}
+=-\frac23\mathbf e_x+\frac23\mathbf e_y+\frac13\mathbf e_z\ }
+$$&lt;/p&gt;
+&lt;p&gt;（注意：相位中是 &quot;$+\pi(x-y-z/2)$&quot;，对应 $\mathbf k$ 取负号，&lt;strong&gt;不能&lt;/strong&gt;直接按 $+\mathbf e_x$ 判方向。
+校验：$\mathbf H\cdot\mathbf k=10^{-6}\pi\left(-\tfrac32+1+\tfrac12\right)=0$，$\mathbf H\perp\mathbf k$ ✔）&lt;/p&gt;
+&lt;h4&gt;(2) 波长与频率&lt;/h4&gt;
+&lt;p&gt;$$
+\beta=\left|\mathbf k\right|=\frac{3\pi}{2}\approx4.71\ \mathrm{rad/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \lambda=\frac{2\pi}{\beta}=\frac43\ \mathrm{m}\approx1.33\ \mathrm{m},
+\qquad f=\frac{c}{\lambda}=2.25\times10^{8}\ \mathrm{Hz}=225\ \mathrm{MHz}\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\omega=2\pi f=1.41\times10^{9}\ \mathrm{rad/s}
+$$&lt;/p&gt;
+&lt;h4&gt;(3) 电场强度&lt;/h4&gt;
+&lt;p&gt;真空中 $\mathbf E=\eta_0,\mathbf H\times\hat{\mathbf s}$：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf H_0\times\hat{\mathbf s}
+=10^{-6}\begin{vmatrix}\mathbf e_x&amp;amp;\mathbf e_y&amp;amp;\mathbf e_z\
+\tfrac32&amp;amp;1&amp;amp;1\ -\tfrac23&amp;amp;\tfrac23&amp;amp;\tfrac13\end{vmatrix}
+=10^{-6}\left(-\frac13\mathbf e_x-\frac76\mathbf e_y+\frac53\mathbf e_z\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E_0=120\pi\times10^{-6}\left(-\frac13\mathbf e_x-\frac76\mathbf e_y+\frac53\mathbf e_z\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \begin{aligned}
+\mathbf E(\mathbf r,t)=&amp;amp;\left(-1.26\times10^{-4}\mathbf e_x-4.40\times10^{-4}\mathbf e_y
++6.28\times10^{-4}\mathbf e_z\right)\
+&amp;amp;\times\cos\left[\omega t+\pi\left(x-y-\tfrac{z}{2}\right)\right]\ \mathrm{V/m}
+\end{aligned}\ }
+$$&lt;/p&gt;
+&lt;p&gt;（$|\mathbf E_0|=7.77\times10^{-4}$ V/m，而 $\eta_0|\mathbf H_0|=377\times2.06\times10^{-6}=7.77\times10^{-4}$ ✔）&lt;/p&gt;
+&lt;h4&gt;(4) 平均坡印廷矢量&lt;/h4&gt;
+&lt;p&gt;$$
+\mathbf S_{\rm av}=\frac12\eta_0\left|\mathbf H_0\right|^{2}\hat{\mathbf s}
+=\frac12\times377\times4.25\times10^{-12}\hat{\mathbf s}
+=8.01\times10^{-10}\hat{\mathbf s}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf S_{\rm av}=\left(-5.34,\mathbf e_x+5.34,\mathbf e_y+2.67,\mathbf e_z\right)\times10^{-10}\ \mathrm{W/m^{2}}\ }
+$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.14　已知波矢量与极化方向求 $\mathbf E$、$\mathbf H$&lt;/h3&gt;
+&lt;p&gt;真空中 $\mathbf k=\left(\mathbf e_x+\mathbf e_y\right)\dfrac{\pi}{2\sqrt2}\ \mathrm{rad/m}$，
+$E_{\rm m}=3\sqrt3\ \mathrm{V/m}$，$z$ 方向线极化。&lt;/p&gt;
+&lt;h4&gt;0. 基本量&lt;/h4&gt;
+&lt;p&gt;$$
+\left|\mathbf k\right|=\frac{\pi}{2\sqrt2}\sqrt{1^{2}+1^{2}}=\frac{\pi}{2}\ \mathrm{rad/m}
+\ \Rightarrow\ \beta=\frac{\pi}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\hat{\mathbf s}=\frac{\mathbf e_x+\mathbf e_y}{\sqrt2},\qquad
+\omega=c\beta=3\times10^{8}\times\frac{\pi}{2}=1.5\pi\times10^{8}\ \mathrm{rad/s}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\lambda=\frac{2\pi}{\beta}=4\ \mathrm{m},\qquad f=\frac{\omega}{2\pi}=75\ \mathrm{MHz}
+$$&lt;/p&gt;
+&lt;p&gt;$\mathbf E$ 沿 $z$ 线极化：$\mathbf E_0=3\sqrt3,\mathbf e_z$（与 $\hat{\mathbf s}$ 垂直 ✔）。&lt;/p&gt;
+&lt;h4&gt;(1) 电场强度&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf E(\mathbf r,t)=\mathbf e_z,3\sqrt3,
+\cos\left(1.5\pi\times10^{8}t-\frac{\pi}{2\sqrt2}\left(x+y\right)\right)\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;(2) 磁场强度&lt;/h4&gt;
+&lt;p&gt;真空中 $\mathbf H=\dfrac{1}{\eta_0}\hat{\mathbf s}\times\mathbf E$：&lt;/p&gt;
+&lt;p&gt;$$
+\hat{\mathbf s}\times\mathbf e_z=\frac{1}{\sqrt2}\left(\mathbf e_x+\mathbf e_y\right)\times\mathbf e_z
+=\frac{1}{\sqrt2}\left(-\mathbf e_y+\mathbf e_x\right)=\frac{\mathbf e_x-\mathbf e_y}{\sqrt2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf H(\mathbf r,t)=\frac{3\sqrt3}{\sqrt2,\eta_0}\left(\mathbf e_x-\mathbf e_y\right)
+\cos\left(1.5\pi\times10^{8}t-\frac{\pi}{2\sqrt2}\left(x+y\right)\right)\ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\frac{3\sqrt3}{\sqrt2\times377}=9.75\times10^{-3}\ \mathrm{A/m}
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：$\left|\mathbf E\right|/\left|\mathbf H\right|=3\sqrt3/(9.75\times10^{-3}\times\sqrt2)=377\ \Omega$ ✔；
+$\mathbf E\perp\mathbf H$，$\mathbf E\times\mathbf H\parallel\left(\mathbf e_x+\mathbf e_y\right)$ ✔。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.16　良导体中的相速度与波长反求 $f$、$\gamma$&lt;/h3&gt;
+&lt;p&gt;良导体中 $\alpha=\beta=\sqrt{\pi f\mu\gamma}$，故&lt;/p&gt;
+&lt;p&gt;$$
+v_{\rm p}=\frac{\omega}{\beta}=\frac{2\pi f}{\sqrt{\pi f\mu\gamma}}=2\sqrt{\frac{\pi f}{\mu\gamma}},
+\qquad
+\lambda=\frac{2\pi}{\beta}=2\sqrt{\frac{\pi}{f\mu\gamma}}
+$$&lt;/p&gt;
+&lt;p&gt;两式相除即得 $v_{\rm p}=f\lambda$，与 $\gamma$ 无关：&lt;/p&gt;
+&lt;p&gt;$$
+f=\frac{v_{\rm p}}{\lambda}=\frac{0.001\times3\times10^{8}}{0.3\times10^{-3}}
+=\boxed{1.0\times10^{9}\ \mathrm{Hz}=1\ \mathrm{GHz}}
+$$&lt;/p&gt;
+&lt;p&gt;由 $\lambda=0.3$ mm 得&lt;/p&gt;
+&lt;p&gt;$$
+\beta=\frac{2\pi}{\lambda}=\frac{2\pi}{3\times10^{-4}}=2.094\times10^{4}\ \mathrm{rad/m},
+\qquad \alpha=\beta
+$$&lt;/p&gt;
+&lt;p&gt;再由 $\beta^{2}=\pi f\mu_0\gamma$ 解出电导率：&lt;/p&gt;
+&lt;p&gt;$$
+\gamma=\frac{\beta^{2}}{\pi f\mu_0}
+=\frac{\left(2.094\times10^{4}\right)^{2}}{\pi\times10^{9}\times4\pi\times10^{-7}}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \gamma\approx1.11\times10^{5}\ \mathrm{S/m}\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：把 $\gamma$ 代回&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;$$
+v_{\rm p}=2\sqrt{\pi f/(\mu_0\gamma)}=2\sqrt{\pi\times10^{9}/(1.2566\times10^{-6}\times1.11\times10^{5})}=3.0\times10^{5}&lt;/p&gt;
+&lt;p&gt;$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;（注：$\gamma=1.1\times10^5$ S/m 比铜小约 $500$ 倍，属&quot;不良&quot;良导体，如石墨、湿土一类。）&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.17　铜中 300 MHz 平面波的场与功率流&lt;/h3&gt;
+&lt;p&gt;$f=300$ MHz，$E_0=1$ mV/m，沿 $+z$ 传播，$\mathbf E\parallel\mathbf e_x$，
+$\mu=\mu_0$、$\varepsilon\approx\varepsilon_0$、$\gamma=5.8\times10^{7}$ S/m。&lt;/p&gt;
+&lt;p&gt;先验良导体条件：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\gamma}{\omega\varepsilon_0}=\frac{5.8\times10^{7}}{2\pi\times3\times10^{8}\times8.854\times10^{-12}}
+=3.5\times10^{9}\gg1\ \checkmark
+$$&lt;/p&gt;
+&lt;h4&gt;0. 衰减/相位常数与波阻抗&lt;/h4&gt;
+&lt;p&gt;$$
+\alpha=\beta=\sqrt{\pi f\mu_0\gamma}
+=\sqrt{\pi\times3\times10^{8}\times4\pi\times10^{-7}\times5.8\times10^{7}}
+=2.62\times10^{5}\ \mathrm{Np/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\delta=\frac{1}{\alpha}=3.82\ \mu\mathrm{m},\qquad
+\eta=(1+\mathrm j)\sqrt{\frac{\omega\mu_0}{2\gamma}}=(1+\mathrm j)\frac{1}{\gamma\delta}
+=(1+\mathrm j),4.52\times10^{-3}\ \Omega
+$$&lt;/p&gt;
+&lt;p&gt;（$\left|\eta\right|=6.39\times10^{-3}\ \Omega$，$\arg\eta=45^{\circ}$）&lt;/p&gt;
+&lt;h4&gt;(1) 电场、磁场的复矢量&lt;/h4&gt;
+&lt;p&gt;取 $z=0$ 处振幅为 $1$ mV/m：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf E}(z)=\mathbf e_x,10^{-3},\mathrm e^{-\alpha z}\mathrm e^{-\mathrm j\beta z}\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf H}(z)=\frac{1}{\eta},\mathbf e_z\times\widetilde{\mathbf E}
+=\mathbf e_y\frac{10^{-3}}{4.52\times10^{-3}(1+\mathrm j)},\mathrm e^{-\alpha z}\mathrm e^{-\mathrm j\beta z}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf H}(z)=\mathbf e_y,0.111,(1-\mathrm j),\mathrm e^{-\alpha z}\mathrm e^{-\mathrm j\beta z}
+=\mathbf e_y,0.156,\mathrm e^{-\mathrm j\pi/4}\mathrm e^{-\alpha z}\mathrm e^{-\mathrm j\beta z}\ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;其中 $\alpha=\beta=2.62\times10^{5}\ \mathrm{m^{-1}}$。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;注意 $\mathbf H$ &lt;strong&gt;滞后&lt;/strong&gt; $\mathbf E$ 相位 $45^{\circ}$（良导体的固有阻抗为 $45^{\circ}$）。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 平均功率流密度&lt;/h4&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf S}_{\rm av}=\frac12\operatorname{Re}\left(\widetilde{\mathbf E}\times\widetilde{\mathbf H}^{&lt;em&gt;}\right)
+=\frac12\left|\widetilde{\mathbf E}\right|^{2}\operatorname{Re}\frac{1}{\eta^{&lt;/em&gt;}},\mathbf e_z
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\operatorname{Re}\frac{1}{\eta^{*}}=\operatorname{Re}\frac{1-\mathrm j}{2\times4.52\times10^{-3}}=110.6\ \mathrm{S}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf S}_{\rm av}(z)=\mathbf e_z,5.53\times10^{-5},\mathrm e^{-2\alpha z}\ \mathrm{W/m^{2}}\ }
+$$&lt;/p&gt;
+&lt;p&gt;即 $z=0$ 处 $55.3\ \mu\mathrm{W/m^2}$，按 $\mathrm e^{-2\alpha z}$ 衰减，&lt;strong&gt;衰减到 $1/\mathrm e$ 只需 $1/(2\alpha)=1.91\ \mu\mathrm m$&lt;/strong&gt;。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.21　有损耗媒质中的平面波&lt;/h3&gt;
+&lt;p&gt;$f=3$ GHz，$\mathbf E\parallel\mathbf e_y$（$y$ 极化），沿 $+x$ 传播；$\varepsilon_r=2.5$，
+$\tan\delta=\gamma/(\omega\varepsilon)=10^{-2}$，$\mu_r=1$。&lt;/p&gt;
+&lt;p&gt;由 $\gamma=\omega\varepsilon\tan\delta$，且小损耗（$\tan\delta\ll1$）时&lt;/p&gt;
+&lt;p&gt;$$
+\beta\approx\omega\sqrt{\mu\varepsilon}=\frac{\omega\sqrt{\varepsilon_r}}{c}
+=\frac{2\pi\times3\times10^{9}\times\sqrt{2.5}}{3\times10^{8}}=99.4\ \mathrm{rad/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\alpha\approx\frac{\omega\sqrt{\mu\varepsilon}}{2}\tan\delta=99.4\times\frac{0.01}{2}
+=0.497\ \mathrm{Np/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\eta\approx\sqrt{\frac{\mu}{\varepsilon}}\left(1+\mathrm j\frac{\tan\delta}{2}\right)
+=\frac{377}{\sqrt{2.5}}\left(1+\mathrm j0.005\right)=238\left(1+\mathrm j0.005\right)\ \Omega
+$$&lt;/p&gt;
+&lt;h4&gt;(1) 振幅衰减一半的距离&lt;/h4&gt;
+&lt;p&gt;$$
+\mathrm e^{-\alpha x}=\frac12
+\ \Longrightarrow&lt;br /&gt;
+x=\frac{\ln2}{\alpha}=\frac{0.693}{0.497}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ x\approx1.39\ \mathrm{m}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;(2) 波阻抗、波长、相速度&lt;/h4&gt;
+&lt;p&gt;$$
+\boxed{\ \eta\approx238\left(1+\mathrm j0.005\right)\Omega\approx238\angle0.29^{\circ}\ \Omega\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\lambda=\frac{2\pi}{\beta}=\frac{6.283}{99.4}=\boxed{6.32\ \mathrm{cm}}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+v_{\rm p}=\frac{\omega}{\beta}=\frac{2\pi\times3\times10^{9}}{99.4}
+=\boxed{1.90\times10^{8}\ \mathrm{m/s}\approx0.632c}
+$$&lt;/p&gt;
+&lt;p&gt;（与 $c/\sqrt{\varepsilon_r}=3\times10^{8}/1.581=1.90\times10^{8}$ 一致 ✔）&lt;/p&gt;
+&lt;h4&gt;(3) 写出 $\mathbf H(x,t)$&lt;/h4&gt;
+&lt;p&gt;题给 $x=0$ 处 $\mathbf E=\mathbf e_y,50\sin\left(6\pi\times10^{9}t+\pi/3\right)$（注意 $\omega=6\pi\times10^{9}=2\pi f$ ✔），
+沿 $+x$ 传播并衰减：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E(x,t)=\mathbf e_y,50,\mathrm e^{-\alpha x}
+\sin\left(\omega t-\beta x+\frac{\pi}{3}\right)\ \mathrm{V/m}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf H=\frac{1}{\eta},\mathbf e_x\times\mathbf E
+=\mathbf e_z\frac{E}{\left|\eta\right|}\angle\left(-\arg\eta\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf H(x,t)=\mathbf e_z,0.210,\mathrm e^{-0.497x}
+\sin\left(6\pi\times10^{9}t-99.4x+1.042\right)\ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;其中 $1.042=\pi/3-0.005$ rad，$0.210=50/238$ A/m。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.26　判断七种表达式的极化状态&lt;/h3&gt;
+&lt;p&gt;判据：设两正交分量（相量）之比为 $E_w/E_u$。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;比值为&lt;strong&gt;实数&lt;/strong&gt; ⇒ 同相或反相 ⇒ &lt;strong&gt;线极化&lt;/strong&gt;（方向由比值定）；&lt;/li&gt;
+&lt;li&gt;比值为&lt;strong&gt;纯虚数&lt;/strong&gt;且两分量&lt;strong&gt;等幅&lt;/strong&gt; ⇒ &lt;strong&gt;圆极化&lt;/strong&gt;（$-\mathrm j$ 右旋、$+\mathrm j$ 左旋）；&lt;/li&gt;
+&lt;li&gt;比值为&lt;strong&gt;纯虚数&lt;/strong&gt;但两分量&lt;strong&gt;不等幅&lt;/strong&gt; ⇒ &lt;strong&gt;椭圆极化&lt;/strong&gt;（长短轴与 $u,w$ 轴重合，$-\mathrm j$ 右旋、$+\mathrm j$ 左旋）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;（下表中&quot;右/左旋&quot;按本节开头的约定：迎着传播方向看，&lt;strong&gt;逆时针&lt;/strong&gt;为右旋；等价地，对沿 $+\hat k$ 传播的波，$E_w/E_u=-\mathrm j$ 为右旋、$+\mathrm j$ 为左旋。）&lt;/p&gt;
+&lt;h4&gt;(1) $\mathbf E=\mathbf e_x\mathrm jE_{\rm m}\mathrm e^{\mathrm jkz}+\mathbf e_y\mathrm jE_{\rm m}\mathrm e^{\mathrm jkz}$&lt;/h4&gt;
+&lt;p&gt;两分量公因子相同，$E_y/E_x=1$（实数）⇒ &lt;strong&gt;线极化&lt;/strong&gt;，方向&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\mathbf e_x+\mathbf e_y}{\sqrt2}\quad(\text{与 }x\text{ 轴成 }45^{\circ})
+$$&lt;/p&gt;
+&lt;p&gt;（$\mathrm e^{+\mathrm jkz}$ 表示沿 $-z$ 传播，不影响极化性质。）&lt;/p&gt;
+&lt;h4&gt;(2) $\mathbf E=\mathbf e_xE_{\rm m}\sin(\omega t-kz)+\mathbf e_yE_{\rm m}\cos(\omega t-kz)$&lt;/h4&gt;
+&lt;p&gt;取 $\tau=\omega t-kz$：$E_x=E_{\rm m}\sin\tau$，$E_y=E_{\rm m}\cos\tau$，故 $E_x^{2}+E_y^{2}=E_{\rm m}^{2}$
+⇒ &lt;strong&gt;圆极化&lt;/strong&gt;。相量比为 $E_y/E_x=1/(-\mathrm j)=+\mathrm j$（$+\mathrm j$ 型）⇒ &lt;strong&gt;左旋圆极化&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;（$\tau=0$ 时沿 $+\mathbf e_y$，$\tau=\pi/2$ 时转到 $+\mathbf e_x$：迎着 $+z$ 看为&lt;strong&gt;顺时针&lt;/strong&gt;，角速度沿 $-z$，与 $\hat{\mathbf k}=+z$ 反向 ⇒ &lt;strong&gt;左旋&lt;/strong&gt; ✔）&lt;/p&gt;
+&lt;h4&gt;(3) $\mathbf E=\mathbf e_xE_{\rm m}\sin!\left(\omega t-kz+\tfrac{\pi}{4}\right)+\mathbf e_yE_{\rm m}\cos!\left(\omega t-kz-\tfrac{\pi}{4}\right)$&lt;/h4&gt;
+&lt;p&gt;$$
+\cos!\left(\tau-\tfrac{\pi}{4}\right)=\sin!\left(\tau-\tfrac{\pi}{4}+\tfrac{\pi}{2}\right)
+=\sin!\left(\tau+\tfrac{\pi}{4}\right)
+$$&lt;/p&gt;
+&lt;p&gt;故 $E_x=E_y$（&lt;strong&gt;同相且等幅&lt;/strong&gt;）⇒ &lt;strong&gt;线极化&lt;/strong&gt;，方向 $\left(\mathbf e_x+\mathbf e_y\right)/\sqrt2$。&lt;/p&gt;
+&lt;h4&gt;(4) $\mathbf E=\mathbf e_xE_{\rm m}\sin(\omega t-kz)+\mathbf e_y2E_{\rm m}\cos(\omega t-kz)$&lt;/h4&gt;
+&lt;p&gt;$E_x=E_{\rm m}\sin\tau$，$E_y=2E_{\rm m}\cos\tau$ ⇒&lt;/p&gt;
+&lt;p&gt;$$
+\left(\frac{E_x}{E_{\rm m}}\right)^{2}+\left(\frac{E_y}{2E_{\rm m}}\right)^{2}=1
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;椭圆极化&lt;/strong&gt;，长短轴沿 $x,y$ 轴，轴比 $2:1$。相量比 $E_y/E_x=2/(-\mathrm j)=2\mathrm j$（$+\mathrm j$ 型，$E_y$ 超前 $E_x$ $90^{\circ}$）
+⇒ &lt;strong&gt;左旋椭圆极化&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4&gt;(5) $\mathbf E=\left[\mathbf e_x(-1+\mathrm j2)+\mathbf e_y(-2-\mathrm j)\right]\mathrm e^{\mathrm jz}$&lt;/h4&gt;
+&lt;p&gt;$$
+\frac{-2-\mathrm j}{-1+\mathrm j2}=\frac{(-2-\mathrm j)(-1-\mathrm j2)}{5}=\frac{5\mathrm j}{5}=+\mathrm j,
+\qquad \left|-1+\mathrm j2\right|=\left|-2-\mathrm j\right|=\sqrt5
+$$&lt;/p&gt;
+&lt;p&gt;等幅、相位差 $90^{\circ}$ ⇒ &lt;strong&gt;圆极化&lt;/strong&gt;。
+但 $\mathrm e^{+\mathrm jz}$ 表示沿 $-z$ 传播，须换算到以 $\hat k=-\mathbf e_z$ 为轴的右手系：&lt;/p&gt;
+&lt;p&gt;取 $\hat u=\mathbf e_x$，$\hat w=-\mathbf e_y$（$\hat u\times\hat w=-\mathbf e_z=\hat k$ ✔），则&lt;/p&gt;
+&lt;p&gt;$$
+\frac{E_w}{E_u}=\frac{-(-2-\mathrm j)}{-1+\mathrm j2}=\frac{2+\mathrm j}{-1+\mathrm j2}
+=\frac{(2+\mathrm j)(-1-\mathrm j2)}{5}=\frac{-5\mathrm j}{5}=-\mathrm j
+$$&lt;/p&gt;
+&lt;p&gt;⇒ &lt;strong&gt;右旋圆极化&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4&gt;(6) $\mathbf E=\left[\mathbf e_x\mathrm j+\mathbf e_y\mathrm j2+\mathbf e_z\sqrt5\right]\mathrm e^{-\mathrm j(2x-y)}$&lt;/h4&gt;
+&lt;p&gt;波矢量 $\mathbf k=2\mathbf e_x-\mathbf e_y$，$\left|\mathbf k\right|=\sqrt5$，
+$\hat{ \mathbf s}=(2\mathbf e_x-\mathbf e_y)/\sqrt5$；
+校验 $\mathbf E\cdot\mathbf k=\mathrm j\cdot2+\mathrm j2\cdot(-1)=0$ ✔。&lt;/p&gt;
+&lt;p&gt;取右手系 $\hat u=\mathbf e_z$、$\hat w=\hat{\mathbf s}\times\hat u=-\dfrac{\mathbf e_x+2\mathbf e_y}{\sqrt5}$（此时 $\hat u\times\hat w=\hat{\mathbf s}$ ✔）。
+两个横向分量为&lt;/p&gt;
+&lt;p&gt;$$
+E_u=\mathbf E\cdot\hat u=\sqrt5,\qquad
+E_w=\mathbf E\cdot\hat w=-\frac{\mathrm j+2\cdot(2\mathrm j)}{\sqrt5}
+=-\mathrm j\sqrt5
+$$&lt;/p&gt;
+&lt;p&gt;等幅 $\sqrt5$、相位差 $90^{\circ}$，比值 $E_w/E_u=-\mathrm j$（$-\mathrm j$ 型）⇒ &lt;strong&gt;右旋圆极化&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;（时间域：$\mathbf E(t)=\sqrt5\left[-\hat u\sin\tau+\hat w\cos\tau\right]$，矢端由 $\hat w$ 转向 $-\hat u$，绕 $\hat{\mathbf s}$ 逆时针；$\boldsymbol{\Omega}\parallel\hat{\mathbf s}$ ⇒ &lt;strong&gt;右旋&lt;/strong&gt; ✔）
+矢端由 $\hat w$ 转向 $-\hat u$，迎着传播方向看为逆时针 ✔）&lt;/p&gt;
+&lt;h4&gt;(7) $\mathbf E=\left(\mathbf e_x3+\mathbf e_y4\right)\sin(6\times10^{8}t-4z)+\left(\mathbf e_x4-\mathbf e_y3\right)\cos(6\times10^{8}t-4z)$&lt;/h4&gt;
+&lt;p&gt;记 $\tau=6\times10^{8}t-4z$，$\mathbf A=3\mathbf e_x+4\mathbf e_y$，$\mathbf B=4\mathbf e_x-3\mathbf e_y$，则
+$\left|\mathbf A\right|=\left|\mathbf B\right|=5$，$\mathbf A\cdot\mathbf B=12-12=0$。
+于是&lt;/p&gt;
+&lt;p&gt;$$
+E_x^{2}+E_y^{2}=\left|\mathbf A\right|^{2}\sin^{2}\tau+\left|\mathbf B\right|^{2}\cos^{2}\tau=25
+$$&lt;/p&gt;
+&lt;p&gt;⇒ $\left|\mathbf E\right|=5=\text{const}$，&lt;strong&gt;圆极化&lt;/strong&gt;。
+$\tau=0$ 时 $\mathbf E=\mathbf B$（第四象限方向），$\tau=\pi/2$ 时 $\mathbf E=\mathbf A$，
+矢端由 $\mathbf B$ 转向 $\mathbf A$，旋转矢量为 $\mathbf B\times\mathbf A=25,\mathbf e_z$（沿 $+\mathbf e_z$）。
+波沿 $+z$ 传播，$\boldsymbol{\Omega}$ 沿 $+z$（与 $\hat{\mathbf k}$ 同向），迎着传播方向看为&lt;strong&gt;逆时针&lt;/strong&gt; ⇒ &lt;strong&gt;右旋圆极化&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;（相量比：$E_y/E_x=\dfrac{-3-4\mathrm j}{4-3\mathrm j}=-\mathrm j$，$-\mathrm j$ 型 ⇒ 右旋 ✔）&lt;/p&gt;
+&lt;h4&gt;汇总&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;式&lt;/th&gt;
+&lt;th&gt;分量关系&lt;/th&gt;
+&lt;th&gt;极化状态&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;(1)&lt;/td&gt;
+&lt;td&gt;$E_y/E_x=1$（实）&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;线极化&lt;/strong&gt;，沿 $(\mathbf e_x+\mathbf e_y)/\sqrt2$（传播 $-z$）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(2)&lt;/td&gt;
+&lt;td&gt;$E_y/E_x=+\mathrm j$，等幅&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;左旋圆极化&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(3)&lt;/td&gt;
+&lt;td&gt;$E_x=E_y$（同相）&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;线极化&lt;/strong&gt;，沿 $(\mathbf e_x+\mathbf e_y)/\sqrt2$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;$E_y/E_x=2\mathrm j$，幅度比 $2:1$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;左旋椭圆极化&lt;/strong&gt;，轴比 $2:1$，轴沿 $x,y$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(5)&lt;/td&gt;
+&lt;td&gt;等幅，$-z$ 传播下等效 $-\mathrm j$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;右旋圆极化&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(6)&lt;/td&gt;
+&lt;td&gt;等幅，等效 $-\mathrm j$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;右旋圆极化&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(7)&lt;/td&gt;
+&lt;td&gt;等幅，$-\mathrm j$&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;右旋圆极化&lt;/strong&gt;，$\left&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.27　自由空间中平面波的传播方向、$\mathbf H$ 与极化&lt;/h3&gt;
+&lt;p&gt;$$
+\mathbf E=\left(-\mathbf e_x-\mathbf e_y+\mathrm j\sqrt5,\mathbf e_z\right)\mathrm e^{\mathrm j\left(x+by+cz\right)}\ \mathrm{V/m}
+$$&lt;/p&gt;
+&lt;h4&gt;(1) 传播方向与磁场复矢量&lt;/h4&gt;
+&lt;p&gt;相位 $\mathrm e^{\mathrm j\left(x+by+cz\right)}=\mathrm e^{-\mathrm j\mathbf k\cdot\mathbf r}$
+⇒ $\mathbf k=-\left(\mathbf e_x+b\mathbf e_y+c\mathbf e_z\right)$。&lt;/p&gt;
+&lt;p&gt;由横波条件 $\mathbf E\cdot\mathbf k=0$：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E\cdot\mathbf k=-\left[(-1)\cdot1+(-1)\cdot b+\mathrm j\sqrt5\cdot c\right]
+=1+b-\mathrm j\sqrt5,c=0
+$$&lt;/p&gt;
+&lt;p&gt;因 $b,c$ 为实数，虚部、实部分别为零：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ b=-1,\qquad c=0\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf k=-\mathbf e_x+\mathbf e_y,\qquad
+\hat{\mathbf s}=\frac{-\mathbf e_x+\mathbf e_y}{\sqrt2}\ }
+$$&lt;/p&gt;
+&lt;p&gt;（$\left|\mathbf k\right|=\sqrt2\ \mathrm{rad/m}$ ⇒ $\lambda=2\pi/\sqrt2=4.44$ m，$\omega=c\sqrt2=4.24\times10^{8}$ rad/s。）&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf H}=\frac{1}{\eta_0}\hat{\mathbf s}\times\mathbf E
+=\frac{1}{\sqrt2,\eta_0}\left(\mathrm j\sqrt5,\mathbf e_x+\mathrm j\sqrt5,\mathbf e_y+2\mathbf e_z\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf H}=\mathrm j,4.19\times10^{-3}\left(\mathbf e_x+\mathbf e_y\right)
++3.75\times10^{-3},\mathbf e_z\ \ \mathrm{A/m}\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;校验：$\mathbf E\cdot\widetilde{\mathbf H}=0$ ⇒
+$(-1)(\mathrm j4.19\times10^{-3})+(-1)(\mathrm j4.19\times10^{-3})&amp;gt; +(\mathrm j\sqrt5)(3.75\times10^{-3})=-\mathrm j8.38\times10^{-3}+\mathrm j8.385\times10^{-3}\approx0$ ✔
+（严格值：$\mathrm j\sqrt5\times2/(\sqrt2\eta_0)=\mathrm j2\sqrt{2.5}/\eta_0=\mathrm j8.39\times10^{-3}$，
+与 $\mathrm j2\times4.19\times10^{-3}$ 相同。）&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 极化状态&lt;/h4&gt;
+&lt;p&gt;取右手横向基 $\hat u=\mathbf e_z$、$\hat w=\hat{\mathbf s}\times\hat u=\dfrac{\mathbf e_x+\mathbf e_y}{\sqrt2}$：&lt;/p&gt;
+&lt;p&gt;$$
+E_u=\mathbf E\cdot\hat u=\mathrm j\sqrt5,\qquad
+E_w=\mathbf E\cdot\hat w=\frac{-1-1}{\sqrt2}=-\sqrt2
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\frac{E_w}{E_u}=\frac{-\sqrt2}{\mathrm j\sqrt5}=\mathrm j\sqrt{\frac25}
+=\mathrm j,0.632
+$$&lt;/p&gt;
+&lt;p&gt;两分量&lt;strong&gt;相位差 $90^{\circ}$&lt;/strong&gt;（比值为纯虚数）但&lt;strong&gt;幅度不等&lt;/strong&gt; ⇒ &lt;strong&gt;椭圆极化&lt;/strong&gt;；
+比值取 $+\mathrm j$ 型（$E_w$ 超前 $E_u$ $90^{\circ}$）⇒ &lt;strong&gt;左旋&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \text{左旋椭圆极化，轴比 }\frac{\left|E_u\right|}{\left|E_w\right|}
+=\frac{\sqrt5}{\sqrt2}=1.58\ }
+$$&lt;/p&gt;
+&lt;p&gt;长轴沿 $\mathbf e_z$（振幅 $\sqrt5$ V/m），短轴沿 $(\mathbf e_x+\mathbf e_y)/\sqrt2$（振幅 $\sqrt2$ V/m）。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.29　右旋圆极化波垂直入射理想导体板&lt;/h3&gt;
+&lt;p&gt;入射波（空气中，沿 $+z$ 垂直入射到 $z=0$ 的理想导体面）：&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf E}_{i}=E_0\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\mathrm e^{-\mathrm j\beta z}
+$$&lt;/p&gt;
+&lt;p&gt;（按本解答的旋向约定，$E_w/E_u=-\mathrm j$，$\boldsymbol\Omega$ 与 $+\mathbf e_z$ 同向 ⇒ 右旋 ✔）&lt;/p&gt;
+&lt;h4&gt;(1) 反射波及其极化状态&lt;/h4&gt;
+&lt;p&gt;理想导体表面切向电场为零 ⇒ $\widetilde{\mathbf E}&lt;em&gt;r\big|&lt;/em&gt;{z=0}=-\widetilde{\mathbf E}&lt;em&gt;i\big|&lt;/em&gt;{z=0}$，反射波沿 $-\mathbf e_z$ 传播：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf E}_{r}=-E_0\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\mathrm e^{+\mathrm j\beta z}\ }
+$$&lt;/p&gt;
+&lt;p&gt;极化判定：两分量之比仍为 $-\mathrm j$，但传播方向反转为 $-\mathbf e_z$。用角速度判据：
+$\boldsymbol\Omega\parallel+\mathbf e_z$ 而 $\hat{\mathbf k}=-\mathbf e_z$，二者&lt;strong&gt;反向 ⇒ 左旋&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \text{反射波为左旋圆极化：振幅不变，旋向反转}\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;理想导体反射圆极化波时旋向必然反转（$\Gamma=-1$ 使旋转方向翻转），
+这是圆极化雷达能抑制奇次反射杂波、&quot;反射一次换一次旋向&quot;的物理依据。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;(2) 导体板上的感应电流密度&lt;/h4&gt;
+&lt;p&gt;由 $\widetilde{\mathbf H}=\dfrac{1}{\eta_0}\hat{\mathbf k}\times\widetilde{\mathbf E}$：&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf H}_i=\frac{E_0}{\eta_0},\mathbf e_z\times\left(\mathbf e_x-\mathrm j\mathbf e_y\right)
+=\frac{E_0}{\eta_0}\left(\mathbf e_y+\mathrm j\mathbf e_x\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf H}_r=\frac{1}{\eta_0}(-\mathbf e_z)\times\left[-\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\right]
+=\frac{E_0}{\eta_0}\left(\mathbf e_y+\mathrm j\mathbf e_x\right)=\widetilde{\mathbf H}_i
+$$&lt;/p&gt;
+&lt;p&gt;即表面上磁场同向叠加&lt;strong&gt;加倍&lt;/strong&gt;、电场相消为零，正是理想导体面的边界特征。&lt;/p&gt;
+&lt;p&gt;面电流密度 $\mathbf J_s=\hat{\mathbf n}\times\left(\widetilde{\mathbf H}_i+\widetilde{\mathbf H}&lt;em&gt;r\right)\big|&lt;/em&gt;{z=0}$，$\hat{\mathbf n}=\mathbf e_z$：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf J_{s}=\mathbf e_z\times\frac{2E_0}{\eta_0}\left(\mathbf e_y+\mathrm j\mathbf e_x\right)
+=\frac{2E_0}{\eta_0}\left(-\mathbf e_x+\mathrm j\mathbf e_y\right)
+=-\frac{2E_0}{\eta_0}\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\ }
+$$&lt;/p&gt;
+&lt;p&gt;瞬时值 $\mathbf J_s(t)=\operatorname{Re}\left[\mathbf J_s\mathrm e^{\mathrm j\omega t}\right]$，
+即大小 $\dfrac{2E_0}{\eta_0}$、方向随时间旋转的面电流。&lt;/p&gt;
+&lt;h4&gt;(3) 总电场的瞬时表示式&lt;/h4&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf E}=\widetilde{\mathbf E}_i+\widetilde{\mathbf E}_r
+=E_0\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\left(\mathrm e^{-\mathrm j\beta z}-\mathrm e^{+\mathrm j\beta z}\right)
+=-2\mathrm jE_0\left(\mathbf e_x-\mathrm j\mathbf e_y\right)\sin\beta z
+$$&lt;/p&gt;
+&lt;p&gt;用 $\operatorname{Re}\left[-\mathrm j\mathrm e^{\mathrm j\omega t}\right]=\sin\omega t$：&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \mathbf E(z,t)=-2E_0\sin\beta z\left(\mathbf e_x\cos\omega t+\mathbf e_y\sin\omega t\right)\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;说明&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;纯驻波&lt;/strong&gt;：$z=0$ 处 $\mathbf E=0$，以后每 $\lambda/2$ 一个零点；空间因子 $\sin\beta z$ 与时间因子完全分离，
+各点同时为零、同时最大。&lt;/li&gt;
+&lt;li&gt;每一固定 $z$（$\sin\beta z\neq0$）处电场仍作圆极化旋转，但整体振幅被 $\sin\beta z$ 调制，
+零点处退化为零矢量 —— 这就是&quot;驻波中的圆极化&quot;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.30　由驻波比求介质介电常数&lt;/h3&gt;
+&lt;p&gt;波由自由空间&lt;strong&gt;垂直入射&lt;/strong&gt;到介质（$\mu_2=\mu_0$），自由空间中驻波比 $\rho=2.7$，
+介质表面上为&lt;strong&gt;电场驻波最小点&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4&gt;1. 反射系数模&lt;/h4&gt;
+&lt;p&gt;$$
+\rho=\frac{1+\left|\Gamma\right|}{1-\left|\Gamma\right|}
+\ \Longrightarrow&lt;br /&gt;
+\left|\Gamma\right|=\frac{\rho-1}{\rho+1}=\frac{1.7}{3.7}=0.45946
+$$&lt;/p&gt;
+&lt;h4&gt;2. 由最小点位置定符号&lt;/h4&gt;
+&lt;p&gt;表面上 $1+\Gamma=0$ 给出场最小 ⇒ $\Gamma$ 为&lt;strong&gt;负实数&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+\Gamma=-\left|\Gamma\right|=-0.45946
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;若表面是最大点则 $\Gamma=+|\Gamma|$。最小点在表面说明 $\eta_2&amp;lt;\eta_1$，与 $\varepsilon_r&amp;gt;1$ 自洽。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;3. 反解 $\varepsilon_r$&lt;/h4&gt;
+&lt;p&gt;正入射 $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}=\dfrac{1-\sqrt{\varepsilon_r}}{1+\sqrt{\varepsilon_r}}$（$\mu_r=1$）：&lt;/p&gt;
+&lt;p&gt;$$
+\sqrt{\varepsilon_r}=\frac{1-\Gamma}{1+\Gamma}=\frac{1.45946}{0.54054}=2.700
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ \varepsilon_r=7.29\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：$\sqrt{\varepsilon_r}=2.7$ ⇒ $\Gamma=\dfrac{1-2.7}{1+2.7}=-0.45946$ ⇒ $\rho=2.70$ ✔&lt;/p&gt;
+&lt;p&gt;（$\sqrt{\varepsilon_r}$ 与 $\rho$ 数值都为 $2.7$ 并非笔误：$\Gamma&amp;lt;0$ 时
+$\dfrac{1-\Gamma}{1+\Gamma}$ 与 $\dfrac{1+|\Gamma|}{1-|\Gamma|}$ 在本题数据下同值。）&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.31　由驻波比与波长比求 $\varepsilon_r$、$\mu_r$&lt;/h3&gt;
+&lt;p&gt;自由空间 → 介质垂直入射，驻波比 $\rho=3$；介质中波长是自由空间的 $1/6$。&lt;/p&gt;
+&lt;h4&gt;1. 反射系数&lt;/h4&gt;
+&lt;p&gt;$$
+\left|\Gamma\right|=\frac{\rho-1}{\rho+1}=\frac{2}{4}=0.5
+$$&lt;/p&gt;
+&lt;h4&gt;2. 两个方程&lt;/h4&gt;
+&lt;p&gt;用归一化波阻抗 $\eta_r=\sqrt{\mu_r/\varepsilon_r}=\eta_2/\eta_1$：&lt;/p&gt;
+&lt;p&gt;$$
+\Gamma=\frac{\eta_r-1}{\eta_r+1}=-0.5\ \Longrightarrow\ \eta_r=\frac13
+\ \Longrightarrow\ \frac{\mu_r}{\varepsilon_r}=\frac19
+$$&lt;/p&gt;
+&lt;p&gt;介质中波长 $\lambda_2=\dfrac{\lambda_0}{\sqrt{\varepsilon_r\mu_r}}$，题给 $\dfrac{\lambda_2}{\lambda_0}=\dfrac16$：&lt;/p&gt;
+&lt;p&gt;$$
+\sqrt{\varepsilon_r\mu_r}=6\ \Longrightarrow\ \varepsilon_r\mu_r=36
+$$&lt;/p&gt;
+&lt;h4&gt;3. 联立求解&lt;/h4&gt;
+&lt;p&gt;$$
+\varepsilon_r^{2}=36\times9=324
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ \varepsilon_r=18,\qquad \mu_r=2\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;校验&lt;/strong&gt;：$\eta_r=\sqrt{2/18}=1/3$ ⇒ $\Gamma=\dfrac{1/3-1}{1/3+1}=-0.5$ ⇒ $\rho=3$ ✔；
+$\sqrt{\varepsilon_r\mu_r}=6$ ⇒ $\lambda_2=\lambda_0/6$ ✔&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;符号说明&lt;/strong&gt;：若取 $\Gamma=+0.5$（表面上为电场&lt;strong&gt;最大&lt;/strong&gt;点，即 $\eta_2&amp;gt;\eta_1$），
+则 $\eta_r=3$，$\mu_r/\varepsilon_r=9$，与 $\varepsilon_r\mu_r=36$ 联立得
+$\varepsilon_r=2,\ \mu_r=18$。&lt;strong&gt;两组解都满足题给的 $\rho$ 与波长比&lt;/strong&gt;，
+差别只在表面是最大点还是最小点。本题未明说，按通常介质（$\mu_r\approx1$、$\varepsilon_r&amp;gt;1$）
+的物理情形取 $\Gamma=-0.5$，故答案为 $\varepsilon_r=18,\ \mu_r=2$；
+若教材按&quot;表面为最大点&quot;给答案，则为 $\varepsilon_r=2,\ \mu_r=18$。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.36　斜入射时反射波与折射波的振幅&lt;/h3&gt;
+&lt;p&gt;空气（$\varepsilon_{r1}=1$）→ 介质（$\varepsilon_{r2}=3$，$\mu_{r2}=1$），$\theta_i=60^\circ$，$E_{i0}=1$ V/m。&lt;/p&gt;
+&lt;h4&gt;1. 折射角&lt;/h4&gt;
+&lt;p&gt;$$
+\sin\theta_t=\frac{\sin\theta_i}{\sqrt{\varepsilon_{r2}}}=\frac{\sqrt3/2}{\sqrt3}=\frac12
+\ \Longrightarrow\ \boxed{\ \theta_t=30^\circ\ }
+$$&lt;/p&gt;
+&lt;p&gt;波阻抗：$\eta_1=\eta_0=376.7\ \Omega$，$\eta_2=\eta_0/\sqrt3=217.5\ \Omega$。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;$\tan\theta_i=\sqrt3=\sqrt{\varepsilon_{r2}}$ ⇒ $60^\circ$ &lt;strong&gt;正是该界面的布儒斯特角&lt;/strong&gt;，
+故平行极化分量应无反射（下面结果印证）。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;2. 垂直极化（$\mathbf E\perp$ 入射面）&lt;/h4&gt;
+&lt;p&gt;$$
+r_\perp=\frac{\eta_2\cos\theta_i-\eta_1\cos\theta_t}{\eta_2\cos\theta_i+\eta_1\cos\theta_t}
+=\frac{108.75-326.2}{108.75+326.2}=-0.5000
+$$&lt;/p&gt;
+&lt;p&gt;$$
+t_\perp=\frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_i+\eta_1\cos\theta_t}=\frac{108.75}{435.0}=0.5000
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ E_{r0\perp}=-0.50\ \mathrm{V/m},\qquad E_{t0\perp}=0.50\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;3. 平行极化（$\mathbf E\parallel$ 入射面）&lt;/h4&gt;
+&lt;p&gt;$$
+r_\parallel=\frac{\eta_2\cos\theta_t-\eta_1\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}
+=\frac{188.35-188.35}{376.70}=0
+$$&lt;/p&gt;
+&lt;p&gt;$$
+t_\parallel=\frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}
+=\frac{108.75}{188.35}=0.5774
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ E_{r0\parallel}=0,\qquad E_{t0\parallel}=0.577\ \mathrm{V/m}=\frac{E_{i0}}{\sqrt3}\ }
+$$&lt;/p&gt;
+&lt;h4&gt;4. 汇总&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;极化&lt;/th&gt;
+&lt;th&gt;反射系数&lt;/th&gt;
+&lt;th&gt;折射系数&lt;/th&gt;
+&lt;th&gt;反射波振幅&lt;/th&gt;
+&lt;th&gt;折射波振幅&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;垂直极化&lt;/td&gt;
+&lt;td&gt;$r_\perp=-0.500$&lt;/td&gt;
+&lt;td&gt;$t_\perp=0.500$&lt;/td&gt;
+&lt;td&gt;$0.50$ V/m&lt;/td&gt;
+&lt;td&gt;$0.50$ V/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;平行极化&lt;/td&gt;
+&lt;td&gt;$r_\parallel=0$&lt;/td&gt;
+&lt;td&gt;$t_\parallel=0.577$&lt;/td&gt;
+&lt;td&gt;$0$&lt;/td&gt;
+&lt;td&gt;$0.577$ V/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;$$
+\boxed{\ \theta_i=60^\circ\ \text{为布儒斯特角：平行极化全透射，反射波只含垂直极化分量}\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;能量校验&lt;/strong&gt;（垂直极化，法向功率 $S_z=\dfrac{\left|E\right|^{2}}{2\eta}\cos\theta$）：&lt;/p&gt;
+&lt;p&gt;$$
+S_{iz}=\frac{1\times0.5}{2\times376.7}=0.6636\ \mathrm{mW/m^2},\qquad
+S_{rz}=\frac{0.25\times0.5}{2\times376.7}=0.1659\ \mathrm{mW/m^2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+S_{tz}=\frac{0.25\times0.866}{2\times217.5}=0.4977\ \mathrm{mW/m^2}
+\ \Longrightarrow\ 0.1659+0.4977=0.6636\ \checkmark
+$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.38　线极化波斜入射：布儒斯特角与功率比&lt;/h3&gt;
+&lt;p&gt;自由空间（$\varepsilon_{r1}=1$）→ 介质（$\varepsilon_{r2}=4$，$\mu_{r2}=1$）；
+入射电场与入射面成 $45^\circ$，故两个分量&lt;strong&gt;等幅&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+E_{i\perp}=E_i\cos45^\circ=\frac{E_i}{\sqrt2},\qquad
+E_{i\parallel}=E_i\cos45^\circ=\frac{E_i}{\sqrt2}
+$$&lt;/p&gt;
+&lt;h4&gt;(1) 使反射波只含垂直极化的入射角&lt;/h4&gt;
+&lt;p&gt;要求平行分量无反射 ⇒ 布儒斯特角：&lt;/p&gt;
+&lt;p&gt;$$
+\tan\theta_B=\sqrt{\frac{\varepsilon_{r2}}{\varepsilon_{r1}}}=2
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ \theta_B=\arctan2=63.43^\circ\ }
+$$&lt;/p&gt;
+&lt;p&gt;（$\sin\theta_t=\dfrac{\sin\theta_B}{2}=0.4472$ ⇒ $\theta_t=26.57^\circ$，$\theta_B+\theta_t=90^\circ$ ✔，$r_\parallel=0$。）&lt;/p&gt;
+&lt;h4&gt;(2) 垂直极化波的反射系数&lt;/h4&gt;
+&lt;p&gt;$\cos\theta_i=0.44721$，$\cos\theta_t=0.89443$，$\eta_1=376.73\ \Omega$，$\eta_2=188.37\ \Omega$。
+利用 $\theta_B+\theta_t=90^\circ$ 带来的 $\dfrac{\cos\theta_i}{\cos\theta_t}=\dfrac12$ 与 $\dfrac{\eta_2}{\eta_1}=\dfrac12$：&lt;/p&gt;
+&lt;p&gt;$$
+r_\perp=\frac{\eta_2\cos\theta_i-\eta_1\cos\theta_t}{\eta_2\cos\theta_i+\eta_1\cos\theta_t}
+=\frac{\frac12\cdot\frac12-1}{\frac12\cdot\frac12+1}=\frac{-0.75}{1.25}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ r_\perp=-0.600\ }
+$$&lt;/p&gt;
+&lt;p&gt;（直接代入数值亦得 $\dfrac{84.24-336.94}{84.24+336.94}=-0.600$。）&lt;/p&gt;
+&lt;h4&gt;(3) 反射波功率占入射波的百分比&lt;/h4&gt;
+&lt;p&gt;反射波只含垂直分量，且 $\theta_r=\theta_i$：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{S_r}{S_i}=\frac{\left|E_{r\perp}\right|^{2}}{\left|E_{i\perp}\right|^{2}+\left|E_{i\parallel}\right|^{2}}
+=\frac{r_\perp^{2}E_i^{2}/2}{E_i^{2}}=\frac{r_\perp^{2}}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \frac{S_r}{S_i}=\frac{0.36}{2}=0.18=18%\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;说明&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;若入射波为纯垂直极化，同角度下反射率为 $r_\perp^{2}=36%$。
+本题因入射场与入射面成 $45^\circ$、平行分量在布儒斯特角全透射，
+两分量各占一半功率，故总反射率降为 &lt;strong&gt;18%&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;反射波仍为&lt;strong&gt;线极化&lt;/strong&gt;，方向垂直于入射面。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h3&gt;习题 7.40　斜入射的反射波与折射波（三维）&lt;/h3&gt;
+&lt;p&gt;介质 1（$\mu_{r1}=1,\ \varepsilon_{r1}=4$）→ 介质 2（$\mu_{r2}=1,\ \varepsilon_{r2}=9$），界面为 $z=0$。
+入射波电场&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf E}_i=\left(\mathbf e_x+\mathbf e_y-\sqrt3,\mathbf e_z\right)\mathrm e^{-\mathrm j\sigma\left(\sqrt3x+z\right)}\ \mathrm{V/m}
+$$&lt;/p&gt;
+&lt;p&gt;本题的关键是&lt;strong&gt;先统一用&quot;比值&quot;把 Fresnel 系数化成精确根式&lt;/strong&gt;，再沿规范基矢合成矢量；
+全程只出现 $\sqrt2,\sqrt3,\sqrt6$，避免了逐步数值代入带来的位数混乱。&lt;/p&gt;
+&lt;h4&gt;0. 几何量（精确值）&lt;/h4&gt;
+&lt;p&gt;由相位因子读出 $\mathbf k_i=\sigma\left(\sqrt3,\mathbf e_x+\mathbf e_z\right)$：&lt;/p&gt;
+&lt;p&gt;$$
+\left|\mathbf k_i\right|=2\sigma,\qquad
+\hat{\mathbf k}_i=\frac{\sqrt3,\mathbf e_x+\mathbf e_z}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\sin\theta_i=\frac{\sqrt3}{2}\ \Rightarrow\ \boxed{\theta_i=60^\circ},\qquad
+\cos\theta_i=\frac12
+$$&lt;/p&gt;
+&lt;p&gt;两介质折射率与波阻抗（$\eta_0=120\pi\ \Omega$）：&lt;/p&gt;
+&lt;p&gt;$$
+n_1=\sqrt{\varepsilon_{r1}}=2,\quad n_2=\sqrt{\varepsilon_{r2}}=3,\qquad
+\eta_1=\frac{\eta_0}{2},\quad \eta_2=\frac{\eta_0}{3}
+\ \Rightarrow\ \frac{\eta_2}{\eta_1}=\frac23
+$$&lt;/p&gt;
+&lt;p&gt;斯涅尔定律：&lt;/p&gt;
+&lt;p&gt;$$
+\sin\theta_t=\frac{n_1}{n_2}\sin\theta_i=\frac23\cdot\frac{\sqrt3}{2}=\frac{\sqrt3}{3}
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ \theta_t=35.26^\circ\ },\qquad
+\cos\theta_t=\sqrt{1-\frac13}=\sqrt{\frac23}=\frac{\sqrt6}{3}
+$$&lt;/p&gt;
+&lt;p&gt;于是三个&lt;strong&gt;只依赖角度&lt;/strong&gt;的比值（这是全题的枢纽）：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\cos\theta_i}{\cos\theta_t}=\frac{1/2}{\sqrt6/3}=\frac{3}{2\sqrt6}=\frac{3\sqrt6}{12}=\frac{\sqrt6}{4}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\frac{\eta_2}{\eta_1}\cdot\frac{\cos\theta_i}{\cos\theta_t}
+=\frac23\cdot\frac{\sqrt6}{4}=\frac{\sqrt6}{6}=\frac{1}{\sqrt6}
+$$&lt;/p&gt;
+&lt;h4&gt;1. Fresnel 系数的精确形式&lt;/h4&gt;
+&lt;p&gt;记 $A=\dfrac{\eta_2}{\eta_1}\dfrac{\cos\theta_i}{\cos\theta_t}=\dfrac{1}{\sqrt6}$：&lt;/p&gt;
+&lt;p&gt;$$
+r_\perp=\frac{\eta_2\cos\theta_i-\eta_1\cos\theta_t}{\eta_2\cos\theta_i+\eta_1\cos\theta_t}
+=\frac{A-1}{A+1}=\frac{1/\sqrt6-1}{1/\sqrt6+1}
+=\frac{1-\sqrt6}{1+\sqrt6}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ r_\perp=\frac{1-\sqrt6}{1+\sqrt6}=-\frac{\sqrt6-1}{\sqrt6+1}=-0.4202\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+t_\perp=\frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_i+\eta_1\cos\theta_t}
+=\frac{2A}{A+1}=\frac{2}{1+\sqrt6}
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ t_\perp=\frac{2}{\sqrt6+1}=0.5798\ }
+$$&lt;/p&gt;
+&lt;p&gt;平行极化时分子分母同乘 $\eta_1\eta_2/(\cos\theta_i\cos\theta_t)$，得
+$r_\parallel=\dfrac{\cos\theta_t/\cos\theta_i-\eta_1/\eta_2}{\cos\theta_t/\cos\theta_i+\eta_1/\eta_2}$，
+其中 $\dfrac{\cos\theta_t}{\cos\theta_i}=\dfrac{4}{\sqrt6}=\dfrac{2\sqrt6}{3}$，
+$\dfrac{\eta_1}{\eta_2}=\dfrac32$：&lt;/p&gt;
+&lt;p&gt;$$
+r_\parallel=\frac{\frac{2\sqrt6}{3}-\frac32}{\frac{2\sqrt6}{3}+\frac32}
+=\frac{4\sqrt6-9}{4\sqrt6+9}
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ r_\parallel=\frac{4\sqrt6-9}{4\sqrt6+9}=0.04245\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+t_\parallel=\frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}
+=\frac{2\cdot\frac{\eta_2}{\eta_1}}{\frac{\eta_2}{\eta_1}+\frac{\cos\theta_i}{\cos\theta_t}}
+=\frac{2\cdot\frac23}{\frac23+\frac{\sqrt6}{4}}=\frac{4\sqrt6}{8+3\sqrt6}
+\ \Longrightarrow&lt;br /&gt;
+\boxed{\ t_\parallel=\frac{4\sqrt6}{8+3\sqrt6}=0.6384\ }
+$$&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;检查&lt;/strong&gt;：$r_\parallel$ 的分子 $4\sqrt6-9=0.798$ 很小但非零 —— $\theta_i=60^\circ$
+与该界面的布儒斯特角 $\arctan(\eta_2/\eta_1)\big|_{\text{等效}}=\arctan1.5=56.31^\circ$ 不同，
+所以不能指望它为零。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4&gt;2. 入射场的横向分解&lt;/h4&gt;
+&lt;p&gt;先验横波条件：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf E_i\cdot\hat{\mathbf k}_i=\sqrt3\cdot\frac{\sqrt3}{2}+0-\sqrt3\cdot\frac12=0\ \checkmark
+$$&lt;/p&gt;
+&lt;p&gt;取垂直方向 $\mathbf e_\perp=\mathbf e_y$，平行方向 $\mathbf e_{\parallel i}=\hat{\mathbf k}_i\times\mathbf e_y$：&lt;/p&gt;
+&lt;p&gt;$$
+\mathbf e_{\parallel i}=\frac{\sqrt3,\mathbf e_x+\mathbf e_z}{2}\times\mathbf e_y
+=\frac{-\mathbf e_x+\sqrt3,\mathbf e_z}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ E_{i\perp}=\mathbf E_i\cdot\mathbf e_y=1,\qquad
+E_{i\parallel}=\mathbf E_i\cdot\mathbf e_{\parallel i}=\frac{-1-3}{2}=-2\ }
+$$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;能量自洽检查&lt;/strong&gt;（后面所有结果都建立在这一步上）：&lt;/p&gt;
+&lt;p&gt;$$
+E_{i\perp}^{2}+E_{i\parallel}^{2}=1+4=5=\left|\mathbf E_i\right|^{2}=1+1+3\ \checkmark
+$$&lt;/p&gt;
+&lt;p&gt;因 $\mathbf e_\perp\perp\mathbf e_{\parallel i}$，分解是正交且完备的。&lt;/p&gt;
+&lt;h4&gt;3. 各波的基矢（规范写法）&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;波&lt;/th&gt;
+&lt;th&gt;$\hat{\mathbf k}$&lt;/th&gt;
+&lt;th&gt;平行基矢 $\mathbf e_\parallel=\hat{\mathbf k}\times\mathbf e_y$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;入射&lt;/td&gt;
+&lt;td&gt;$\dfrac{\sqrt3\mathbf e_x+\mathbf e_z}{2}$&lt;/td&gt;
+&lt;td&gt;$\dfrac{-\mathbf e_x+\sqrt3\mathbf e_z}{2}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;反射&lt;/td&gt;
+&lt;td&gt;$\dfrac{\sqrt3\mathbf e_x-\mathbf e_z}{2}$&lt;/td&gt;
+&lt;td&gt;$\dfrac{\mathbf e_x+\sqrt3\mathbf e_z}{2}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;折射&lt;/td&gt;
+&lt;td&gt;$\dfrac{\mathbf e_x+\sqrt2\mathbf e_z}{\sqrt3}$&lt;/td&gt;
+&lt;td&gt;$\dfrac{-\sqrt2\mathbf e_x+\mathbf e_z}{\sqrt3}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;（折射波的 $\hat{\mathbf k}_t$：$\sigma_t=n_2\sigma=3\sigma$，故
+$\mathbf k_t=3\sigma\left(\sin\theta_t\mathbf e_x+\cos\theta_t\mathbf e_z\right)=\sigma\left(\sqrt3\mathbf e_x+\sqrt6\mathbf e_z\right)$，
+$\left|\mathbf k_t\right|=3\sigma$ ✔）&lt;/p&gt;
+&lt;h4&gt;4. 反射波与折射波&lt;/h4&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf E}&lt;em&gt;r=E&lt;/em&gt;{i\perp}r_\perp\mathbf e_y+E_{i\parallel}r_\parallel\mathbf e_{\parallel r}
+=r_\perp\mathbf e_y-2r_\parallel\cdot\frac{\mathbf e_x+\sqrt3\mathbf e_z}{2}
+$$&lt;/p&gt;
+&lt;p&gt;$$
+=r_\perp\mathbf e_y-r_\parallel\left(\mathbf e_x+\sqrt3\mathbf e_z\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf E}_r=\left(0.0424\mathbf e_x-0.4202\mathbf e_y+0.0735\mathbf e_z\right)
+\mathrm e^{-\mathrm j\sigma\left(\sqrt3x-z\right)}\ \mathrm{V/m},
+\qquad\left|\mathbf E_r\right|=0.4287\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\widetilde{\mathbf E}&lt;em&gt;t=E&lt;/em&gt;{i\perp}t_\perp\mathbf e_y+E_{i\parallel}t_\parallel\mathbf e_{\parallel t}
+=t_\perp\mathbf e_y+\frac{2\sqrt2}{\sqrt3}t_\parallel\left(\mathbf e_x-\frac{\mathbf e_z}{\sqrt2}\right)
+$$&lt;/p&gt;
+&lt;p&gt;$$
+\boxed{\ \widetilde{\mathbf E}_t=\left(1.0424\mathbf e_x+0.5798\mathbf e_y-0.7371\mathbf e_z\right)
+\mathrm e^{-\mathrm j\sigma\left(\sqrt3x+\sqrt6 z\right)}\ \mathrm{V/m},
+\qquad\left|\mathbf E_t\right|=1.4022\ \mathrm{V/m}\ }
+$$&lt;/p&gt;
+&lt;p&gt;（注意结构上的规律：&lt;strong&gt;反射波的平行分量与入射反号&lt;/strong&gt;（$E_{i\parallel}=-2$ 带负号），
+&lt;strong&gt;折射波的平行分量与入射同号&lt;/strong&gt;（$t_\parallel&amp;gt;0$），这是 $r_\parallel,t_\parallel$ 的定义所致。）&lt;/p&gt;
+&lt;h4&gt;5. 三重校验&lt;/h4&gt;
+&lt;p&gt;&lt;strong&gt;① 切向电场连续&lt;/strong&gt;（$z=0$）—— 最直接的一步：&lt;/p&gt;
+&lt;p&gt;$$
+\left(\mathbf E_i+\mathbf E_r\right)_{x,y}=\left(1+0.0424,\ 1-0.4202\right)=(1.0424,\ 0.5798)
+$$&lt;/p&gt;
+&lt;p&gt;与 $\left(\mathbf E_t\right)_{x,y}=(1.0424,\ 0.5798)$ 逐位相同 ✔&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 切向磁场连续&lt;/strong&gt;：$(1/\eta_1)\left(\hat{\mathbf k}_i\times\mathbf E_i+\hat{\mathbf k}_r\times\mathbf E_r\right)$
+与 $(1/\eta_2)\left(\hat{\mathbf k}_t\times\mathbf E_t\right)$ 的 $x,y$ 分量相等（数值残差 $&amp;lt;10^{-16}$）✔&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 法向功率守恒&lt;/strong&gt;（$S_z=\left|\mathbf E\right|^{2}\cos\theta/(2\eta)$）：&lt;/p&gt;
+&lt;p&gt;$$
+S_{iz}=\frac{5\times0.5}{2\eta_1}=6.636,\quad
+S_{rz}=\frac{0.1838\times0.5}{2\eta_1}=0.244,\quad
+S_{tz}=\frac{1.966\times0.8165}{2\eta_2}=6.392\ \ (\mathrm{mW/m^2})
+$$&lt;/p&gt;
+&lt;p&gt;$$
+0.244+6.392=6.636\ \checkmark
+$$&lt;/p&gt;
+&lt;h4&gt;6. 极化状态的变化&lt;/h4&gt;
+&lt;p&gt;两个分量的反射系数不同，斜入射因此会&lt;strong&gt;改变极化&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;$$
+\frac{E_{r\parallel}}{E_{r\perp}}=\frac{r_\parallel E_{i\parallel}}{r_\perp E_{i\perp}}
+=\frac{0.04245\times(-2)}{-0.4202}=0.202
+$$&lt;/p&gt;
+&lt;p&gt;而入射时该比值为 $-2$。即入射波中&quot;平行分量是垂直分量的 2 倍且反相&quot;，
+反射后变成&quot;平行分量约为垂直分量的 0.2 倍且同相&quot; —— 极化状态被显著改变。
+（这也是椭圆偏振仪测膜厚、雷达用极化特征识别目标的物理基础。）&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;附：关键结论速查&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;题号&lt;/th&gt;
+&lt;th&gt;关键结果&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;7.9&lt;/td&gt;
+&lt;td&gt;地面 $E_{\rm m}=9.9\times10^{2}$ V/m，$H_{\rm m}=2.63$ A/m；$P=3.7\times10^{26}$ W；日面 $E_{\rm m}=2.1\times10^{5}$ V/m，$H_{\rm m}=5.6\times10^{2}$ A/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.11&lt;/td&gt;
+&lt;td&gt;$\mathbf S_{\rm av}=(-16.5,\mathbf e_x+12,\mathbf e_y+39,\mathbf e_z)$ kW/m²，$\vert\mathbf S\vert=44.0$ kW/m²；$\hat s=(-11\mathbf e_x+8\mathbf e_y+26\mathbf e_z)/\sqrt{861}$；$\varepsilon_r\approx2.5$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.13&lt;/td&gt;
+&lt;td&gt;$\hat s=(-2\mathbf e_x+2\mathbf e_y+\mathbf e_z)/3$；$\beta=1.5\pi$，$\lambda=4/3$ m，$f=225$ MHz；$\mathbf S_{\rm av}=( -5.34\mathbf e_x+5.34\mathbf e_y+2.67\mathbf e_z)\times10^{-10}$ W/m²&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.14&lt;/td&gt;
+&lt;td&gt;$\beta=\pi/2$，$\omega=1.5\pi\times10^{8}$，$\lambda=4$ m，$f=75$ MHz；$\mathbf H=9.75\times10^{-3}(\mathbf e_x-\mathbf e_y)\cos(\omega t-\frac{\pi}{2\sqrt2}(x+y))$ A/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.16&lt;/td&gt;
+&lt;td&gt;$f=1$ GHz，$\gamma\approx1.11\times10^{5}$ S/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.17&lt;/td&gt;
+&lt;td&gt;$\alpha=\beta=2.62\times10^{5}$ Np/m，$\delta=3.82\ \mu$m，$\eta=(1+\mathrm j)4.52\times10^{-3}\ \Omega$；$\widetilde{\mathbf H}=\mathbf e_y0.156\mathrm e^{-\mathrm j\pi/4}\mathrm e^{-\alpha z}\mathrm e^{-\mathrm j\beta z}$；$\mathbf S_{\rm av}=\mathbf e_z5.53\times10^{-5}\mathrm e^{-2\alpha z}$ W/m²&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.21&lt;/td&gt;
+&lt;td&gt;$\alpha=0.497$ Np/m，$\beta=99.4$ rad/m，$\eta\approx238(1+\mathrm j0.005)\ \Omega$；半衰距离 $1.39$ m；$\lambda=6.32$ cm，$v_{\rm p}=1.90\times10^{8}$ m/s；$\mathbf H=\mathbf e_z0.210\mathrm e^{-0.497x}\sin(6\pi\times10^{9}t-99.4x+1.042)$ A/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.26&lt;/td&gt;
+&lt;td&gt;(1) 线极化 $(1,1)/\sqrt2$；(2) 左旋圆；(3) 线极化 $(1,1)/\sqrt2$；(4) 左旋椭圆（$2{:}1$）；(5) 右旋圆；(6) 右旋圆；(7) 右旋圆（$\vert\mathbf E\vert=5$）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.27&lt;/td&gt;
+&lt;td&gt;$b=-1,\ c=0$，$\hat s=(-\mathbf e_x+\mathbf e_y)/\sqrt2$；$\widetilde{\mathbf H}=\mathrm j4.19\times10^{-3}(\mathbf e_x+\mathbf e_y)+3.75\times10^{-3}\mathbf e_z$ A/m；左旋椭圆极化，轴比 $1.58$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.29&lt;/td&gt;
+&lt;td&gt;反射 $\widetilde{\mathbf E}_r=-E_0(\mathbf e_x-\mathrm j\mathbf e_y)\mathrm e^{+\mathrm j\beta z}$，&lt;strong&gt;左旋&lt;/strong&gt;（旋向反转）；$\mathbf J_s=-\dfrac{2E_0}{\eta_0}(\mathbf e_x-\mathrm j\mathbf e_y)$；$\mathbf E(z,t)=-2E_0\sin\beta z(\mathbf e_x\cos\omega t+\mathbf e_y\sin\omega t)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.30&lt;/td&gt;
+&lt;td&gt;$\left&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.31&lt;/td&gt;
+&lt;td&gt;$\Gamma=-0.5$，$\varepsilon_r=18$，$\mu_r=2$（若取表面为最大点则 $\varepsilon_r=2,\ \mu_r=18$）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.36&lt;/td&gt;
+&lt;td&gt;$\theta_t=30^\circ$；垂直极化 $r_\perp=-0.50,\ t_\perp=0.50$，$E_r=0.50$、$E_t=0.50$ V/m；平行极化 $r_\parallel=0$（布儒斯特角），$E_t=0.577$ V/m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.38&lt;/td&gt;
+&lt;td&gt;$\theta_B=63.43^\circ$；$r_\perp=-0.600$；反射功率占入射 $18%$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;7.40&lt;/td&gt;
+&lt;td&gt;$\theta_i=60^\circ$，$\theta_t=35.26^\circ$；$\widetilde{\mathbf E}_r=(0.0424,-0.4202,0.0735)\mathrm e^{-\mathrm j\sigma(\sqrt3x-z)}$；$\widetilde{\mathbf E}_t=(1.0424,0.5798,-0.7371)\mathrm e^{-\mathrm j\sigma(\sqrt3x+\sqrt6z)}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 </content:encoded></item><item><title>数字信号处理 · 期末复习整合（2026 秋）</title><link>https://luuton.github.io/posts/dsp/%E6%95%B0%E5%AD%97%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%95%B4%E5%90%88/</link><guid isPermaLink="true">https://luuton.github.io/posts/dsp/%E6%95%B0%E5%AD%97%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%95%B4%E5%90%88/</guid><description>DSP 课程期末复习：四个变换、LSI 系统、DFT/FFT、IIR/FIR 设计、随机信号与功率谱估计，附第 3、4 章习题全解与 MATLAB 代码。</description><pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;h1&gt;数字信号处理 · 期末复习整合&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;内容&lt;/strong&gt;：把课程总览、6 份分章知识点、3 份习题解答合并为&lt;strong&gt;一篇完整文章&lt;/strong&gt;，可按目录跳读，也可整体打印。
