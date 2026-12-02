@@ -1,0 +1,28 @@
+---
+import QuizApp from "../components/quiz/QuizApp.svelte";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getPostUrlBySlug } from "../utils/url-utils";
+
+// 中文 slug 需要在前端编码，直接写死中文路径在部分预览服务器上会 500
+const bankUrl = getPostUrlBySlug("computer-network/计算机网络-题库-2026");
+---
+
+<MainGridLayout
+	title="计算机网络刷题"
+	description="计算机网络题库单选题刷题：340 道选择题，按章节练习、随机抽题与错题本。"
+>
+	<div class="card-base p-5 md:p-7 mb-4">
+		<h1 class="text-2xl md:text-3xl font-bold text-90 mb-2">计算机网络刷题</h1>
+		<p class="text-sm md:text-base text-75 leading-relaxed">
+			题库来自课程作业与《计网选择题库（含解析）》，共 340 道选择题，按 15 讲分类。
+			练习记录只保存在本机浏览器中，不会上传。
+		</p>
+	</div>
+	<QuizApp client:only="svelte"></QuizApp>
+	<noscript>
+		<div class="card-base p-5 text-75">
+			刷题页需要启用 JavaScript。未启用时可以阅读
+			<a href={bankUrl} class="link-underline">题库原文</a>。
+		</div>
+	</noscript>
+</MainGridLayout>

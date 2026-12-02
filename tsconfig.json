@@ -6,6 +6,8 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "react",
 		"baseUrl": ".",
+		"resolveJsonModule": true,
+		"allowSyntheticDefaultImports": true,
 		"strictNullChecks": true,
 		"allowJs": false,
 		"declaration": true,
